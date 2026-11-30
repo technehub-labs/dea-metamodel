@@ -106,15 +106,16 @@ proof.
 
 ## Publication status
 
-The family is declared at **v0.1.0-draft**; per the CR-AM-13 sequence (§10),
-the immutable reference `v0.1.0-draft` is published and verified after this
-governance/schema change is approved and merged — not before
-(CR-AM-13-R07, CR-AM-11 §12). Consumers already declare
-`maturity-touchpoint-contract 0.1.0-draft` in their handshakes; a consumer
-manifest stays `status: draft` until the contract release it pins is tagged
-and resolvable. Promotion to 1.0.0 is gated on at least three models
-adopting the contract (CR-AM-13 §8 risk mitigation); adoption already
-includes `maturity-model-operations` (declarations, six touchpoints) and
-the six peers publishing mirror records (autonomous-operations,
-digital-transformation, digital-transformation-operationalized,
-modernization, services-delivery, technology).
+The family is declared at **v0.1.0-draft** and the immutable reference is
+**published and verified** (CR-AM-13 §10 complete): tag `v0.1.0-draft`
+(annotated, `77194a4` → merge commit `962f666`, PR #216), with a
+prerelease-flagged GitHub release keeping the draft status explicit
+(CR-AM-13-R07/R09). Consumers may now resolve the reference; all seven
+registered manifests pin `maturity-touchpoint-contract 0.1.0-draft` and
+validate against the published schema. Promotion to 1.0.0 is gated on at
+least three models adopting the contract (CR-AM-13 §8 risk mitigation);
+adoption already includes `maturity-model-operations` (declarations, six
+touchpoints) and the six peers publishing mirror records
+(autonomous-operations, digital-transformation,
+digital-transformation-operationalized, modernization, services-delivery,
+technology).

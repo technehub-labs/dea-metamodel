@@ -85,11 +85,13 @@ deliberate Phase 2 decision to be recorded in a contract-publication ADR when
 the first family needs to move at its own cadence (CR-AM-11 Annex A note).
 
 The first per-family exception is `maturity-touchpoint-contract` (issue
-#213): published at **v0.1.0-draft**, with promotion to `1.0.0` gated on at
-least three model adopters (CR-AM-13 §8 risk mitigation). Adoption already
-spans the declaring model (`maturity-model-operations`, six touchpoints) and
-six mirror-record publishers. The contract-publication ADR should record
-this deviation when it is written.
+#213): published at **v0.1.0-draft** — the immutable tag is published and
+verified (annotated tag `77194a4` → merge commit `962f666`; prerelease-flagged
+GitHub release keeps the draft status explicit), with promotion to `1.0.0`
+gated on at least three model adopters (CR-AM-13 §8 risk mitigation).
+Adoption already spans the declaring model (`maturity-model-operations`, six
+touchpoints) and six mirror-record publishers. The contract-publication ADR
+should record this deviation when it is written.
 
 ## Extraction boundary
 

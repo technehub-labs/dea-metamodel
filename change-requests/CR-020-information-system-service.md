@@ -12,6 +12,7 @@
 | **Depends on** | CR-017; CR-018; CR-019; CR-016 + ADR-015; CR-MM-04; `CR-012 (dea-governance)` + DEA-ID-000 (when accepted) |
 | **Enables** | CR-021 (introduces `dea:IntegrationInterface`; widens `dea:exposes.target.types` to include the new entity); CR-022 (closes artifact regeneration + conformance); CR-AR-FMWK-04; CR-IS-CAT-03 (new `dea-catalog-information-system-services`) |
 | **Author** | Emmanuel A. Otchere |
+| **Reviewer** | Emmanuel A. Otchere |
 | **Date** | 2026-10-16 |
 
 ## 1. Executive Summary

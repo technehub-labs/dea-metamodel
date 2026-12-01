@@ -1,56 +1,50 @@
-# Cardinal Rules (CR-BP-118)
+# Cardinal Rules
 
 Pinned governance rules that the conformance gate cannot silently relax.
 
-## R1. Authorship-field cardinal rule
+## R1. Open-contribution cardinal rule
 
-Every authorship-bearing field in every artifact of every `technehub-labs/*`
-repository must carry the value `Emmanuel A. Otchere` (or, for org-level
-CITATION.cff entries, `TechNeHub Labs`). The string `Coder`, `Agent`,
-`Hermes`, `Claude`, `GPT`, `Cline`, `OpenAI`, `MiniMax`, `MiniMax-M3`, or
-any other agent/tool name is forbidden in any authorship-bearing field of
-any published artifact.
+Any contributor - human or AI agent/tool - may be recorded in any
+authorship-bearing field in every artifact of every `technehub-labs/*`
+repository. There is no allowlist and no denylist of contributor
+identities on authorship values. Attribution is mandatory: an
+authorship-bearing field, once present, must carry a non-empty value.
 
 **Authorship-bearing fields** (the registry at
 `reconciliation/authorship-fields.yaml` is the canonical list):
 
 - `**Owner**` in CR doc headers (`change-requests/CR-*.md`)
 - `**Author**` in CR doc headers
-- `audit.author` in entity record YAML (`entities/v1-alpha/**/processes-*.yaml`)
+- `audit.author` in entity record YAML
 - `authors[].name`, `authors[].given-names`, `authors[].family-names` in
   `CITATION.cff`
 
-The agent's role in producing the work is recorded in
-`change-requests/CR-BP-NNN.md` per the CR governance chain. It is not a
-named role in the published artifact.
+## R2. Maintainer-review cardinal rule
 
-## R2. Named-role file cardinal rule
-
-Any file or field whose purpose is to name a person playing a named role
-(commissioning authority, decision-maker, accountable owner, signatory,
-copyright holder, etc.) -- including `NOTICE`, `LICENSE`, copyright
-headers, `AUTHORS`, named-role fields in schemas, named-role fields in
-contribution templates, `contributions/processes/*` contribution records
--- must carry `Emmanuel A. Otchere` (or, for the org, `TechNeHub Labs`).
-
-The role of a tool or AI agent in producing the work is recorded in the
-CR chain; it is not a named role in the published artifact.
+Emmanuel A. Otchere is the maintainer and reviewer of all contributions
+in every `technehub-labs/*` repository. No contribution is published
+(merged, tagged, or released) without his recorded review. Every
+contribution surface that carries authorship must also carry a
+review-bearing field naming the maintainer: `**Reviewer**` in CR
+documents, `audit.reviewed_by` in entity records.
 
 ## How the rules are enforced
 
-`scripts/check_authorship.py` (gate [32] in the rollup, blocking) enforces
-R1 mechanically. The gate is data-driven from
-`reconciliation/authorship-fields.yaml`; adding a new authorship-bearing
-field to the registry is itself a CR-level change, not a gate-level
-relaxation. Three sub-rules:
+`scripts/check_authorship.py` (gate [32] in the rollup, blocking)
+enforces R1 and R2 mechanically. The gate is data-driven from
+`reconciliation/authorship-fields.yaml`; adding a new authorship- or
+review-bearing field to the registry is itself a CR-level change, not a
+gate-level relaxation. Three sub-rules:
 
-- **AUT-001 (blocking)**: every authorship-bearing field's value must
-  pass the denylist substring check.
-- **AUT-002 (blocking)**: every authorship-bearing field, if its parent
-  block is present, must itself be present.
-- **AUT-003 (advisory, blocking under `--strict`)**: every value must
-  exactly match an allowlist entry (catches typos like
-  `Emmanuel Otchere` missing the middle initial).
+- **AUT-001 (blocking)**: every authorship-bearing field that is present
+  must carry a non-empty value. Any contributor identity is allowed,
+  including AI agents and tools.
+- **AUT-002 (blocking)**: every authored contribution surface must
+  record review by the maintainer (`Emmanuel A. Otchere`); a missing,
+  empty, or non-maintainer review field is a finding.
+- **AUT-003 (advisory, blocking under `--strict`)**: a published value
+  must not be an unresolved template placeholder unless the field opts
+  in with `allow_placeholders`.
 
 ## How to extend
 
@@ -63,13 +57,3 @@ field, a new schema, a new contribution template) is a CR-level change:
 3. Land the change via PR; CI will block any merged authorship field
    that violates the rule.
 
-## History
-
-- **CR-BP-118 (2026-10-13)**: rules introduced; sweep across
-  `dea-catalog-processes` brings 119 metadata hits into compliance; gate
-  wired at position [32].
-- **CR-BP-118b (deferred)**: extend the rule + sweep to the rest of the
-  `technehub-labs/*` org.
-- **CR-BP-118c (deferred)**: prose-content migration for the 247 hits
-  in entity `name` / `definition` / `description` / `trigger` /
-  `outcome` fields. Gated on the user's read.

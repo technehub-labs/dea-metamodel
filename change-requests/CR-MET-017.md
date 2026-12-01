@@ -7,6 +7,7 @@
 | **Status** | Proposed (this PR) |
 | **Target repository** | `technehub-labs/dea-metamodel` |
 | **Author** | Emmanuel A. Otchere |
+| **Reviewer** | Emmanuel A. Otchere |
 | **Date** | 2026-11-02 |
 | **Depends on** | CR-MET-014 (audit rules); CR-DEA-BC-61 (the correction that makes the count truthful); dea-metaframework PR #58 (the infer_state fix) |
 | **Trigger** | CR-MET-014 recorded `dea:BusinessCapability` as `scaffold` on the strength of a 0-canonical index count. CR-DEA-BC-61 established that the count was wrong: the capabilities catalog's vendored regenerator misclassified all 29 canonical records as candidates since the mv1 id migration (colon-form-only filename lookup vs hyphen-form files). The catalog has been populated throughout. |

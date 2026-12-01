@@ -12,6 +12,7 @@
 | **Depends on** | CR-002 (Relationship Semantics); CR-003 (Entity/Relationship Normalization); CR-004 (Core DEA Ontology); CR-008 (Semantic Architecture and Conformance Specification); CR-016; ADR-002 (Core versus Profiles); ADR-013 (Core non-accumulation); ADR-015 (Capability classification by specialization); CR-MM-PROC-01; CR-MM-ECF-04; CR-MM-04; CR-AR-FMWK-03; `CR-012 (dea-governance)` and DEA-ID-000 (when accepted) |
 | **Enables** | CR-018, CR-019, CR-020, CR-021, CR-022; CR-AR-FMWK-04; CR-IS-CAT-01..04; `CR-013 (dea-governance)` |
 | **Author** | Emmanuel A. Otchere |
+| **Reviewer** | Emmanuel A. Otchere |
 | **Date** | 2026-10-16 |
 
 ## 1. Executive Summary

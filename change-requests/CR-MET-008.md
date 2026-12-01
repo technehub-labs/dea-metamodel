@@ -5,6 +5,7 @@
 | Status | Proposed (this document) |
 | Target repository | `technehub-labs/dea-metamodel` |
 | Author | Emmanuel A. Otchere |
+| **Reviewer** | Emmanuel A. Otchere |
 | Date | 2026-10-18 |
 | Depends on | CR-MET-001 (merged 2c445e4); CR-MET-002 (merged 84f10f4); CR-MET-005 (merged 9fdf356); CR-MET-006 (merged 8a8185a); CR-MET-007 (merged c319ea5) |
 | Blocks | CR-MET-009 (catalog with classified Measurements and KPI designations); CR-MET-010 (governance) |

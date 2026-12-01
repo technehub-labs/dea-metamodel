@@ -5,6 +5,7 @@
 | Status | Proposed (this document) |
 | Target repository | `technehub-labs/dea-metamodel` |
 | Author | Emmanuel A. Otchere |
+| **Reviewer** | Emmanuel A. Otchere |
 | Date | 2026-10-18 |
 | Depends on | CR-MET-000 reconciliation (merged at commit 63d722a on main); ADR-MET-001 (merged at 8a532dd on main); ADR-MET-002 (merged at 8a532dd on main) |
 | Blocks | CR-MET-002 (classification); CR-MET-003 (Measurement and Observation entities); CR-MET-007 (cross-domain relationships); CR-MET-008 (IndicatorDesignation); CR-MET-009 (catalog); CR-MET-010 (governance); CR-MET-011 (temporal/provenance); CR-MET-012 (analytics) |

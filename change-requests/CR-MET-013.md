@@ -5,6 +5,7 @@
 | Status | Proposed (this PR) |
 | Target repository | `technehub-labs/dea-metamodel` |
 | Author | Emmanuel A. Otchere |
+| **Reviewer** | Emmanuel A. Otchere |
 | Date | 2026-10-26 |
 | Depends on | CR-MET-005 (unit semantics; dimensionality vocabulary); dea-catalog-metrics CR-MET-016 (seed ingestion) and CR-MET-017 (canonical unit references) |
 | Blocks | dea-catalog-metrics unit-resolution follow-up (its records' `unit_ref` becomes resolvable) |

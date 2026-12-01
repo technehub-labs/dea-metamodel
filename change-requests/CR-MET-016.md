@@ -7,6 +7,7 @@
 | **Status** | Proposed (this PR) |
 | **Target repository** | `technehub-labs/dea-metamodel` |
 | **Author** | Emmanuel A. Otchere |
+| **Reviewer** | Emmanuel A. Otchere |
 | **Date** | 2026-11-02 |
 | **Depends on** | CR-MET-014 (rules), CR-MET-015 (wave-1 boundary) |
 | **Trigger** | Programme closure. Waves 2-4 advanced 21 repositories to the reputable-foundation standard (kit: pointer + schema + gates 1-6 + three CI workflows + FOUNDATIONS/RECORD-STANDARD), created 3, and observed owner-side population of a 22nd. |

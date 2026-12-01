@@ -3,6 +3,7 @@
 **Status**: Proposed
 **Layer**: L0 (Metaframework; tooling) + L1 (Viewer)
 **Owner**: TechNeHub Labs
+**Reviewer**: Emmanuel A. Otchere
 **Depends on**: CR-CATALOG-STRUCT-07a (consumer module landed in PR #19)
 **Companion to**: CR-CATALOG-STRUCT-07 (the full STRUCT-07 slice); 07a (consumer module) merged, 07b (this PR) lands viewer integration, 07c lands AF smoke test.
 

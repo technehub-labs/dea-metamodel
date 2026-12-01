@@ -5,6 +5,7 @@
 | Status | Accepted (landed via PR #187) |
 | Target repository | `technehub-labs/dea-metamodel`, `technehub-labs/dea-governance`, future measurement runtime |
 | Author | Emmanuel A. Otchere |
+| **Reviewer** | Emmanuel A. Otchere |
 | Date | 2026-10-18 |
 | Phase | 6 (Runtime and intelligence) |
 | Depends on | CR-MET-001, CR-MET-003, CR-MET-004, CR-MET-005, CR-MET-006, CR-MET-010; ADR-MET-010, ADR-MET-011, ADR-MET-012, ADR-MET-014 |

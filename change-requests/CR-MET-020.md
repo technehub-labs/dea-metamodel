@@ -7,6 +7,7 @@
 | **Status** | Proposed (this PR) |
 | **Target repository** | dea-metamodel |
 | **Author** | Emmanuel A. Otchere |
+| **Reviewer** | Emmanuel A. Otchere |
 | **Date** | 2026-11-07 |
 | **Depends on** | CR-BP-230 (the catalogue-side attribute definition this CR mirrors), CR-BP-233..236 (the authored corpus that gives the attributes content) |
 | **Enables** | Cross-repo attribute drift checks (a future test in the `tests/cross_repo_consumer/` family), catalogue→metamodel alignment audits |

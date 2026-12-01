@@ -7,6 +7,7 @@
 | **Status** | Proposed (this PR) |
 | **Target repository** | `technehub-labs/dea-metamodel` |
 | **Author** | Emmanuel A. Otchere |
+| **Reviewer** | Emmanuel A. Otchere |
 | **Date** | 2026-11-01 |
 | **Depends on** | CR-AR-FMWK-15 (dea-architecture-framework PR #34: root-model allocation, v0.9.0, tag cut); dea-governance CR-017 (register v8: the catalog_repo is registered ahead of this PR so reconciler R1 never flags it) |
 | **Enables** | dea-catalog-information-models CR-IM-CAT-01 (kit; pins root ref v0.9.0) / CR-IM-CAT-02 (population plan) |

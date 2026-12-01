@@ -12,6 +12,7 @@
 | **Sequencing** | post-gate downstream reconciliation, first in sequence |
 | **Resolves** | matrix findings F1, F2, F3 |
 | **Author** | Emmanuel A. Otchere |
+| **Reviewer** | Emmanuel A. Otchere |
 | **Date** | 2026-09-03 (proposal); 2026-09-07 (v2.3.0 migration) |
 
 ## 1. Change Request

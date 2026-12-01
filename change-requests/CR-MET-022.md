@@ -7,6 +7,7 @@
 | **Status** | Proposed (this PR) |
 | **Target repository** | `technehub-labs/dea-metamodel` |
 | **Author** | Emmanuel A. Otchere |
+| **Reviewer** | Emmanuel A. Otchere |
 | **Date** | 2026-11-12 |
 | **Depends on** | CR-MET-014 §6.2 (the pre-authorization: "Repointing is a semantic change requiring per-entity verification and is out of scope" — this CR performs it); dea-governance CR-013 §4 finding 1 (naming drift, 2); CR-MET-018 (DEFAULT_ROOTS already reads the new names); `dea-catalog-business-processes` v0.5.0 (released 2026-11-07, CR-BP-30h) |
 | **Trigger** | The 2026-11-11/12 org portfolio sweep confirmed both renames are live on GitHub with working redirects: `dea-catalog-processes` → `dea-catalog-business-processes` and `dea-catalog-digital-business-service-factory` → `dea-catalog-business-services`. GitHub redirects keep every old-name URL green today; this CR makes the metamodel's pointers record the real names instead of relying on redirect leniency. Landing order constraint: this CR must merge **before** the governance register v12 (dea-governance CR-022) renames the same rows, so reconciler R1 never sees an unregistered `catalog_repo` value (CR-017 window precedent). |

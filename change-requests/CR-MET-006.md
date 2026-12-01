@@ -5,6 +5,7 @@
 | Status | Proposed (this document) |
 | Target repository | `technehub-labs/dea-metamodel` |
 | Author | Emmanuel A. Otchere |
+| **Reviewer** | Emmanuel A. Otchere |
 | Date | 2026-10-18 |
 | Target repository | `dea-metamodel` |
 | Depends on | CR-MET-001 (merged 2c445e4); CR-MET-003 (merged 5f7cddf); CR-MET-004 (merged c49fbed); CR-MET-005 (merged 9fdf356); binding ADR-MET-005 |

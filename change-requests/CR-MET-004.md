@@ -5,6 +5,7 @@
 | Status | Proposed (this document) |
 | Target repository | `technehub-labs/dea-metamodel` (with runtime implementation implications) |
 | Author | Emmanuel A. Otchere |
+| **Reviewer** | Emmanuel A. Otchere |
 | Date: | 2026-10-18 |
 | Depends on | CR-MET-001 (merged at 2c445e4); CR-MET-003 (merged at 5f7cddf); ADR-MET-002 (merged at 8a532dd) |
 | Blocks | CR-MET-005 (units, formulas, aggregation); CR-MET-009 (catalog with classified Measurements); CR-MET-010 (governance, lifecycle governance objects); CR-MET-011 (temporal, provenance, history) |

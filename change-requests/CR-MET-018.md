@@ -7,6 +7,7 @@
 | **Status** | Proposed (this PR) |
 | **Target repository** | `technehub-labs/dea-metamodel` |
 | **Author** | Emmanuel A. Otchere |
+| **Reviewer** | Emmanuel A. Otchere |
 | **Date** | 2026-10-31 |
 | **Depends on** | CR-ECF-012 (dea-metaframework PR #59: the DOMAIN_ID table is now normative in the metaframework) |
 | **Trigger** | A capability-admission PR failed the consumer drift gate on identifier form, exposing that `detect_drift.py`'s `DOMAIN_ID` (And-stripped, CI-authoritative) and the metaframework's `coordinate_identifier()` (And-kept generic camelization) were contradictory conventions with no bridging check anywhere. |

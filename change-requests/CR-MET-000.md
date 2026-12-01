@@ -5,6 +5,7 @@
 | Status | Proposed (this document) |
 | Target repository | `technehub-labs/dea-metamodel` |
 | Author | Emmanuel A. Otchere |
+| **Reviewer** | Emmanuel A. Otchere |
 | Date | 2026-10-18 |
 | Depends on | None (this is the foundation CR) |
 | Blocks | CR-MET-001, ADR-MET-001..004, and by extension the full 12-CR programme |

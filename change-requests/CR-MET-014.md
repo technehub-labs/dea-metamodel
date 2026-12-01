@@ -7,6 +7,7 @@
 | **Status** | Proposed (this PR) |
 | **Target repository** | `technehub-labs/dea-metamodel` |
 | **Author** | Emmanuel A. Otchere |
+| **Reviewer** | Emmanuel A. Otchere |
 | **Date** | 2026-10-30 |
 | **Depends on** | dea-catalog-information-assets PR #4 (CR-IA-CAT-04, landed); dea-catalog-information-classes PR #14 (CR-IC-CAT-10, landed) |
 | **Blocks** | nothing |

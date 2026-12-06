@@ -250,7 +250,7 @@ entities:
   semantic_category: core
   abstract: false
   status: normative
-  lifecycle: scaffold
+  lifecycle: existing
   source_cr: CR-4
 - id: dea:Resource
   name: Resource
@@ -278,7 +278,7 @@ entities:
   semantic_category: dea:business
   abstract: false
   status: normative
-  lifecycle: scaffold
+  lifecycle: existing
   source_cr: CR-4
 - id: dea:ValueStream
   name: Value Stream
@@ -369,21 +369,21 @@ entities:
   semantic_category: dea:digital
   abstract: true
   status: normative
-  lifecycle: scaffold
+  lifecycle: existing
   source_cr: CR-4
 - id: dea:ApplicationComponent
   name: Application Component
   semantic_category: dea:digital
   abstract: false
   status: normative
-  lifecycle: scaffold
+  lifecycle: existing
   source_cr: CR-4
 - id: dea:IntegrationInterface
   name: Integration Interface
   semantic_category: dea:digital
   abstract: false
   status: normative
-  lifecycle: scaffold
+  lifecycle: existing
   source_cr: CR-4
 - id: dea:API
   name: API
@@ -404,14 +404,14 @@ entities:
   semantic_category: dea:digital
   abstract: false
   status: normative
-  lifecycle: scaffold
+  lifecycle: existing
   source_cr: CR-4
 - id: dea:InformationSystemService
   name: Information System Service
   semantic_category: dea:digital
   abstract: false
   status: normative
-  lifecycle: scaffold
+  lifecycle: existing
   source_cr: CR-4
 - id: dea:PlatformService
   name: Platform Service

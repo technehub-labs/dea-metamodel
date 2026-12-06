@@ -6,6 +6,11 @@ All notable changes to the OpenDEA Metamodel are documented here. Format follows
 
 ## [Unreleased]
 
+### CR-MET-023: Catalog Home Re-allocation — ISS / InfrastructureComponent / IntegrationInterface
+
+CR-022F dual-home resolution by re-allocation: three `catalog_repo` pointers moved to the catalogues that physically hold the records (information-system-services, infrastructure-components, integration-interfaces); registry mirrors regenerated (164/121). Ordered before dea-governance CR-023 (R1 ordering law). CR-MET-022 precedent.
+
+
 ### CR-AM-13 completion: touchpoint contract requirements R01–R06 closed, evidence shipped
 
 Completion pass over the v0.1.0-draft family publication (PR #215), closing

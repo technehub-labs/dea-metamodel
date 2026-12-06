@@ -381,7 +381,7 @@ entities:
   dimension: null
   abstract: false
   status: normative
-  lifecycle: scaffold
+  lifecycle: existing
   catalog_repo: dea-catalog-physical-resources
   membership:
     kind: core
@@ -425,7 +425,7 @@ entities:
   dimension: null
   abstract: false
   status: normative
-  lifecycle: scaffold
+  lifecycle: existing
   catalog_repo: dea-catalog-skills
   membership:
     kind: profile
@@ -568,7 +568,7 @@ entities:
   dimension: null
   abstract: true
   status: normative
-  lifecycle: scaffold
+  lifecycle: existing
   catalog_repo: dea-catalog-application-components
   membership:
     kind: profile
@@ -579,7 +579,7 @@ entities:
   dimension: null
   abstract: false
   status: normative
-  lifecycle: scaffold
+  lifecycle: existing
   catalog_repo: dea-catalog-application-components
   membership:
     kind: profile
@@ -590,7 +590,7 @@ entities:
   dimension: null
   abstract: false
   status: normative
-  lifecycle: scaffold
+  lifecycle: existing
   catalog_repo: dea-catalog-integration-interfaces
   membership:
     kind: profile
@@ -623,7 +623,7 @@ entities:
   dimension: null
   abstract: false
   status: normative
-  lifecycle: scaffold
+  lifecycle: existing
   catalog_repo: dea-catalog-application-components
   membership:
     kind: profile
@@ -634,7 +634,7 @@ entities:
   dimension: null
   abstract: false
   status: normative
-  lifecycle: scaffold
+  lifecycle: existing
   catalog_repo: dea-catalog-information-system-services
   membership:
     kind: profile

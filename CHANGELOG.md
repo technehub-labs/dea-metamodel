@@ -6,6 +6,11 @@ All notable changes to the OpenDEA Metamodel are documented here. Format follows
 
 ## [Unreleased]
 
+### CR-MET-024: Entity Lifecycle Promotions (canonicalisation census)
+
+Eight entities scaffold→existing on fresh census evidence (PHR/JT/SKL/ISS/IFI + the ISC family); IFC and the four dossier-only entities deliberately stay scaffold at zero records. Registry regenerated.
+
+
 ### CR-MET-023: Catalog Home Re-allocation — ISS / InfrastructureComponent / IntegrationInterface
 
 CR-022F dual-home resolution by re-allocation: three `catalog_repo` pointers moved to the catalogues that physically hold the records (information-system-services, infrastructure-components, integration-interfaces); registry mirrors regenerated (164/121). Ordered before dea-governance CR-023 (R1 ordering law). CR-MET-022 precedent.

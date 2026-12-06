@@ -852,7 +852,7 @@ entities:
   building_block: L3-resources
   abstract: false
   status: normative
-  lifecycle: scaffold
+  lifecycle: existing
   class_alias: PHR
   catalog_repo: dea-catalog-physical-resources
   artifacts:
@@ -942,7 +942,7 @@ entities:
   building_block: L3-people-skills-culture
   abstract: false
   status: normative
-  lifecycle: scaffold
+  lifecycle: existing
   class_alias: SKL
   catalog_repo: dea-catalog-skills
   artifacts:
@@ -1234,7 +1234,7 @@ entities:
   building_block: L5-systems
   abstract: true
   status: normative
-  lifecycle: scaffold
+  lifecycle: existing
   class_alias: ISC
   catalog_repo: dea-catalog-application-components
   artifacts:
@@ -1261,7 +1261,7 @@ entities:
   building_block: L5-systems
   abstract: false
   status: normative
-  lifecycle: scaffold
+  lifecycle: existing
   class_alias: APC
   catalog_repo: dea-catalog-application-components
   artifacts:
@@ -1290,7 +1290,7 @@ entities:
   building_block: L5-integration
   abstract: false
   status: normative
-  lifecycle: scaffold
+  lifecycle: existing
   class_alias: IFI
   catalog_repo: dea-catalog-integration-interfaces
   artifacts:
@@ -1373,7 +1373,7 @@ entities:
   building_block: L5-integration
   abstract: false
   status: normative
-  lifecycle: scaffold
+  lifecycle: existing
   class_alias: IGC
   catalog_repo: dea-catalog-application-components
   artifacts:
@@ -1401,7 +1401,7 @@ entities:
   building_block: L5-integration
   abstract: false
   status: normative
-  lifecycle: scaffold
+  lifecycle: existing
   class_alias: ISS
   catalog_repo: dea-catalog-information-system-services
   artifacts:

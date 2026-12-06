@@ -7,6 +7,7 @@
 | **Status** | Proposed (this PR) |
 | **Target repository** | `technehub-labs/dea-metamodel` |
 | **Author** | Emmanuel A. Otchere |
+| **Reviewer** | Emmanuel A. Otchere |
 | **Date** | 2026-11-08 |
 | **Depends on** | CR-MET-014 (lifecycle rules); CR-MET-017 (the promotion precedent); `dea-catalog-stakeholders` CR-CATALOG-STRUCT-12/13/14 (foundation modernization + population contract + first canonical tranche, PRs #15/#16/#17) |
 | **Trigger** | The Stakeholders catalog landed its first canonical tranche on 2026-11-08: 11 canonical records (3 organisation/governance/community capacities + 8 regulators one-to-one with the regulations catalog's active records), all gates green, CI five-for-five on the tranche PR. CR-MET-014's `scaffold` value was honest at audit time (0 entities) and is now stale by the same rule that promoted BusinessCapability in CR-MET-017. |

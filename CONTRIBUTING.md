@@ -5,11 +5,14 @@ for this repository.
 
 ## Authorship
 
-Every authorship-bearing field in this repository must carry
-`Emmanuel A. Otchere` (or, for org-level CFF entries, `TechNeHub Labs`).
-The string `Coder`, `Agent`, `Hermes`, `Claude`, `GPT`, `Cline`, `OpenAI`,
-`MiniMax`, `MiniMax-M3`, or any other agent/tool name is forbidden in
-any authorship-bearing field of any published artifact.
+Any contributor - human or AI agent/tool - may be recorded in any
+authorship-bearing field of this repository. There is no allowlist and
+no denylist of contributor identities; attribution is required
+(`AUT-001`).
+
+Emmanuel A. Otchere is the maintainer and reviewer of all
+contributions: no contribution is published without his recorded
+review (`AUT-002`); the `**Reviewer**` field on CR documents records it.
 
 This rule is enforced by gate [32] (`scripts/check_authorship.py`,
 blocking). It is data-driven from
@@ -18,7 +21,6 @@ in `docs/governance/cardinal-rules.md`.
 
 If your contribution introduces a new authorship-bearing field, extend
 the registry in the same PR; the gate will block the change otherwise.
-
 ## How to land work
 
 1. Open a `feature/...`, `fix/...`, or `refactor/...` branch.

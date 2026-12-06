@@ -5,6 +5,7 @@
 | Status | Accepted (landed via PR #186) |
 | Target repository | `technehub-labs/dea-governance`, `technehub-labs/dea-metamodel`, `technehub-labs/dea-catalog-metrics` |
 | Author | Emmanuel A. Otchere |
+| **Reviewer** | Emmanuel A. Otchere |
 | Date | 2026-10-18 |
 | Phase | 5 (Catalog and governance) |
 | Depends on | CR-MET-001 through CR-MET-009 |

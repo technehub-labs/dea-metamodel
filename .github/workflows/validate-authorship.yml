@@ -1,15 +1,16 @@
 name: validate-authorship
 
-# CR-BP-118b / CR-BP-118: Authorship Cardinal Rule (R1, R2) gate.
-# Runs the per-repo authorship gate (AUT-001..003) against the live
-# tree on every push and PR. The gate enforces:
-#   AUT-001: any authorship-bearing field must not contain a denylist
-#            value (Coder, Agent, Hermes, Claude, GPT, Cline, OpenAI,
-#            MiniMax, MiniMax-M3).
-#   AUT-002: any authorship-bearing field with an empty value fires.
-#   AUT-003: any authorship-bearing field with a value not in the
-#            allowlist {Emmanuel A. Otchere, TechNeHub Labs} fires
-#            (advisory under non-strict, blocking under --strict).
+# Authorship cardinal rules (open contribution + maintainer
+# review). Runs the per-repo authorship gate (AUT-001..003) against
+# the live tree on every push and PR. The gate enforces:
+#   AUT-001: every authorship-bearing field that is present must carry
+#            a non-empty value. ANY contributor identity is allowed,
+#            including AI agents and tools.
+#   AUT-002: every authored contribution surface must record review by
+#            the maintainer, Emmanuel A. Otchere (**Reviewer** in CR
+#            docs, audit.reviewed_by in records).
+#   AUT-003: unresolved template placeholders are advisory (blocking
+#            under --strict) unless the field opts in.
 # Per-repo registry: reconciliation/authorship-fields.yaml.
 
 on:
@@ -28,7 +29,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run Authorship Cardinal Rule gate (CR-BP-118; AUT-001..003)
+      - name: Run authorship cardinal rule gate (AUT-001..003)
         run: |
           python3 scripts/check_authorship.py --strict
 

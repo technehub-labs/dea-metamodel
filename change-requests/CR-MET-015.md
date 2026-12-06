@@ -7,6 +7,7 @@
 | **Status** | Proposed (this PR) |
 | **Target repository** | `technehub-labs/dea-metamodel` |
 | **Author** | Emmanuel A. Otchere |
+| **Reviewer** | Emmanuel A. Otchere |
 | **Date** | 2026-11-02 |
 | **Depends on** | CR-MET-014 (audit + rules); the Wave-1 catalog populations (CR-DE-CAT-02, CR-CTL-CAT-02, CR-REG-CAT-02, CR-KA-CAT-02) |
 | **Trigger** | Org-wide catalog advancement programme, Wave 1 boundary. Six entities' catalogs populated or were observed populated since the CR-MET-014 audit; the CR-MET-014 rules (canonical > 0 -> existing) apply. |

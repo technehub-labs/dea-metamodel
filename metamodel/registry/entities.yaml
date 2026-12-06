@@ -591,7 +591,7 @@ entities:
   abstract: false
   status: normative
   lifecycle: scaffold
-  catalog_repo: dea-catalog-api-contracts
+  catalog_repo: dea-catalog-integration-interfaces
   membership:
     kind: profile
     profile: dea:digital
@@ -613,7 +613,7 @@ entities:
   abstract: false
   status: normative
   lifecycle: scaffold
-  catalog_repo: dea-catalog-application-components
+  catalog_repo: dea-catalog-infrastructure-components
   membership:
     kind: profile
     profile: dea:technology
@@ -635,7 +635,7 @@ entities:
   abstract: false
   status: normative
   lifecycle: scaffold
-  catalog_repo: dea-catalog-platform-services
+  catalog_repo: dea-catalog-information-system-services
   membership:
     kind: profile
     profile: dea:digital

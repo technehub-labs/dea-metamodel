@@ -5,6 +5,7 @@
 | Status | Proposed (this document) |
 | Target repository | `technehub-labs/dea-metamodel` |
 | Author | Emmanuel A. Otchere |
+| **Reviewer** | Emmanuel A. Otchere |
 | Date | 2026-10-18 |
 | Depends on | CR-MET-001 (merged 2c445e4); CR-MET-002 (merged 84f10f4); CR-MET-003 (merged 5f7cddf); CR-MET-005 (merged 9fdf356); CR-MET-006 (merged 8a8185a) |
 | Blocks | CR-MET-008 (KPI/KRI/KCI designation); CR-MET-009 (catalog with classified Measurements); CR-MET-011 (temporal/provenance); CR-MET-012 (analytics) |

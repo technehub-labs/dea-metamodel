@@ -8,6 +8,7 @@
 | **Layer** | Meta (cross-reference to `dea-governance`) |
 | **Depends on** | CR-BP-121 through CR-BP-125 (the 6-stage institutionalisation in dea-catalog-processes); CR-012 (org-wide entity governance in dea-governance); DEA-ID-000 (foundation paper) |
 | **Author** | Emmanuel A. Otchere |
+| **Reviewer** | Emmanuel A. Otchere |
 | **Date** | 2026-10-15 |
 
 ## 1. Purpose

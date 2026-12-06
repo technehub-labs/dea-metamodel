@@ -5,6 +5,7 @@
 | Status | Proposed (this document) |
 | Target repository | `technehub-labs/dea-metamodel` |
 | Author | Emmanuel A. Otchere |
+| **Reviewer** | Emmanuel A. Otchere |
 | Date | 2026-10-18 |
 | Depends on | CR-MET-001 (merged at 2c445e4); CR-MET-003 (merged at 5f7cddf); CR-MET-004 (merged at c49fbed) |
 | Blocks | CR-MET-006 (Baseline/Target/Threshold); CR-MET-009 (catalog with classified Measurements); CR-MET-011 (temporal/provenance); CR-MET-012 (analytics). **CR-MET-005 closes Stream A** per CR-MET-000 §7. |

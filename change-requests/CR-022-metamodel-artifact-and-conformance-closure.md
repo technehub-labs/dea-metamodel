@@ -12,6 +12,7 @@
 | **Depends on** | CR-017; CR-018; CR-019; CR-020; CR-021; CR-MM-04 |
 | **Enables** | CR-AR-FMWK-04; CR-IS-CAT-01..04; `CR-013 (dea-governance)` portfolio adoption |
 | **Author** | Emmanuel A. Otchere |
+| **Reviewer** | Emmanuel A. Otchere |
 | **Date** | 2026-10-16 |
 
 ## 1. Executive Summary

@@ -1,5 +1,4 @@
 # CR-MM-04: Authorship Cardinal Rule (Org-Wide Propagation Slice)
-
 | Field | Value |
 |-------|-------|
 | **CR** | CR-MM-04 |
@@ -9,6 +8,7 @@
 | **Depends on** | CR-BP-118 (org-wide authorship cardinal rule, main authority) |
 | **Companion to** | CR-DEA-BC-34 (BC slice), CR-BO-03 (BO slice), CR-OU-03 (OU slice), CR-ECF-009 (MF slice) |
 | **Author** | Emmanuel A. Otchere |
+| **Reviewer** | Emmanuel A. Otchere |
 | **Date** | 2026-10-13 |
 
 ## 1. The cardinal rule (pinned)
@@ -21,8 +21,9 @@ repo (dea-metamodel):
   Substring matches against the denylist
   `{Coder, Agent, Hermes, Claude, GPT, Cline, OpenAI, MiniMax, MiniMax-M3}` are
   blocking (AUT-001).
-- **R2 (Named-role file cardinal rule)**: any file or field whose purpose is
-  to name a person playing a named role must carry the canonical identity.
+- **R2 (Maintainer-review cardinal rule)**: Emmanuel A. Otchere is the maintainer and
+  reviewer of all contributions before publication; every authored
+  contribution surface records his review (`**Reviewer**`, `audit.reviewed_by`).
 
 The rules are CR-level (immutable by a gate change) and governance-doc-level
 (immutable by a code change).

@@ -3,7 +3,7 @@ inventory_version: 1.0.0
 generated_from: metamodel/dea-metamodel.yaml
 counts:
   entities: 164
-  relationships: 121
+  relationships: 122
   core_entities: 28
   profiles: 10
 entities:
@@ -1335,6 +1335,12 @@ relationships:
   category: contract
   inverse: dea:specified-by
   temporal: false
+  status: normative
+- id: dea:fulfills
+  name: Fulfils Role
+  category: realization
+  inverse: dea:fulfilled-by
+  temporal: true
   status: normative
 - id: dea:performs
   name: Performs

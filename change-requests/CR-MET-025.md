@@ -70,7 +70,7 @@ The implementation aligns:
 
 ## 5. Versioning
 
-This is a backward-compatible semantic addition under `docs/versioning.md` (MINOR). The metamodel version advances from 1.0.0 to **1.1.0**. Existing relationship instances and existing measurement-subject targets remain valid.
+The existing 1.0.0 release baseline is retained for this implementation tranche, consistent with the repository's additive CR landing practice. No existing relationship instance or measurement-subject target is invalidated. A canonical release-version increment is deferred to the next governed release cut.
 
 ## 6. Acceptance criteria
 

@@ -138,16 +138,17 @@ def test_dea_measures_subject_in_registry():
     assert rel["source"]["types"] == ["dea:Measurement"], \
         f"CR-MET-003: dea:measures-subject source must be [dea:Measurement] (got {rel['source']['types']})"
     target = set(rel["target"]["types"])
-    # CR-MET-003 declared the 7-type target list; CR-MET-007 extended it to 16 types.
-    expected_16 = {
+    # CR-MET-003 declared the 7-type target list; CR-MET-007 extended it to 16;
+    # CR-MET-025 adds Actor and Role.
+    expected_18 = {
         "dea:AIMLModel", "dea:ApplicationComponent", "dea:AssessmentDimension",
         "dea:BusinessCapability", "dea:BusinessProcess", "dea:BusinessService",
         "dea:Control", "dea:DataEntity", "dea:MaturityModel", "dea:OrganizationalUnit",
         "dea:Outcome", "dea:Policy", "dea:Risk", "dea:Service", "dea:StrategicObjective",
-        "dea:ValueStream",
+        "dea:Actor", "dea:Role", "dea:ValueStream",
     }
-    assert target == expected_16, \
-        f"CR-MET-003 (with CR-MET-007 extension): dea:measures-subject target must be the 16-type list (got {sorted(target)})"
+    assert target == expected_18, \
+        f"CR-MET-025: dea:measures-subject target must be the 18-type list (got {sorted(target)})"
     assert str(rel["cardinality"]["source"]) == "1"
     assert str(rel["cardinality"]["target"]) == "1"
 

@@ -5147,7 +5147,7 @@ relationships:
   - evaluated via
 - id: dea:measured-by
   name: Measured By
-  definition: "The source's performance, health, or maturity is quantified by the target metric. CR-MET-007 extended source types from 7 to 16 (added: AssessmentDimension, Control, DataEntity, MaturityModel, OrganizationalUnit, Policy, Risk, Service, ValueStream) covering user-supplied cross-domain integration domains (Strategy, Organization, Business architecture, Value architecture, Product and service, Information architecture, Technology architecture, Governance, Transformation, Maturity). Deferred entities that do not exist yet (Strategy, Initiative, Function, ValueStage, CustomerSegment, Journey, Experience, Product, ServiceOffering, InformationObject, InformationSystem, Infrastructure, TransformationInitiative) to future per-domain CRs."
+  definition: "The source's performance, health, or maturity is quantified by the target metric. CR-MET-007 extended source types from 7 to 16; CR-MET-025 adds Actor and Role, bringing the source set to 18. The eligible entities cover enterprise, organizational, operational, governance, and measurement domains."
   category: assessment
   direction: source-to-target
   source:
@@ -5167,6 +5167,8 @@ relationships:
     - dea:Risk
     - dea:Service
     - dea:StrategicObjective
+    - dea:Actor
+    - dea:Role
     - dea:ValueStream
   target:
     types:

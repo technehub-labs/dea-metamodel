@@ -4,6 +4,8 @@
 |---|---|
 | CR id | CR-MET-025 |
 | Owner | Emmanuel A. Otchere |
+| Author | Emmanuel A. Otchere |
+| **Reviewer** | Emmanuel A. Otchere |
 | Status | Proposed (implementation branch) |
 | Date | 2026-12-14 |
 | Scope | Normative relationship semantics, relationship registry, relationship-instance schema, migration crosswalk, SQLite / TypeScript / RDF / viewer projections, conformance |

@@ -14,7 +14,7 @@ Accepts the legacy Role → Actor `fulfilled by` viewer edge through the crosswa
 Adds Actor and Role to the `dea:measures-subject` target vocabulary. Aligns the
 relationship registry, instance schema, SQLite, TypeScript, RDF and viewer
 projections; adds focused conformance coverage. Metamodel version advances to
-1.1.0 under the MINOR-addition rule.
+1.0.0 remains the published baseline for this implementation tranche; release versioning is deferred.
 
 ### CR-MET-024: Entity Lifecycle Promotions (canonicalisation census)
 

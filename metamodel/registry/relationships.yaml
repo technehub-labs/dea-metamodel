@@ -1,6 +1,6 @@
 # Relationship Registry; authoritative inventory, generated from metamodel/dea-metamodel.yaml
 # CR-002: single canonical relationship ontology (categories A-K, CR-2 section 4)
-registry_version: 1.0.0
+registry_version: 1.1.0
 relationships:
 - id: dea:has-provenance
   name: Has Provenance
@@ -559,6 +559,16 @@ relationships:
   target:
   - dea:IntegrationInterface
   inverse: dea:specified-by
+  status: normative
+  lifecycle: active
+- id: dea:fulfills
+  name: Fulfils Role
+  category: realization
+  source:
+  - dea:Actor
+  target:
+  - dea:Role
+  inverse: dea:fulfilled-by
   status: normative
   lifecycle: active
 - id: dea:performs

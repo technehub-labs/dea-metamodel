@@ -132,10 +132,10 @@ crosswalk:
     status: accepted
   - current: fulfilled by
     rel_type: realization
-    proposed: dea:responsible-for
+    proposed: dea:fulfills
     reverse: true
-    status: review-required
-    notes: 'Role fulfilled by Actor. Alternatives: dedicated dea:fulfilled-by assignment type.'
+    status: accepted
+    notes: 'Canonical Actor → Role relationship; this upstream Role → Actor edge is the generated dea:fulfilled-by inverse view (CR-MET-025).'
   - current: funded by
     rel_type: governance
     proposed: dea:supports

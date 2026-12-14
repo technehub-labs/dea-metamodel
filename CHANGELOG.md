@@ -6,6 +6,16 @@ All notable changes to the OpenDEA Metamodel are documented here. Format follows
 
 ## [Unreleased]
 
+### CR-MET-025: Actor–Role Fulfilment and Measurement-Subject Eligibility
+
+Adds canonical `dea:fulfills` (Actor → Role; inverse `dea:fulfilled-by`) with
+upstream-preserving cardinality, temporal semantics and required provenance.
+Accepts the legacy Role → Actor `fulfilled by` viewer edge through the crosswalk.
+Adds Actor and Role to the `dea:measures-subject` target vocabulary. Aligns the
+relationship registry, instance schema, SQLite, TypeScript, RDF and viewer
+projections; adds focused conformance coverage. Metamodel version advances to
+1.1.0 under the MINOR-addition rule.
+
 ### CR-MET-024: Entity Lifecycle Promotions (canonicalisation census)
 
 Eight entities scaffold→existing on fresh census evidence (PHR/JT/SKL/ISS/IFI + the ISC family); IFC and the four dossier-only entities deliberately stay scaffold at zero records. Registry regenerated.

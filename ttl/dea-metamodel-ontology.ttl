@@ -1,5 +1,5 @@
 # DEA Metamodel : OWL/RDF Turtle Serialization
-# Version: 1.0.0
+# Version: 1.1.0
 # Derived from normative source: metamodel/dea-metamodel.yaml (CR-001).
 # Canonical RDF representation of the DEA metamodel ontology.
 
@@ -17,7 +17,7 @@
 # ─── Ontology Declaration ──────────────────────────────────
 
 dea: a owl:Ontology ;
-    owl:versionInfo "1.0.0" ;
+    owl:versionInfo "1.1.0" ;
     rdfs:label "Digital Enterprise Architecture Metamodel" ;
     dct:description "Canonical entity, relationship, and attribute definitions for the DEA catalog ecosystem." ;
     dct:creator "TechneHub Labs" ;
@@ -467,6 +467,12 @@ dea:exposes a owl:ObjectProperty ;
     skos:definition "The source presents the target as an accessible interface, product, or representation to consumers." ;
     dea:category "serving" ;
     dea:inverseOf "dea:exposed-via" .
+
+dea:fulfills a owl:ObjectProperty ;
+    rdfs:label "Fulfils Role" ;
+    skos:definition "An Actor fulfils a defined Role within its Organizational Unit context." ;
+    dea:category "realization" ;
+    dea:inverseOf "dea:fulfilled-by" .
 
 dea:performs a owl:ObjectProperty ;
     rdfs:label "Performs" ;

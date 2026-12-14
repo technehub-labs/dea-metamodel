@@ -7,7 +7,7 @@
 metamodel:
   id: opendea
   name: OpenDEA Metamodel
-  version: 1.0.0
+  version: 1.1.0
   status: draft
   normative: true
   namespace:
@@ -4252,7 +4252,7 @@ relationships:
   supersedes: []
 - id: dea:measures-subject
   name: Measures Subject
-  definition: "The Measurement (source) targets the entity (target) that is being measured. Cardinality 1:1; every Measurement targets exactly one subject. The target list is the same as dea:measured-by's source list. CR-MET-003 declared the original 7-entity target list; CR-MET-007 extends it to 16 entity types (matching the extended dea:measured-by source list): AssessmentDimension, Control, DataEntity, MaturityModel, OrganizationalUnit, Policy, Risk, Service, ValueStream."
+  definition: "The Measurement (source) targets the entity (target) that is being measured. Cardinality 1:1; every Measurement targets exactly one subject. The target list is the same as dea:measured-by's source list. CR-MET-003 declared the original 7-entity target list; CR-MET-007 extended it to 16 entity types; CR-MET-025 adds Actor and Role, bringing the eligible subject set to 18 types."
   category: flow
   direction: source-to-target
   source:
@@ -4275,6 +4275,8 @@ relationships:
     - dea:Risk
     - dea:Service
     - dea:StrategicObjective
+    - dea:Actor
+    - dea:Role
     - dea:ValueStream
   cardinality:
     source: '1'
@@ -4514,6 +4516,29 @@ relationships:
   provenance: optional
   status: normative
   lifecycle: active
+- id: dea:fulfills
+  name: Fulfils Role
+  definition: "The Actor (source) fulfils the defined Role (target) within the Role's Organizational Unit context. Canonical direction is Actor to Role; dea:fulfilled-by is the generated inverse view. Each Actor fulfils exactly one Role through this relationship, while a Role may be fulfilled by zero or more Actors (source cardinality 0..*, target cardinality 1), preserving the upstream OpenDEAM v0.9.3 Role-to-Actor cardinality 1:0..N. This assignment is distinct from dea:performs (execution) and dea:requires (Role-to-Skill dependency)."
+  category: realization
+  direction: source-to-target
+  source:
+    types:
+    - dea:Actor
+  target:
+    types:
+    - dea:Role
+  cardinality:
+    source: 0..*
+    target: "1"
+  inverse: dea:fulfilled-by
+  transitive: false
+  symmetric: false
+  temporal: true
+  provenance: required
+  status: normative
+  lifecycle: active
+  supersedes:
+  - fulfilled by
 - id: dea:performs
   name: Performs
   definition: The source actor or organizational unit carries out the target process or function (section 12).

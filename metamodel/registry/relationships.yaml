@@ -924,6 +924,8 @@ relationships:
   - dea:Risk
   - dea:Service
   - dea:StrategicObjective
+  - dea:Actor
+  - dea:Role
   - dea:ValueStream
   target:
   - dea:PerformanceMetric

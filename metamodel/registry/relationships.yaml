@@ -432,6 +432,8 @@ relationships:
   - dea:Risk
   - dea:Service
   - dea:StrategicObjective
+  - dea:Actor
+  - dea:Role
   - dea:ValueStream
   inverse: dea:measured-by
   status: normative
@@ -559,6 +561,16 @@ relationships:
   target:
   - dea:IntegrationInterface
   inverse: dea:specified-by
+  status: normative
+  lifecycle: active
+- id: dea:fulfills
+  name: Fulfils Role
+  category: realization
+  source:
+  - dea:Actor
+  target:
+  - dea:Role
+  inverse: dea:fulfilled-by
   status: normative
   lifecycle: active
 - id: dea:performs
@@ -914,6 +926,8 @@ relationships:
   - dea:Risk
   - dea:Service
   - dea:StrategicObjective
+  - dea:Actor
+  - dea:Role
   - dea:ValueStream
   target:
   - dea:PerformanceMetric

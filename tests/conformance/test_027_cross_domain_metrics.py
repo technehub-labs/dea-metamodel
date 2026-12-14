@@ -26,8 +26,8 @@ def _rel_by_id(normative, rel_id):
 
 # -------- canonical-source invariants --------
 
-def test_measured_by_source_list_extended_to_16():
-    """dea:measured-by source list MUST be extended from 7 to 16 entities (CR-MET-007 section 4)."""
+def test_measured_by_source_list_extended_to_18():
+    """dea:measured-by source list MUST be extended to 18 entities (CR-MET-007 + CR-MET-025)."""
     rel = _rel_by_id(_normative(), "dea:measured-by")
     assert rel is not None
     expected = {
@@ -35,14 +35,14 @@ def test_measured_by_source_list_extended_to_16():
         "dea:BusinessCapability", "dea:BusinessProcess", "dea:BusinessService",
         "dea:Control", "dea:DataEntity", "dea:MaturityModel", "dea:OrganizationalUnit",
         "dea:Outcome", "dea:Policy", "dea:Risk", "dea:Service", "dea:StrategicObjective",
-        "dea:ValueStream",
+        "dea:Actor", "dea:Role", "dea:ValueStream",
     }
     actual = set(rel["source"]["types"])
-    assert actual == expected, f"CR-MET-007: dea:measured-by source must be {sorted(expected)} (got {sorted(actual)})"
+    assert actual == expected, f"CR-MET-025: dea:measured-by source must be {sorted(expected)} (got {sorted(actual)})"
 
 
-def test_measures_subject_target_list_extended_to_16():
-    """dea:measures-subject target list MUST be extended from 7 to 16 entities (CR-MET-007 section 8.2)."""
+def test_measures_subject_target_list_extended_to_18():
+    """dea:measures-subject target list MUST be extended to 18 entities (CR-MET-007 + CR-MET-025)."""
     rel = _rel_by_id(_normative(), "dea:measures-subject")
     assert rel is not None
     expected = {
@@ -50,10 +50,10 @@ def test_measures_subject_target_list_extended_to_16():
         "dea:BusinessCapability", "dea:BusinessProcess", "dea:BusinessService",
         "dea:Control", "dea:DataEntity", "dea:MaturityModel", "dea:OrganizationalUnit",
         "dea:Outcome", "dea:Policy", "dea:Risk", "dea:Service", "dea:StrategicObjective",
-        "dea:ValueStream",
+        "dea:Actor", "dea:Role", "dea:ValueStream",
     }
     actual = set(rel["target"]["types"])
-    assert actual == expected, f"CR-MET-007: dea:measures-subject target must be {sorted(expected)} (got {sorted(actual)})"
+    assert actual == expected, f"CR-MET-025: dea:measures-subject target must be {sorted(expected)} (got {sorted(actual)})"
 
 
 def test_applies_subject_source_list_extended_with_performance_metric():

@@ -23,7 +23,8 @@ export type RelationshipType =
   | 'consumes'
   | 'provides'
   | 'governs'
-  | 'measuredBy';
+  | 'measuredBy'
+  | 'fulfills';
 
 export interface EntityMetadata {
   created_at?: string;

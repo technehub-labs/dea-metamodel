@@ -468,6 +468,12 @@ dea:exposes a owl:ObjectProperty ;
     dea:category "serving" ;
     dea:inverseOf "dea:exposed-via" .
 
+dea:fulfills a owl:ObjectProperty ;
+    rdfs:label "Fulfils Role" ;
+    skos:definition "An Actor fulfils a defined Role within its Organizational Unit context." ;
+    dea:category "realization" ;
+    dea:inverseOf "dea:fulfilled-by" .
+
 dea:performs a owl:ObjectProperty ;
     rdfs:label "Performs" ;
     skos:definition "The source actor or organizational unit carries out the target process or function (section 12)." ;

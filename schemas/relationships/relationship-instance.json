@@ -75,6 +75,7 @@
         "executes",
         "exposes",
         "flows-to",
+        "fulfills",
         "from-state",
         "governs",
         "grants",

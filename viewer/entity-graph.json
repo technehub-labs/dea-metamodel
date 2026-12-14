@@ -2590,10 +2590,9 @@
       "cardinality": "1:0..N",
       "style": "solid",
       "rel_ids": [
-        "dea:responsible-for"
+        "dea:fulfills"
       ],
-      "canonical_inverse": true,
-      "disposition": "review-required"
+      "canonical_inverse": true
     },
     {
       "from": "CHI",

@@ -248,6 +248,7 @@ CREATE TABLE relationships (
         'uses',
         'exposes',
         'performs',
+        'fulfills',
         'executes',
         'orchestrates',
         'triggers',

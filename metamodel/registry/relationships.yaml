@@ -1,6 +1,6 @@
 # Relationship Registry; authoritative inventory, generated from metamodel/dea-metamodel.yaml
 # CR-002: single canonical relationship ontology (categories A-K, CR-2 section 4)
-registry_version: 1.1.0
+registry_version: 1.0.0
 relationships:
 - id: dea:has-provenance
   name: Has Provenance

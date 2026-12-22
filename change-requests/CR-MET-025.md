@@ -6,8 +6,8 @@
 | Owner | Emmanuel A. Otchere |
 | Author | Emmanuel A. Otchere |
 | **Reviewer** | Emmanuel A. Otchere |
-| Status | Proposed (implementation branch) |
-| Date | 2026-12-14 |
+| Status | Implemented (PR #227) |
+| Date | 2026-12-14; implemented 2026-12-14 |
 | Scope | Normative relationship semantics, relationship registry, relationship-instance schema, migration crosswalk, SQLite / TypeScript / RDF / viewer projections, conformance |
 | Related | dea-metamodel issue #222; dea-catalog-roles issue #45; OpenDEAM root model v0.9.3 |
 

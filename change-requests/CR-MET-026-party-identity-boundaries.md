@@ -5,6 +5,7 @@
 | CR id | CR-MET-026 |
 | Owner | Emmanuel A. Otchere |
 | Author | OpenDEA architecture programme |
+| **Reviewer** | Emmanuel A. Otchere |
 | Status | Proposed |
 | Date | 2026-12-22 |
 | Scope | Party identity semantics; Actor, Role, Person, Organization, Stakeholder, EcosystemActor and DigitalIdentity boundaries; cross-catalogue alignment |

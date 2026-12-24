@@ -8,6 +8,7 @@ measurements:
     name: Customer Retention Rate Measurement Q3 2026 (completed)
     type: Measurement
     version: 1.0.0
+    measurement_occurrence_id: 019b6d21-0000-7000-8000-000000000011
     applies_metric: dea:metric-customer-retention-rate@1.0.0
     measures_subject: dea:customer-segment-north-america-enterprise
     measurement_method: calculated
@@ -52,6 +53,7 @@ measurements:
     name: Mean Time to Recovery Measurement Q3 2026 (failed)
     type: Measurement
     version: 1.0.0
+    measurement_occurrence_id: 019b6d21-0000-7000-8000-000000000012
     applies_metric: dea:metric-mean-time-to-recovery@1.0.0
     measures_subject: dea:information-system-component-checkout-service
     measurement_method: automated
@@ -83,6 +85,7 @@ measurements:
     name: Data Completeness Measurement Q3 2026 (rejected)
     type: Measurement
     version: 1.0.0
+    measurement_occurrence_id: 019b6d21-0000-7000-8000-000000000013
     applies_metric: dea:metric-data-completeness@1.0.0
     measures_subject: dea:data-entity-customer-profile
     measurement_method: automated
@@ -120,6 +123,7 @@ measurements:
     name: Customer Retention Rate Measurement Q4 2026 (cancelled)
     type: Measurement
     version: 1.0.0
+    measurement_occurrence_id: 019b6d21-0000-7000-8000-000000000014
     applies_metric: dea:metric-customer-retention-rate@1.0.0
     measures_subject: dea:customer-segment-north-america-enterprise
     measurement_method: manual
@@ -146,6 +150,7 @@ measurements:
     name: Employee Engagement Score Measurement Q3 2026 (AI-assisted)
     type: Measurement
     version: 1.0.0
+    measurement_occurrence_id: 019b6d21-0000-7000-8000-000000000015
     applies_metric: dea:metric-employee-engagement-score@1.0.0
     measures_subject: dea:organizational-unit-global-engineering
     measurement_method: ai_assisted
@@ -189,6 +194,7 @@ measurements:
     name: Customer Retention Rate Measurement Q2 2026 (superseded)
     type: Measurement
     version: 1.0.0
+    measurement_occurrence_id: 019b6d21-0000-7000-8000-000000000016
     applies_metric: dea:metric-customer-retention-rate@1.0.0
     measures_subject: dea:customer-segment-north-america-enterprise
     measurement_method: calculated
@@ -242,6 +248,7 @@ measurement_observations:
     name: Customer Retention Rate Observation Q3 2026
     type: MeasurementObservation
     version: 1.0.0
+    observation_occurrence_id: 019b6d21-0000-7000-8000-000000000017
     produced_by: dea:measurement-2026-q3-customer-retention-completed
     value: 0.924
     unit: ratio
@@ -255,6 +262,7 @@ measurement_observations:
     name: Employee Engagement Score Observation Q3 2026 (AI-assisted)
     type: MeasurementObservation
     version: 1.0.0
+    observation_occurrence_id: 019b6d21-0000-7000-8000-000000000018
     produced_by: dea:measurement-2026-q3-employee-engagement-ai-assisted
     value: 4.1
     unit: ordinal-1-5
@@ -270,6 +278,7 @@ measurement_observations:
     name: Customer Retention Rate Observation Q2 2026 (superseded)
     type: MeasurementObservation
     version: 1.0.0
+    observation_occurrence_id: 019b6d21-0000-7000-8000-000000000019
     produced_by: dea:measurement-2026-q2-customer-retention-superseded
     value: 0.918
     unit: ratio
@@ -283,6 +292,7 @@ measurement_observations:
     name: Customer Retention Rate Observation Q2 2026 (corrected)
     type: MeasurementObservation
     version: 1.0.0
+    observation_occurrence_id: 019b6d21-0000-7000-8000-000000000020
     produced_by: dea:measurement-2026-q2-customer-retention-superseded
     value: 0.921
     unit: ratio

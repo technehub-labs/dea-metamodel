@@ -3,6 +3,7 @@
 CR-MET-004 binding CR-MET-001 / CR-MET-003 and ADR-MET-002.
 """
 import json
+import re
 
 import yaml
 

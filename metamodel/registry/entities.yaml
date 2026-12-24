@@ -888,7 +888,7 @@ entities:
   abstract: false
   status: normative
   lifecycle: proposed
-  catalog_repo: null
+  catalog_repo: dea-catalog-measurements
   membership:
     kind: core
     profile: null
@@ -899,7 +899,7 @@ entities:
   abstract: false
   status: normative
   lifecycle: proposed
-  catalog_repo: null
+  catalog_repo: dea-catalog-measurements
   membership:
     kind: core
     profile: null
@@ -1702,7 +1702,7 @@ entities:
   abstract: false
   status: normative
   lifecycle: proposed
-  catalog_repo: null
+  catalog_repo: dea-catalog-measurements
   membership:
     kind: profile
     profile: dea:assessment
@@ -1713,7 +1713,7 @@ entities:
   abstract: false
   status: normative
   lifecycle: proposed
-  catalog_repo: null
+  catalog_repo: dea-catalog-measurements
   membership:
     kind: profile
     profile: dea:assessment

@@ -256,5 +256,4 @@ def test_runtime_occurrence_identity_fields_are_declared():
     ]:
         assert field in props, f"CR-MET-027: missing {field}"
         assert props[field]["type"] == "string"
-        assert "7[0-9a-f]" in props[field]["pattern"], \\
-            f"CR-MET-027: {field} must constrain UUIDv7"
+        assert "7[0-9a-f]" in props[field]["pattern"], f"CR-MET-027: {field} must constrain UUIDv7"

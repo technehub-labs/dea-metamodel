@@ -7,6 +7,7 @@ measurements:
     name: Customer Retention Rate Measurement Q3 2026
     type: Measurement
     version: 1.0.0
+    measurement_occurrence_id: 019b6d20-0000-7000-8000-000000000001
     applies_metric: dea:metric-customer-retention-rate@1.0.0
     measures_subject: dea:customer-segment-north-america-enterprise
     measurement_method: calculated
@@ -30,6 +31,7 @@ measurements:
     name: Employee Engagement Score Measurement Q3 2026
     type: Measurement
     version: 1.0.0
+    measurement_occurrence_id: 019b6d20-0000-7000-8000-000000000002
     applies_metric: dea:metric-employee-engagement-score@1.0.0
     measures_subject: dea:organizational-unit-global-engineering
     measurement_method: manual
@@ -47,6 +49,7 @@ measurements:
     name: Mean Time to Recovery Measurement Q3 2026
     type: Measurement
     version: 1.0.0
+    measurement_occurrence_id: 019b6d20-0000-7000-8000-000000000003
     applies_metric: dea:metric-mean-time-to-recovery@1.0.0
     measures_subject: dea:information-system-component-checkout-service
     measurement_method: automated
@@ -63,6 +66,7 @@ measurements:
     name: Data Completeness Measurement Q3 2026 (failed)
     type: Measurement
     version: 1.0.0
+    measurement_occurrence_id: 019b6d20-0000-7000-8000-000000000004
     applies_metric: dea:metric-data-completeness@1.0.0
     measures_subject: dea:data-entity-customer-profile
     measurement_method: automated
@@ -82,6 +86,7 @@ measurement_observations:
     name: Customer Retention Rate Observation Q3 2026
     type: MeasurementObservation
     version: 1.0.0
+    observation_occurrence_id: 019b6d20-0000-7000-8000-000000000005
     produced_by: dea:measurement-2026-q3-customer-retention
     value: 0.924
     unit: ratio
@@ -101,6 +106,7 @@ measurement_observations:
     name: Employee Engagement Score Observation Q3 2026 (wave 1)
     type: MeasurementObservation
     version: 1.0.0
+    observation_occurrence_id: 019b6d20-0000-7000-8000-000000000006
     produced_by: dea:measurement-2026-q3-employee-engagement
     value: 4.2
     unit: ordinal-1-5
@@ -115,6 +121,7 @@ measurement_observations:
     name: Employee Engagement Score Observation Q3 2026 (wave 2)
     type: MeasurementObservation
     version: 1.0.0
+    observation_occurrence_id: 019b6d20-0000-7000-8000-000000000007
     produced_by: dea:measurement-2026-q3-employee-engagement
     value: 3.8
     unit: ordinal-1-5
@@ -129,6 +136,7 @@ measurement_observations:
     name: Mean Time to Recovery Observation Q3 2026
     type: MeasurementObservation
     version: 1.0.0
+    observation_occurrence_id: 019b6d20-0000-7000-8000-000000000008
     produced_by: dea:measurement-2026-q3-mean-time-to-recovery
     value: 142
     unit: minutes
@@ -143,6 +151,7 @@ measurement_observations:
     name: Mean Time to Recovery Observation Q3 2026 (superseded)
     type: MeasurementObservation
     version: 1.0.0
+    observation_occurrence_id: 019b6d20-0000-7000-8000-000000000009
     produced_by: dea:measurement-2026-q3-mean-time-to-recovery
     value: 158
     unit: minutes
@@ -158,6 +167,7 @@ measurement_observations:
     name: Data Completeness Observation Q3 2026
     type: MeasurementObservation
     version: 1.0.0
+    observation_occurrence_id: 019b6d20-0000-7000-8000-000000000010
     produced_by: dea:measurement-2026-q3-data-completeness-success
     value: 0.987
     unit: ratio

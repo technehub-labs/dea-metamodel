@@ -21,7 +21,8 @@
       "pattern": "^[a-z][a-z0-9-]*:[a-z0-9-]+$",
       "examples": [
         "dea:measurement-observation-2026-12-31-api-adoption-rate-division-east"
-      ]
+      ],
+      "description": "Catalogue-specific records use dea:measurement-observation-<sha256> over produced_by and observation_occurrence_id. The metamodel accepts the general stable identifier form; the catalogue admission profile enforces the digest."
     },
     "type": {
       "type": "string",
@@ -201,6 +202,11 @@
       "minimum": 0,
       "maximum": 1,
       "description": "Optional confidence value in the range 0..1."
+    },
+    "observation_occurrence_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "description": "UUIDv7 identifying one immutable MeasurementObservation output. Reuse for transport retries of the same output; issue a new value for a distinct output or correction. Required by the measurement-catalogue admission profile (CR-MET-027); optional in the base schema for backward compatibility."
     },
     "relationships": {
       "type": "array",

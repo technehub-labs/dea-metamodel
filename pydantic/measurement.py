@@ -53,3 +53,5 @@ class Measurement(Entity):
     """Reference to the responsible party. Full governance object spec in CR-MET-010."""
     configuration: Optional[dict[str, Any]] = None
     """Configuration parameters necessary to reproduce the result. Full specification in CR-MET-003."""
+    measurement_occurrence_id: Optional[str] = None
+    """UUIDv7 identifying one immutable Measurement execution attempt. Reuse for transport retries of the same attempt; issue a new value for a new retry attempt or correction. Required by the measurement-catalogue admission profile (CR-MET-027); optional in the base schema for backward compatibility."""

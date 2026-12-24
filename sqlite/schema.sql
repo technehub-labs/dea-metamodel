@@ -1001,7 +1001,8 @@ CREATE TABLE IF NOT EXISTS measurements (
     context              TEXT,
     temporal             TEXT,
     responsible_party    TEXT,
-    configuration        TEXT
+    configuration        TEXT,
+    measurement_occurrence_id TEXT
 );
 
 CREATE TABLE IF NOT EXISTS measurement_observations (
@@ -1028,7 +1029,8 @@ CREATE TABLE IF NOT EXISTS measurement_observations (
     correction_reason    TEXT,
     corrects_observation_ref TEXT,
     supersedes_observation_reason TEXT,
-    confidence           REAL
+    confidence           REAL,
+    observation_occurrence_id TEXT
 );
 
 CREATE TABLE IF NOT EXISTS baselines (

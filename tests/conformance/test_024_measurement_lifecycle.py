@@ -3,6 +3,7 @@
 CR-MET-004 binding CR-MET-001 / CR-MET-003 and ADR-MET-002.
 """
 import json
+import re
 
 import yaml
 
@@ -302,3 +303,23 @@ def test_idempotency_rules_declared():
         f"CR-MET-004: idempotency key_field must be 'logical_measurement_event' (got {idem.get('key_field')!r})"
     for rule in ("rule_1", "rule_2", "rule_3"):
         assert idem.get(rule), f"CR-MET-004: idempotency {rule} must be declared"
+
+
+def test_measurement_and_observation_occurrence_ids_are_unique_uuidv7():
+    """CR-MET-027: every runtime fixture has a unique immutable occurrence token."""
+    fixture = _fixtures()
+    pattern = re.compile(
+        r"^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    )
+    measurement_ids = [
+        record.get("measurement_occurrence_id")
+        for record in fixture.get("measurements", [])
+    ]
+    observation_ids = [
+        record.get("observation_occurrence_id")
+        for record in fixture.get("measurement_observations", [])
+    ]
+    assert measurement_ids and all(pattern.fullmatch(value or "") for value in measurement_ids)
+    assert observation_ids and all(pattern.fullmatch(value or "") for value in observation_ids)
+    assert len(measurement_ids) == len(set(measurement_ids))
+    assert len(observation_ids) == len(set(observation_ids))

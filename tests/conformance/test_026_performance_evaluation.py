@@ -3,6 +3,7 @@
 CR-MET-006 binding CR-MET-001 / CR-MET-003 / CR-MET-005 and ADR-MET-005.
 """
 import json
+import re
 
 import yaml
 
@@ -276,3 +277,17 @@ def test_interprets_target_includes_measurement_observation():
         "CR-MET-006: dea:interprets target must include dea:MeasurementObservation"
     assert "dea:Observation" in targets, \
         "CR-MET-006: dea:interprets target must include dea:Observation (assessment-side sibling)"
+
+def test_baseline_and_target_ids_accept_stable_lowercase_catalogue_identifiers():
+    """CR-MET-027: identity-key digests use lowercase catalogue ID prefixes."""
+    schemas = _schemas()
+    fixtures = _fixtures()
+    for schema_name, collection, prefix in [
+        ("baseline", "baselines", "dea:baseline-"),
+        ("performance-target", "performance_targets", "dea:performance-target-"),
+    ]:
+        pattern = schemas[schema_name]["properties"]["id"]["pattern"]
+        digest_id = prefix + ("a" * 64)
+        assert re.fullmatch(pattern, digest_id), f"CR-MET-027: {schema_name} schema rejects canonical identity-key digest IDs"
+        for record in fixtures.get(collection, []):
+            assert re.fullmatch(pattern, record["id"]), f"CR-MET-027: {schema_name} fixture ID does not conform: {record['id']}"

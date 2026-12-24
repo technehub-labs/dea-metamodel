@@ -243,3 +243,17 @@ def test_observation_observation_status_enum():
     for o in fx["measurement_observations"]:
         assert o["observation_status"] in allowed, \
             f"CR-MET-003: observation {o['id']} status {o['observation_status']!r} not in {sorted(allowed)}"
+
+
+def test_runtime_occurrence_identity_fields_are_declared():
+    """CR-MET-027: runtime record profiles need stable per-attempt/output identity tokens."""
+    schemas = _schemas()
+    measurement = schemas["measurement"]["properties"]
+    observation = schemas["measurement-observation"]["properties"]
+    for props, field in [
+        (measurement, "measurement_occurrence_id"),
+        (observation, "observation_occurrence_id"),
+    ]:
+        assert field in props, f"CR-MET-027: missing {field}"
+        assert props[field]["type"] == "string"
+        assert "7[0-9a-f]" in props[field]["pattern"], f"CR-MET-027: {field} must constrain UUIDv7"

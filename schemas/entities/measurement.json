@@ -23,7 +23,8 @@
       "pattern": "^[a-z][a-z0-9-]*:[a-z0-9-]+$",
       "examples": [
         "dea:measurement-2026-q4-api-adoption-rate-division-east"
-      ]
+      ],
+      "description": "Catalogue-specific records use dea:measurement-<sha256> over the canonical immutable execution identity tuple. The metamodel accepts the general stable identifier form; the catalogue admission profile enforces the digest."
     },
     "type": {
       "type": "string",
@@ -224,6 +225,11 @@
     },
     "metadata": {
       "$ref": "entity.json#/properties/metadata"
+    },
+    "measurement_occurrence_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "description": "UUIDv7 identifying one immutable Measurement execution attempt. Reuse for transport retries of the same attempt; issue a new value for a new retry attempt or correction. Required by the measurement-catalogue admission profile (CR-MET-027); optional in the base schema for backward compatibility."
     }
   }
 }

@@ -287,8 +287,6 @@ def test_baseline_and_target_ids_accept_stable_lowercase_catalogue_identifiers()
     ]:
         pattern = schemas[schema_name]["properties"]["id"]["pattern"]
         digest_id = prefix + ("a" * 64)
-        assert re.fullmatch(pattern, digest_id), \\
-            f"CR-MET-027: {schema_name} schema rejects canonical identity-key digest IDs"
+        assert re.fullmatch(pattern, digest_id), f"CR-MET-027: {schema_name} schema rejects canonical identity-key digest IDs"
         for record in fixtures.get(collection, []):
-            assert re.fullmatch(pattern, record["id"]), \\
-                f"CR-MET-027: {schema_name} fixture ID does not conform: {record['id']}"
+            assert re.fullmatch(pattern, record["id"]), f"CR-MET-027: {schema_name} fixture ID does not conform: {record['id']}"

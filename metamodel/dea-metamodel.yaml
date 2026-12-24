@@ -1914,7 +1914,7 @@ entities:
 - id: dea:Measurement
   name: Measurement
   legacy_ids: []
-  definition: "The execution or application of a Metric to a particular subject, within a defined context, using an identified measurement method and applicable configuration. A Measurement carries the applies-metric reference to the Metric definition version applied, the measures-subject reference to the entity that was measured, the temporal context, the responsible party, any configuration parameters necessary to reproduce the result, and (where supplied) a measurement_occurrence_id that identifies one immutable execution attempt independently of the logical_measurement_event idempotency key. A Measurement MAY produce zero or more MeasurementObservations. (CR-MET-001 binding ADR-MET-002; full attribute set in CR-MET-003.)"
+  definition: "The execution or application of a Metric to a particular subject, within a defined context, using an identified measurement method and applicable configuration. A Measurement carries the applies-metric reference to the Metric definition version applied, the measures-subject reference to the entity that was measured, the temporal context, the responsible party, and any configuration parameters necessary to reproduce the result. A Measurement MAY produce zero or more MeasurementObservations. (CR-MET-001 binding ADR-MET-002; full attribute set in CR-MET-003.)"
   layer: null
   dimension: measurement-dimension
   building_block: null
@@ -1934,7 +1934,7 @@ entities:
 - id: dea:MeasurementObservation
   name: Measurement Observation
   legacy_ids: []
-  definition: "The recorded result of a Measurement. Captures the resulting value, the unit, the temporal context of the value (when the value was obtained), the confidence (if applicable), the provenance reference, and (where supplied) an observation_occurrence_id that identifies one immutable output independently of its parent Measurement. A MeasurementObservation is a sibling of the existing assessment-side dea:Observation (CR-5 27). The two are distinct concepts on the assessment-vs-measurement axis and MUST NOT be merged, re-membershiped, or supersed-ed. (CR-MET-001 binding ADR-MET-002; user clarification 2026-10-18; full attribute set in CR-MET-003.)"
+  definition: "The recorded result of a Measurement. Captures the resulting value, the unit, the temporal context of the value (when the value was obtained), the confidence (if applicable), and the provenance reference. A MeasurementObservation is a sibling of the existing assessment-side dea:Observation (CR-5 27). The two are distinct concepts on the assessment-vs-measurement axis and MUST NOT be merged, re-membershiped, or supersed-ed. (CR-MET-001 binding ADR-MET-002; user clarification 2026-10-18; full attribute set in CR-MET-003.)"
   layer: null
   dimension: measurement-dimension
   building_block: null

@@ -2,7 +2,7 @@
   "$schema": "https://technehub-labs.github.io/dea-metamodel/viewer/entity-graph.schema.json",
   "metamodel_version": "1.0.0",
   "opendeam_model_repo": "technehub-labs/dea-architecture-framework",
-  "opendeam_model_pin": "v0.9.3",
+  "opendeam_model_pin": "v0.9.4",
   "description": "Entity-to-repo mapping for the interactive metamodel viewer, generated from the OpenDEAM root model (dea-architecture-framework). Do not edit manually; regenerate with .github/scripts/generate_entity_graph.py. As of OpenDEAM v0.2.0 (ADR-0002), measurement is an orthogonal dimension: dimension entities carry `dimension` instead of `layer`, and relationships carry rel_type + cardinality (style is derived). As of v0.2.1 (CR-CATALOG-STRUCT-07b), each entity whose catalog_repo matches a known conformant adopter carries a `catalog_summary` field with the latest CATALOG.yaml counts (entity_count, canonical, candidates, retired, research_files), latest_modified date, metamodel_version, and abbreviation; populated at build time from the cross-repo consumer (vendored at .github/scripts/cross_repo_consumer/).",
   "viewer_route": "/metamodel/",
   "viewer_url": "https://technehub-labs.github.io/metamodel/",
@@ -130,7 +130,7 @@
         "metamodel_version": "1.0.0",
         "abbreviation": "EP",
         "catalog_name": "Ecosystem Platform",
-        "generated_at": "2026-12-14T06:55:55Z"
+        "generated_at": "2026-12-24T02:26:31Z"
       }
     },
     {
@@ -160,7 +160,7 @@
         "metamodel_version": "1.0.0",
         "abbreviation": "JT",
         "catalog_name": "Journey Touchpoint",
-        "generated_at": "2026-12-14T06:55:55Z"
+        "generated_at": "2026-12-24T02:26:30Z"
       }
     },
     {
@@ -190,7 +190,7 @@
         "metamodel_version": "1.0.0",
         "abbreviation": "SH",
         "catalog_name": "Stakeholders",
-        "generated_at": "2026-12-14T06:55:46Z"
+        "generated_at": "2026-12-24T02:26:20Z"
       }
     },
     {
@@ -260,7 +260,7 @@
         "metamodel_version": "1.0.0",
         "abbreviation": "AP",
         "catalog_name": "Architecture Pattern",
-        "generated_at": "2026-12-14T06:55:59Z"
+        "generated_at": "2026-12-24T02:26:36Z"
       }
     },
     {
@@ -326,7 +326,7 @@
         "metamodel_version": "1.0.0",
         "abbreviation": "CTL",
         "catalog_name": "Control",
-        "generated_at": "2026-12-14T06:55:49Z"
+        "generated_at": "2026-12-24T02:26:23Z"
       }
     },
     {
@@ -370,7 +370,7 @@
         "metamodel_version": "1.0.0",
         "abbreviation": "EXP",
         "catalog_name": "Experiment",
-        "generated_at": "2026-12-14T06:56:02Z"
+        "generated_at": "2026-12-24T02:26:40Z"
       }
     },
     {
@@ -402,7 +402,7 @@
         "metamodel_version": "1.0.0",
         "abbreviation": "GRD",
         "catalog_name": "Guardrail",
-        "generated_at": "2026-12-14T06:55:50Z"
+        "generated_at": "2026-12-24T02:26:25Z"
       }
     },
     {
@@ -432,7 +432,7 @@
         "metamodel_version": "1.0.0",
         "abbreviation": "II",
         "catalog_name": "Investment Initiative",
-        "generated_at": "2026-12-14T06:55:55Z"
+        "generated_at": "2026-12-24T02:26:30Z"
       }
     },
     {
@@ -476,7 +476,7 @@
         "metamodel_version": "1.0.0",
         "abbreviation": "REG",
         "catalog_name": "Regulation",
-        "generated_at": "2026-12-14T06:55:49Z"
+        "generated_at": "2026-12-24T02:26:24Z"
       }
     },
     {
@@ -523,7 +523,7 @@
         "metamodel_version": "1.0.0",
         "abbreviation": "RSK",
         "catalog_name": "Risk",
-        "generated_at": "2026-12-14T06:55:52Z"
+        "generated_at": "2026-12-24T02:26:27Z"
       }
     },
     {
@@ -553,7 +553,7 @@
         "metamodel_version": "1.0.0",
         "abbreviation": "SIG",
         "catalog_name": "Signal",
-        "generated_at": "2026-12-14T06:56:03Z"
+        "generated_at": "2026-12-24T02:26:41Z"
       }
     },
     {
@@ -583,7 +583,7 @@
         "metamodel_version": "1.0.0",
         "abbreviation": "SO",
         "catalog_name": "Strategic Objective",
-        "generated_at": "2026-12-14T06:55:51Z"
+        "generated_at": "2026-12-24T02:26:25Z"
       }
     },
     {
@@ -635,7 +635,7 @@
         "metamodel_version": "1.0.0",
         "abbreviation": "TRE",
         "catalog_name": "Technology Radar Entry",
-        "generated_at": "2026-12-14T06:56:01Z"
+        "generated_at": "2026-12-24T02:26:38Z"
       }
     },
     {
@@ -745,7 +745,7 @@
         "metamodel_version": "1.0.0",
         "abbreviation": "BP",
         "catalog_name": "Business Process",
-        "generated_at": "2026-12-14T06:55:46Z"
+        "generated_at": "2026-12-24T02:26:19Z"
       }
     },
     {
@@ -776,7 +776,7 @@
         "metamodel_version": "^0.2.1",
         "abbreviation": "DBSF",
         "catalog_name": "Digital Business Service Factory",
-        "generated_at": "2026-12-14T06:55:46Z"
+        "generated_at": "2026-12-24T02:26:19Z"
       }
     },
     {
@@ -813,7 +813,7 @@
         "metamodel_version": "1.0.0",
         "abbreviation": "BC",
         "catalog_name": "Business Capability",
-        "generated_at": "2026-12-14T06:55:46Z"
+        "generated_at": "2026-12-24T02:26:19Z"
       }
     },
     {
@@ -857,7 +857,7 @@
         "metamodel_version": "1.0.0",
         "abbreviation": "CHI",
         "catalog_name": "Change Initiative",
-        "generated_at": "2026-12-14T06:55:54Z"
+        "generated_at": "2026-12-24T02:26:29Z"
       }
     },
     {
@@ -889,7 +889,7 @@
         "metamodel_version": "1.0.0",
         "abbreviation": "FR",
         "catalog_name": "Financial Resource",
-        "generated_at": "2026-12-14T06:56:06Z"
+        "generated_at": "2026-12-24T02:26:45Z"
       }
     },
     {
@@ -921,7 +921,7 @@
         "metamodel_version": "1.0.0",
         "abbreviation": "INR",
         "catalog_name": "Intangible Resource",
-        "generated_at": "2026-12-14T06:56:07Z"
+        "generated_at": "2026-12-24T02:26:45Z"
       }
     },
     {
@@ -994,7 +994,7 @@
         "metamodel_version": "1.0.0",
         "abbreviation": "PHR",
         "catalog_name": "Physical Resource",
-        "generated_at": "2026-12-14T06:56:08Z"
+        "generated_at": "2026-12-24T02:26:47Z"
       }
     },
     {
@@ -1099,7 +1099,7 @@
         "metamodel_version": "^0.2.1",
         "abbreviation": "DBSF",
         "catalog_name": "Digital Business Service Factory",
-        "generated_at": "2026-12-14T06:55:46Z"
+        "generated_at": "2026-12-24T02:26:19Z"
       }
     },
     {
@@ -1191,7 +1191,7 @@
         "metamodel_version": "1.0.0",
         "abbreviation": "AIM",
         "catalog_name": "AI/ML Model",
-        "generated_at": "2026-12-14T06:56:01Z"
+        "generated_at": "2026-12-24T02:26:39Z"
       }
     },
     {
@@ -1225,7 +1225,7 @@
         "metamodel_version": "1.0.0",
         "abbreviation": "DE",
         "catalog_name": "Data Entity",
-        "generated_at": "2026-12-14T06:55:49Z"
+        "generated_at": "2026-12-24T02:26:23Z"
       }
     },
     {
@@ -1255,7 +1255,7 @@
         "metamodel_version": "1.0.0",
         "abbreviation": "DI",
         "catalog_name": "Digital Identity",
-        "generated_at": "2026-12-14T06:56:04Z"
+        "generated_at": "2026-12-24T02:26:41Z"
       }
     },
     {
@@ -1286,7 +1286,7 @@
         "metamodel_version": "1.0.0",
         "abbreviation": "DP",
         "catalog_name": "Data Product",
-        "generated_at": "2026-12-14T06:56:05Z"
+        "generated_at": "2026-12-24T02:26:43Z"
       }
     },
     {
@@ -1316,7 +1316,7 @@
         "metamodel_version": "1.0.0",
         "abbreviation": "EVT",
         "catalog_name": "Event",
-        "generated_at": "2026-12-14T06:55:53Z"
+        "generated_at": "2026-12-24T02:26:28Z"
       }
     },
     {
@@ -1348,7 +1348,7 @@
         "metamodel_version": "1.0.0",
         "abbreviation": "IA",
         "catalog_name": "Information Asset",
-        "generated_at": "2026-12-14T06:55:49Z"
+        "generated_at": "2026-12-24T02:26:23Z"
       }
     },
     {
@@ -1437,7 +1437,7 @@
         "metamodel_version": "1.0.0",
         "abbreviation": "KA",
         "catalog_name": "Knowledge Asset",
-        "generated_at": "2026-12-14T06:55:50Z"
+        "generated_at": "2026-12-24T02:26:24Z"
       }
     },
     {
@@ -1467,7 +1467,7 @@
         "metamodel_version": "1.0.0",
         "abbreviation": "MDP",
         "catalog_name": "Model Deployment",
-        "generated_at": "2026-12-14T06:56:03Z"
+        "generated_at": "2026-12-24T02:26:41Z"
       }
     },
     {
@@ -1498,7 +1498,7 @@
         "metamodel_version": "1.0.0",
         "abbreviation": "MDP",
         "catalog_name": "Model Deployment",
-        "generated_at": "2026-12-14T06:56:03Z"
+        "generated_at": "2026-12-24T02:26:41Z"
       }
     },
     {
@@ -1551,7 +1551,7 @@
         "metamodel_version": "1.0.0",
         "abbreviation": "API",
         "catalog_name": "API",
-        "generated_at": "2026-12-14T06:55:58Z"
+        "generated_at": "2026-12-24T02:26:34Z"
       }
     },
     {
@@ -1694,7 +1694,7 @@
         "metamodel_version": "1.0.0",
         "abbreviation": "PS",
         "catalog_name": "Platform Service",
-        "generated_at": "2026-12-14T06:55:57Z"
+        "generated_at": "2026-12-24T02:26:33Z"
       }
     },
     {
@@ -1746,7 +1746,7 @@
         "metamodel_version": "1.0.0",
         "abbreviation": "AP",
         "catalog_name": "Architecture Pattern",
-        "generated_at": "2026-12-14T06:55:59Z"
+        "generated_at": "2026-12-24T02:26:36Z"
       }
     },
     {
@@ -1771,8 +1771,8 @@
       "entity_id": "dea:entity-baseline",
       "class_alias": "BSL",
       "display_name": "Baseline",
-      "catalog_repo": null,
-      "repo_url": null,
+      "catalog_repo": "dea-catalog-measurements",
+      "repo_url": "https://github.com/technehub-labs/dea-catalog-measurements",
       "status": "planned",
       "description": "A declared reference point for comparison, carrying a value, unit, scale, and the basis on which it was established.",
       "dimension": "measurement-dimension",
@@ -1866,8 +1866,8 @@
       "entity_id": "dea:entity-measurement",
       "class_alias": "MMT",
       "display_name": "Measurement",
-      "catalog_repo": null,
-      "repo_url": null,
+      "catalog_repo": "dea-catalog-measurements",
+      "repo_url": "https://github.com/technehub-labs/dea-catalog-measurements",
       "status": "planned",
       "description": "The execution or application of a Metric to a subject within a defined context, using an identified measurement method and applicable configuration.",
       "dimension": "measurement-dimension",
@@ -1884,8 +1884,8 @@
       "entity_id": "dea:entity-measurement-observation",
       "class_alias": "MOBS",
       "display_name": "Measurement Observation",
-      "catalog_repo": null,
-      "repo_url": null,
+      "catalog_repo": "dea-catalog-measurements",
+      "repo_url": "https://github.com/technehub-labs/dea-catalog-measurements",
       "status": "planned",
       "description": "A single recorded result produced by a Measurement, carrying the observed value, unit, method, and temporal context.",
       "dimension": "measurement-dimension",
@@ -1960,8 +1960,8 @@
       "entity_id": "dea:entity-performance-target",
       "class_alias": "PTG",
       "display_name": "Performance Target",
-      "catalog_repo": null,
-      "repo_url": null,
+      "catalog_repo": "dea-catalog-measurements",
+      "repo_url": "https://github.com/technehub-labs/dea-catalog-measurements",
       "status": "planned",
       "description": "A declared value or band that a measured result is intended to meet, bound to a Metric and a ReportingPeriod.",
       "dimension": "measurement-dimension",
@@ -3642,7 +3642,7 @@
     {
       "id": "dea:measures-subject",
       "name": "Measures Subject",
-      "definition": "The Measurement (source) targets the entity (target) that is being measured. Cardinality 1:1; every Measurement targets exactly one subject. The target list is the same as dea:measured-by's source list. CR-MET-003 declared the original 7-entity target list; CR-MET-007 extends it to 16 entity types (matching the extended dea:measured-by source list): AssessmentDimension, Control, DataEntity, MaturityModel, OrganizationalUnit, Policy, Risk, Service, ValueStream.",
+      "definition": "The Measurement (source) targets the entity (target) that is being measured. Cardinality 1:1; every Measurement targets exactly one subject. The target list is the same as dea:measured-by's source list. CR-MET-003 declared the original 7-entity target list; CR-MET-007 extended it to 16 entity types; CR-MET-025 adds Actor and Role, bringing the eligible subject set to 18 types.",
       "category": "flow",
       "direction": "source-to-target",
       "cardinality": {
@@ -3741,6 +3741,19 @@
         "target": "0..*"
       },
       "inverse": "dea:specified-by",
+      "lifecycle": "active"
+    },
+    {
+      "id": "dea:fulfills",
+      "name": "Fulfils Role",
+      "definition": "The Actor (source) fulfils the defined Role (target) within the Role's Organizational Unit context. Canonical direction is Actor to Role; dea:fulfilled-by is the generated inverse view. Each Actor fulfils exactly one Role through this relationship, while a Role may be fulfilled by zero or more Actors (source cardinality 0..*, target cardinality 1), preserving the upstream OpenDEAM v0.9.3 Role-to-Actor cardinality 1:0..N. This assignment is distinct from dea:performs (execution) and dea:requires (Role-to-Skill dependency).",
+      "category": "realization",
+      "direction": "source-to-target",
+      "cardinality": {
+        "source": "0..*",
+        "target": "1"
+      },
+      "inverse": "dea:fulfilled-by",
       "lifecycle": "active"
     },
     {
@@ -4006,7 +4019,7 @@
     {
       "id": "dea:measured-by",
       "name": "Measured By",
-      "definition": "The source's performance, health, or maturity is quantified by the target metric. CR-MET-007 extended source types from 7 to 16 (added: AssessmentDimension, Control, DataEntity, MaturityModel, OrganizationalUnit, Policy, Risk, Service, ValueStream) covering user-supplied cross-domain integration domains (Strategy, Organization, Business architecture, Value architecture, Product and service, Information architecture, Technology architecture, Governance, Transformation, Maturity). Deferred entities that do not exist yet (Strategy, Initiative, Function, ValueStage, CustomerSegment, Journey, Experience, Product, ServiceOffering, InformationObject, InformationSystem, Infrastructure, TransformationInitiative) to future per-domain CRs.",
+      "definition": "The source's performance, health, or maturity is quantified by the target metric. CR-MET-007 extended source types from 7 to 16; CR-MET-025 adds Actor and Role, bringing the source set to 18. The eligible entities cover enterprise, organizational, operational, governance, and measurement domains.",
       "category": "assessment",
       "direction": "source-to-target",
       "cardinality": {

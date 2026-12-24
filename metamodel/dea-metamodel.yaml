@@ -1922,7 +1922,7 @@ entities:
   status: normative
   lifecycle: proposed
   class_alias: MMT
-  catalog_repo: null
+  catalog_repo: dea-catalog-measurements
   artifacts:
     json_schema: schemas/entities/measurement.json
     sqlite_table: measurements
@@ -1942,7 +1942,7 @@ entities:
   status: normative
   lifecycle: proposed
   class_alias: MOBS
-  catalog_repo: null
+  catalog_repo: dea-catalog-measurements
   artifacts:
     json_schema: schemas/entities/measurement-observation.json
     sqlite_table: measurement_observations
@@ -3402,7 +3402,7 @@ entities:
   status: normative
   lifecycle: proposed
   class_alias: BSL
-  catalog_repo: null
+  catalog_repo: dea-catalog-measurements
   artifacts:
     json_schema: schemas/entities/baseline.json
     sqlite_table: baselines
@@ -3422,7 +3422,7 @@ entities:
   status: normative
   lifecycle: proposed
   class_alias: PTG
-  catalog_repo: null
+  catalog_repo: dea-catalog-measurements
   artifacts:
     json_schema: schemas/entities/performance-target.json
     sqlite_table: performance_targets

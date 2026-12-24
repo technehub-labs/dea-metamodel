@@ -99,6 +99,9 @@ def check_stale() -> list[str]:
         after = snapshot(trees)
         if before == after:
             continue
+        debug_diff = subprocess.run(["git", "diff", "--", *trees], capture_output=True, text=True, cwd=BASE)
+        if debug_diff.stdout:
+            print(f"DEBUG GENERATED DIFF ({script}):\\n{debug_diff.stdout}")
         added = sorted(set(after) - set(before))
         removed = sorted(set(before) - set(after))
         changed = sorted(k for k in set(before) & set(after) if before[k] != after[k])

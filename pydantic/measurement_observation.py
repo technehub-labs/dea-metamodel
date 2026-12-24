@@ -65,3 +65,5 @@ class MeasurementObservation(Entity):
     """CR-MET-011 section 7 (dea:supersedes): why a newer authoritative Observation replaces this one for the same reporting period. REQUIRED when record_state is superseded; MUST be null otherwise."""
     confidence: Optional[float] = None
     """Optional confidence value in the range 0..1."""
+    observation_occurrence_id: Optional[str] = None
+    """UUIDv7 identifying one immutable MeasurementObservation output. Reuse for transport retries of the same output; issue a new value for a distinct output or correction. Required by the measurement-catalogue admission profile (CR-MET-027); optional in the base schema for backward compatibility."""

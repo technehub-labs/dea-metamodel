@@ -197,16 +197,16 @@
       "type": ["string", "null"],
       "description": "CR-MET-011 section 7 (dea:supersedes): why a newer authoritative Observation replaces this one for the same reporting period. REQUIRED when record_state is superseded; MUST be null otherwise."
     },
-    "observation_occurrence_id": {
-      "type": "string",
-      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
-      "description": "UUIDv7 identifying one immutable MeasurementObservation output. Reuse for transport retries of the same output; issue a new value for a distinct output or correction. Required by the measurement-catalogue admission profile (CR-MET-027); optional in the base schema for backward compatibility."
-    },
     "confidence": {
       "type": "number",
       "minimum": 0,
       "maximum": 1,
       "description": "Optional confidence value in the range 0..1."
+    },
+    "observation_occurrence_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "description": "UUIDv7 identifying one immutable MeasurementObservation output. Reuse for transport retries of the same output; issue a new value for a distinct output or correction. Required by the measurement-catalogue admission profile (CR-MET-027); optional in the base schema for backward compatibility."
     },
     "relationships": {
       "type": "array",

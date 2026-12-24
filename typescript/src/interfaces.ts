@@ -1043,6 +1043,8 @@ export interface Measurement extends BaseEntity {
   responsible_party?: string;
   // Configuration parameters necessary to reproduce the result. Full specification in CR-MET-003.
   configuration?: Record<string, unknown>;
+  // UUIDv7 identifying one immutable Measurement execution attempt; stable across transport retries of the same attempt.
+  measurement_occurrence_id?: string;
 }
 
 export interface MeasurementObservation extends BaseEntity {
@@ -1093,6 +1095,8 @@ export interface MeasurementObservation extends BaseEntity {
   supersedes_observation_reason?: string;
   // Optional confidence value in the range 0..1.
   confidence?: number;
+  // UUIDv7 identifying one immutable MeasurementObservation output; stable across transport retries of the same output.
+  observation_occurrence_id?: string;
 }
 
 export interface Baseline extends BaseEntity {

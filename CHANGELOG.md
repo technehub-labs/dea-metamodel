@@ -6,6 +6,16 @@ All notable changes to the OpenDEA Metamodel are documented here. Format follows
 
 ## [Unreleased]
 
+### CR-MET-026: Task as a Canonical Performance Target
+
+Extends the existing normative `dea:performs` target set with `dea:Task`.
+Retains the existing sources, direction, inverse, cardinality, temporal setting
+and optional provenance; no second Task-specific predicate or scalar performer
+reference is introduced. Task-level execution remains distinct from assignment,
+responsibility and upward propagation to parent Activity, Process or ValueStream
+stage. Downstream Business Processes adoption is separately governed by issue #268.
+
+
 ### CR-MET-025: Actor–Role Fulfilment and Measurement-Subject Eligibility
 
 Adds canonical `dea:fulfills` (Actor → Role; inverse `dea:fulfilled-by`) with

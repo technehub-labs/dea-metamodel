@@ -6,6 +6,8 @@ current one ships.
 
 ## Active programme :  DEA Metamodel Remediation
 
+| [CR-MET-026](CR-MET-026.md) | Task as a Canonical Performance Target | Extend `dea:performs` to target `dea:Task` while preserving existing relationship semantics and Actor/Role distinction | Implemented in PR (pending review and merge) |
+
 | CR | Focus | Primary outcome | Status |
 |---|---|---|---|
 | [CR-MM-ECF-04](CR-MM-ECF-04-entity-system-cross-reference.md) | Entity System Cross-Reference (Metamodel) | **Proposed (this PR)** | Metamodel cross-reference slice of the General Entity System institutionalisation (cross-repo cascade T7). The Metamodel repo is a metamodel (entity-type definitions) repo; it does not contain entity records and does NOT adopt the entity-system gate. This PR records the cross-reference to `dea-governance` (DEA-ID-000 + CR-012) and enumerates the Metamodel repo's commitments to the General Entity System standard. D-004 clean. 118a/b/c authorship gates remain CONFORMANT. Follow-on: T8 legacy ID reconciliation. |

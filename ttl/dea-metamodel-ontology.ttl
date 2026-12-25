@@ -476,7 +476,7 @@ dea:fulfills a owl:ObjectProperty ;
 
 dea:performs a owl:ObjectProperty ;
     rdfs:label "Performs" ;
-    skos:definition "The source actor or organizational unit carries out the target process or function (section 12)." ;
+    skos:definition "The source Actor, Role, Orchestrator, or OrganizationalUnit carries out the target Behavior, Orchestration, BusinessFunction, BusinessProcess, or Task. For Task targets, this asserts execution, not assignment or responsibility." ;
     dea:category "execution" ;
     dea:inverseOf "dea:performed-by" .
 

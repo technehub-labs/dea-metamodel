@@ -586,6 +586,7 @@ relationships:
   - dea:Orchestration
   - dea:BusinessFunction
   - dea:BusinessProcess
+  - dea:Task
   inverse: dea:performed-by
   status: normative
   lifecycle: active

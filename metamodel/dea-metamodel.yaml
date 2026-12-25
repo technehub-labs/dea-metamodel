@@ -4541,7 +4541,7 @@ relationships:
   - fulfilled by
 - id: dea:performs
   name: Performs
-  definition: The source actor, role, orchestrator, or organizational unit carries out the target behavior, orchestration, business function, business process, or task.
+  definition: The source Actor, Role, Orchestrator, or OrganizationalUnit carries out the target Behavior, Orchestration, BusinessFunction, BusinessProcess, or Task. For Task targets, this asserts execution, not assignment or responsibility.
   category: execution
   direction: source-to-target
   source:

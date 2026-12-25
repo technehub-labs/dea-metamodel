@@ -1,6 +1,6 @@
 # Party Identity Architecture and Participation Boundaries
 
-**Status:** Architecture assessment and decision proposal  
+**Status:** Accepted interim architecture baseline (D1-D7; 2026-12-25)  
 **Authority:** OpenDEA metamodel  
 **Related:** ADR-002, ADR-003, ADR-013, CR-011, CR-MET-025, CR-ACT-08, CR-IM-CAT-04 through CR-IM-CAT-06
 
@@ -8,7 +8,7 @@
 
 This assessment establishes the semantic boundaries needed before enriching the Party-Relationship Information Models. It distinguishes the identity of a real-world party from the capacities in which that party participates, the performers that execute enterprise work, the responsibilities fulfilled by performers, and the digital representations used by systems.
 
-This document is a governed decision proposal. It does not add an entity, relationship, schema field, vocabulary term, catalogue record, or migration. Those changes require a subsequent approved implementation CR.
+The architecture owner accepted the interim decisions D1-D7 on 2026-12-25. This document establishes the accepted semantic baseline; it does not add an entity, relationship, schema field, vocabulary term, catalogue record, or migration. Those changes require a subsequent approved implementation CR.
 
 ## 2. Evidence baseline
 
@@ -49,7 +49,7 @@ However, the current Actor schema and catalogue README define Actor as an intern
 
 This is a real catalogue/metamodel alignment issue. It must be resolved through a dedicated Actors catalogue CR and any necessary value-stream or ecosystem-catalogue coordination. This assessment does not reclassify or migrate those records.
 
-## 5. Interim architecture decisions proposed
+## 5. Accepted interim architecture decisions (D1-D7)
 
 ### D1. Separate identity from participation capacity
 
@@ -105,14 +105,15 @@ Until the identity-anchor implementation decision is approved:
 - Keep Party Credential outside the Party profile pending its separate technology-control review.
 - Retain evidence, provenance, temporal validity and explicit identity reconciliation for every identity assertion.
 
-## 8. Recommended sequence
+## 8. Approved sequence and remaining gates
 
-1. Accept the boundary decisions D1-D7 as the interim semantic baseline.
-2. Resolve the Actors catalogue inconsistency through a dedicated CR-ACT change, coordinated with the value-stream and ecosystem catalogues.
-3. Prepare the identity-anchor implementation CR covering D1-D8, including Core-versus-Profile analysis and schema/relationship impact.
-4. Only after that CR is accepted, implement the canonical identity model and required cross-catalogue migrations.
-5. Reassess and enrich the nine Party-Relationship Information Models against the resulting canonical contracts.
+1. **Complete:** D1-D7 accepted as the interim semantic baseline (2026-12-25).
+2. Prepare and approve the identity-anchor implementation CR, including Core-versus-Profile analysis, identity forms, typed temporal/provenance-bearing capacity links, DigitalIdentity subject contract, identifier reconciliation and catalogue impacts.
+3. Prepare the coordinated Actors, Value Streams and other affected catalogue transition plan, including explicit preservation and disposition of the ten existing served-party mappings.
+4. Implement the canonical identity and reference contracts only after the implementation CR and migration plan are approved.
+5. Execute coordinated catalogue changes and cross-catalogue qualification; preserve resolvability and provenance throughout the transition.
+6. Reassess and enrich the nine Party-Relationship Information Models against the approved canonical contracts.
 
 ## 9. Change boundary
 
-This assessment changes documentation only. It does not alter the normative entity registry, relationship registry, schemas, generated artifacts, catalogue records, identity mappings, or any of the nine Information Model artifacts.
+Acceptance changes the governance status of D1-D7 only. It does not alter the normative entity registry, relationship registry, schemas, generated artifacts, catalogue records, identity mappings, or any of the nine Information Model artifacts.

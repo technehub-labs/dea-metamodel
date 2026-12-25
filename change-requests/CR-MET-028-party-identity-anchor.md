@@ -6,7 +6,7 @@
 | Owner | Emmanuel A. Otchere |
 | Author | OpenDEA architecture programme |
 | Reviewer | Emmanuel A. Otchere |
-| Status | Proposed |
+| Status | Accepted (architecture decisions D1-D9; implementation and migration gates remain open) |
 | Date | 2026-12-25 |
 | Scope | Canonical party identity anchor; party forms; Actor, Stakeholder and EcosystemActor capacity links; DigitalIdentity subject contract; identifier reconciliation; consumer migration boundary |
 | Depends on | Accepted CR-MET-026 (D1-D7; PR #233); implemented CR-MET-025; ADR-002; ADR-003; ADR-013; CR-011 |
@@ -19,7 +19,7 @@ Define the implementation contract that follows the accepted interim identity an
 
 The intent is to make identity reusable across business, ecosystem, information, governance and digital domains without turning Actor, Stakeholder, EcosystemActor, Role or DigitalIdentity into competing identity masters.
 
-This CR is a proposal for explicit architecture approval. It does not add entities, relationships, schemas, profile declarations, registry entries, identifiers or catalogue migrations. Those changes are authorized only after this CR is accepted and its implementation scope is baselined.
+The architecture owner approved D1-D9 on 2026-12-25. This CR records the accepted architecture direction and implementation constraints. It does not itself add entities, relationships, schemas, profile declarations, registry entries, identifiers or catalogue migrations. Those changes remain gated by the outstanding implementation scope, consumer impact assessments and coordinated migration approvals.
 
 ## 2. Accepted architecture baseline
 
@@ -64,11 +64,11 @@ The current DigitalIdentity definition describes a digital representation of a S
 
 The implementation must close this gap without treating a credential, account, login, token or authenticator as the real-world identity subject. Party Credential remains a separate technology-control boundary.
 
-## 4. Proposed architecture decisions for approval
+## 4. Accepted architecture decisions (D1-D9; 2026-12-25)
 
 ### D1 — Locate the Party identity anchor in a dedicated Identity Profile
 
-**Proposal:** introduce a cross-cutting `dea:identity` profile depending on Core. Do not add Party or party-form entities to Core in this change.
+**Accepted decision:** introduce a cross-cutting `dea:identity` profile depending on Core. Do not add Party or party-form entities to Core in this change.
 
 Rationale:
 - ADR-002's Core freeze makes a profile the compatible route for new identity-domain semantics without an unapproved Core expansion.
@@ -243,25 +243,21 @@ The metamodel and consumer changes MUST NOT be merged in an order that leaves a 
 - [x] AC-02 ADR-002, ADR-003 and ADR-013 constraints assessed.
 - [x] AC-03 Existing Actor, Stakeholder, EcosystemActor, Organization and DigitalIdentity boundaries inventoried.
 - [x] AC-04 DigitalIdentity's missing schema/artifact contract identified.
-- [ ] AC-05 Identity Profile versus Core placement approved.
-- [ ] AC-06 Party anchor and party-form semantics approved.
+- [x] AC-05 Identity Profile versus Core placement approved (D1; 2026-12-25).
+- [x] AC-06 Party anchor and proposed party forms approved at architecture level (D2-D3; detailed overlap/classification rules remain an implementation item).
 - [ ] AC-07 Organization structural-to-legal-identity relationship decided.
-- [ ] AC-08 Typed Party-to-Actor, Party-to-Stakeholder and Party-to-EcosystemActor links approved.
+- [x] AC-08 Typed Party-to-capacity link architecture approved (D5; endpoint, cardinality, temporal and provenance mechanics remain an implementation item).
 - [ ] AC-09 DigitalIdentity subject eligibility, cardinality, temporal and provenance contract approved.
-- [ ] AC-10 External-identifier contract aligned with CR-011 without duplicate identity mechanisms.
+- [x] AC-10 CR-011-aligned external-identifier architecture approved (D7; exact runtime/bridge compatibility remains an implementation item).
 - [ ] AC-11 Served-party reference contract and ten-mapping migration plan approved with Value Streams owner.
 - [ ] AC-12 Actors, Stakeholders, Ecosystem Actors and Digital Identities catalogue transition plans approved.
 - [ ] AC-13 Nine Information Model impact assessment approved.
 - [ ] AC-14 Normative implementation scope, generated artifacts and conformance tests baselined before implementation.
 
-## 9. Decision requested
+## 9. Acceptance and remaining implementation gates
 
-Approve or amend the proposed Identity Profile and Party identity architecture, including D1-D9, before any normative implementation begins.
+The architecture owner approved the D1-D9 direction on 2026-12-25. The accepted direction establishes the Identity Profile rather than Core expansion; the abstract Party anchor and proposed Person, LegalOrganization and CollectiveBody forms; the separation of Party identity from Actor, Stakeholder and EcosystemActor capacities; preservation of the structural Organization boundary; DigitalIdentity as a representation with a governed subject contract; CR-011-aligned external identifier reconciliation; served-party reference correction distinct from stage performers; and domain-specific Information Model boundaries.
 
-In particular, architecture-owner approval is required for:
-1. the Identity Profile placement rather than Core expansion;
-2. the abstract Party anchor and the proposed Person, LegalOrganization and CollectiveBody forms;
-3. the capacity-link and DigitalIdentity subject contracts; and
-4. the served-party migration boundary and coordinated catalogue sequence.
+This acceptance does not resolve detailed implementation choices explicitly reserved in this CR, including party-form overlap/classification, the exact LegalOrganization-to-Organization relationship, capacity-link cardinalities and temporal/provenance mechanics, DigitalIdentity subject cardinality and subject-change semantics, and the final Value Stream reference/migration contract. Those require the implementation baseline and affected-owner approvals.
 
-Until those decisions are accepted, this CR remains a proposal and all current schemas, registries, catalogue records and consumer references remain unchanged.
+No normative entity, relationship, schema, generated artifact, catalogue record, identifier or consumer reference is changed by this acceptance. AC-07, AC-09 and AC-11 through AC-14 remain open; AC-05, AC-06, AC-08 and AC-10 record accepted architecture direction, with detailed contracts still subject to implementation specification.

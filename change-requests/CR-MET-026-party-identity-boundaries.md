@@ -6,7 +6,7 @@
 | Owner | Emmanuel A. Otchere |
 | Author | OpenDEA architecture programme |
 | **Reviewer** | Emmanuel A. Otchere |
-| Status | Proposed |
+| Status | Accepted (interim decisions D1-D7; implementation deferred) |
 | Date | 2026-12-22 |
 | Scope | Party identity semantics; Actor, Role, Person, Organization, Stakeholder, EcosystemActor and DigitalIdentity boundaries; cross-catalogue alignment |
 | Related | ADR-002, ADR-003, ADR-013, CR-011, CR-MET-025, CR-ACT-08, CR-IM-CAT-04..06 |
@@ -59,7 +59,9 @@ A subsequent implementation CR must decide:
 7. Migration of CR-ACT-08 external party archetypes and dependent value-stream references.
 8. The resulting shared and domain-specific Information Model boundaries.
 
-No new schema, relationship, registry entry, identifier scheme or catalogue migration is authorised by this proposal.
+The architecture owner accepted D1-D7 on 2026-12-25. This acceptance establishes the interim semantic baseline only; it does not authorize normative schema changes, identity-anchor implementation, or catalogue migration. AC-07 and AC-08 remain open and require their own approvals.
+
+No new schema, relationship, registry entry, identifier scheme or catalogue migration is authorised by this CR.
 
 ## 6. Guardrails
 
@@ -78,7 +80,7 @@ Until the identity-anchor decision is implemented:
 - [x] AC-03 CR-ACT-08 inconsistency identified with no silent record migration.
 - [x] AC-04 CR-MET-025 semantics preserved.
 - [x] AC-05 Nine Information Model enrichment guardrails documented.
-- [ ] AC-06 Interim decisions D1-D7 accepted by the architecture owner.
+- [x] AC-06 Interim decisions D1-D7 accepted by the architecture owner (2026-12-25).
 - [ ] AC-07 Separate identity-anchor implementation CR approved before normative changes.
 - [ ] AC-08 Cross-catalogue migration plan approved before dependent records are changed.
 

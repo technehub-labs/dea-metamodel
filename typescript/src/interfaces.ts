@@ -2182,3 +2182,106 @@ export interface Memory extends BaseEntity {
   // Who controls the memory.
   controller_ref?: string;
 }
+
+// ─── Interoperability and canonical identity (CR-MET-031) ─────────
+
+// An external information system or authoritative source. Credentials are
+// never represented here; endpoint/authentication fields are references only.
+export interface ExternalSystem extends BaseEntity {
+  type: 'ExternalSystem';
+  system_type: string;
+  provider: string;
+  product_or_service_version?: string;
+  endpoint_reference?: string;
+  authentication_reference?: string;
+  classification: string;
+  accountable_owner: string;
+  declared_capabilities?: string[];
+  lifecycle_status: 'proposed' | 'planned' | 'active' | 'deprecated' | 'retired';
+}
+
+// A source-scoped identifier assertion; it does not replace canonical Entity identity.
+export interface ExternalIdentifier extends BaseEntity {
+  type: 'ExternalIdentifier';
+  system_ref: string;
+  entity_ref: string;
+  identifier_value: string;
+  identifier_type: string;
+  source_record_state?: string | null;
+  valid_time: Record<string, unknown>;
+  observed_at: string;
+  recorded_at: string;
+  evidence_refs: string[];
+  lifecycle_status?: 'proposed' | 'planned' | 'active' | 'deprecated' | 'retired';
+}
+
+export type EntityResolutionState =
+  | 'UNMATCHED' | 'CANDIDATE' | 'MATCHED' | 'MERGED' | 'CONFLICTING' | 'REJECTED';
+
+export interface EntityResolution extends BaseEntity {
+  type: 'EntityResolution';
+  source_system_ref: string;
+  source_identifier_value: string;
+  identifier_type: string;
+  resolution_state: EntityResolutionState;
+  match_method: string;
+  match_score?: number;
+  review_required: boolean;
+  evidence_refs: string[];
+  decision_actor_ref?: string;
+  decision_at?: string;
+  recorded_at: string;
+  rationale?: string;
+  resolution_history?: Array<Record<string, unknown>>;
+  selected_entity_ref?: string;
+  candidate_entity_refs?: string[];
+  lifecycle_status?: 'proposed' | 'planned' | 'active' | 'deprecated' | 'retired';
+}
+
+export type KnowledgeConflictState = 'open' | 'resolved' | 'deferred' | 'overridden';
+
+export interface KnowledgeConflictAssertion {
+  source_system_ref: string;
+  value: unknown;
+  observed_at: string;
+  confidence?: number;
+  evidence_refs: string[];
+}
+
+export interface KnowledgeConflict extends BaseEntity {
+  type: 'KnowledgeConflict';
+  subject_entity_ref: string;
+  property_path: string;
+  competing_assertions: KnowledgeConflictAssertion[];
+  conflict_state: KnowledgeConflictState;
+  resolution_value?: unknown;
+  authority_policy_ref?: string;
+  decision_actor_ref?: string;
+  decision_at?: string;
+  lifecycle_status?: 'proposed' | 'planned' | 'active' | 'deprecated' | 'retired';
+}
+
+export type AuthorityPolicyTieBreaker =
+  | 'highest' | 'newest' | 'most-confident' | 'human' | 'no-write';
+
+export interface AuthorityPolicyAssignment {
+  external_system_ref: string;
+  property_path: string;
+  weight: number;
+  effective_from: string;
+  effective_to?: string;
+}
+
+export interface AuthorityPolicy extends BaseEntity {
+  type: 'AuthorityPolicy';
+  policy_ref?: string;
+  scope: {
+    entity_or_profile_scope: string;
+    conditions?: string[];
+  };
+  assignments: AuthorityPolicyAssignment[];
+  tie_breaker: AuthorityPolicyTieBreaker;
+  accountable_owner: string;
+  approval_reference: string;
+  lifecycle_status?: 'proposed' | 'planned' | 'active' | 'deprecated' | 'retired';
+}

@@ -190,22 +190,28 @@ class ExternalProvenanceService:
         sync. The adapter and mapping are optional but, when supplied, they
         anchor the chain end-to-end.
         """
-        if self.registry.resolve(external_identifier.system,
-                                 external_identifier.identifier) is not None:
-            raise ProvenanceError(
-                f"external identifier {external_identifier.system}:"
-                f"{external_identifier.identifier} is already linked")
-        self.registry.link_external_identifier(external_identifier)
         if system is not None and system.id != external_identifier.system:
             raise ProvenanceError(
                 "external system declared on the source must match the link "
-                "system (CR-11B)")
+                "system (CR-MET-031)")
         if system is not None:
-            self.registry.register_system(system)
+            if system.id not in self.registry.systems:
+                self.registry.register_system(system)
+            elif self.registry.systems[system.id] != system:
+                raise ProvenanceError(f"external system {system.id!r} is already registered differently")
         elif external_identifier.system not in self.registry.systems:
             raise ProvenanceError(
                 f"external system {external_identifier.system!r} is not "
                 "registered — pass it via ``system`` first")
+        if self.registry.resolve(external_identifier.system,
+                                 external_identifier.identifier,
+                                 external_identifier.identifier_type) is not None:
+            raise ProvenanceError(
+                f"external identifier {external_identifier.system}:"
+                f"{external_identifier.identifier} is already linked")
+        # Register the source before validating its identifier link. This
+        # permits first-use sources while retaining the canonical registry gate.
+        self.registry.link_external_identifier(external_identifier)
         if adapter is not None:
             self.registry.register_adapter(adapter)
         if mapping is not None:

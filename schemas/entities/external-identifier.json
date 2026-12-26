@@ -58,7 +58,7 @@
       ]
     },
     "valid_time": {
-      "$ref": "../entities/temporal-interval.json"
+      "$ref": "temporal-interval.json"
     },
     "observed_at": {
       "type": "string",

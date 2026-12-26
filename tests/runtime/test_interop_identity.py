@@ -151,7 +151,7 @@ def test_authority_policy_resolves_conflict_but_preserves_losing_value(registry)
                        observed_at="2026-08-18T00:00:00Z")])
 
     resolved = registry.resolve_conflict(
-        conflict.id, policy.id, resolved_by="ea-governance")
+        conflict.id, policy.id, resolved_by="ea-governance",\n        entity_scope="ApplicationComponent")
 
     assert resolved.status == ConflictStatus.RESOLVED
     assert resolved.resolution["value"] == "RETIRED"
@@ -167,7 +167,7 @@ def test_undeclared_authority_refuses_to_choose(registry):
               ConflictValue(source="system.leanix", value="team-b")]
 
     with pytest.raises(InteropError, match="no authority"):
-        policy.authoritative_value("ownership.owner", values)
+        policy.authoritative_value("ownership.owner", values, entity_scope="ApplicationComponent")
 
 
 def test_merged_resolution_requires_explicit_approval():
@@ -196,11 +196,43 @@ def test_approve_candidate_links_identifier_without_adopting_it(registry):
             entity="app.customer-platform", score=0.82,
             method="semantic+identifier")])
 
-    merged = registry.approve_resolution(
+    matched = registry.approve_resolution(
         resolution.id, entity="app.customer-platform",
         approved_by="ea-governance")
 
-    assert merged.state == ReconciliationState.MERGED
-    assert merged.approved_by == "ea-governance"
-    assert merged.review_required is False
+    assert matched.state == ReconciliationState.MATCHED
+    assert matched.approved_by == "ea-governance"
+    assert matched.review_required is False
     assert registry.resolve("system.servicenow", "CI-009999") == "app.customer-platform"
+
+
+def test_identifier_scheme_participates_in_uniqueness(registry):
+    registry.link_external_identifier(ExternalIdentifier(
+        system="system.servicenow", identifier="123", entity="app.one",
+        identifier_type="primary"))
+    registry.link_external_identifier(ExternalIdentifier(
+        system="system.servicenow", identifier="123", entity="app.two",
+        identifier_type="legacy"))
+    assert registry.resolve("system.servicenow", "123", "primary") == "app.one"
+    assert registry.resolve("system.servicenow", "123", "legacy") == "app.two"
+
+
+def test_identifier_cannot_have_overlapping_targets(registry):
+    registry.link_external_identifier(ExternalIdentifier(
+        system="system.servicenow", identifier="CI-REUSE", entity="app.one",
+        valid_from="2026-01-01T00:00:00Z", valid_to="2026-06-01T00:00:00Z"))
+    with pytest.raises(InteropError, match="overlapping"):
+        registry.link_external_identifier(ExternalIdentifier(
+            system="system.servicenow", identifier="CI-REUSE", entity="app.two",
+            valid_from="2026-05-01T00:00:00Z", valid_to="2026-09-01T00:00:00Z"))
+
+
+def test_identifier_reuse_after_non_overlapping_validity(registry):
+    registry.link_external_identifier(ExternalIdentifier(
+        system="system.servicenow", identifier="CI-REUSE", entity="app.one",
+        valid_from="2026-01-01T00:00:00Z", valid_to="2026-06-01T00:00:00Z"))
+    registry.link_external_identifier(ExternalIdentifier(
+        system="system.servicenow", identifier="CI-REUSE", entity="app.two",
+        valid_from="2026-06-01T00:00:00Z", valid_to="2027-01-01T00:00:00Z"))
+    assert registry.resolve("system.servicenow", "CI-REUSE", at="2026-03-01T00:00:00Z") == "app.one"
+    assert registry.resolve("system.servicenow", "CI-REUSE", at="2026-08-01T00:00:00Z") == "app.two"

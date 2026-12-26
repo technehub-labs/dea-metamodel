@@ -1819,7 +1819,7 @@ entities:
 - id: dea:ExternalIdentifier
   name: External Identifier
   layer: L4
-  dimension: provenance-dimension
+  dimension: temporal-dimension
   abstract: false
   status: normative
   lifecycle: proposed
@@ -1852,7 +1852,7 @@ entities:
 - id: dea:AuthorityPolicy
   name: Authority Policy
   layer: L2
-  dimension: provenance-dimension
+  dimension: ai-automation-governance
   abstract: false
   status: normative
   lifecycle: proposed

@@ -1585,3 +1585,47 @@ concepts:
   abstract: false
   status: normative
   version: 1.0.0
+- id: dea:ExternalSystem
+  name: External System
+  canonical_name: ExternalSystem
+  definition: An independently identifiable external information system or authoritative source participating in exchange
+    and reconciliation; distinct from EvidenceSource.
+  semantic_category: dea:interoperability
+  abstract: false
+  status: normative
+  version: 1.0.0
+- id: dea:ExternalIdentifier
+  name: External Identifier
+  canonical_name: ExternalIdentifier
+  definition: A source-scoped, temporally bounded assertion that an external identifier denotes one canonical OpenDEA Entity.
+  semantic_category: dea:interoperability
+  abstract: false
+  status: normative
+  version: 1.0.0
+- id: dea:EntityResolution
+  name: Entity Resolution
+  canonical_name: EntityResolution
+  definition: An auditable determination relating an external source record to one or more candidate canonical entities, including
+    method, evidence, review and decision history.
+  semantic_category: dea:interoperability
+  abstract: false
+  status: normative
+  version: 1.0.0
+- id: dea:KnowledgeConflict
+  name: Knowledge Conflict
+  canonical_name: KnowledgeConflict
+  definition: A first-class record of contradictory source assertions about a canonical Entity property, preserving every
+    competing value and its evidence.
+  semantic_category: dea:interoperability
+  abstract: false
+  status: normative
+  version: 1.0.0
+- id: dea:AuthorityPolicy
+  name: Authority Policy
+  canonical_name: AuthorityPolicy
+  definition: A Policy specialization that declares property-specific source authority, entity/profile scope, effective interval,
+    tie-breaker and accountable approval.
+  semantic_category: dea:governance
+  abstract: false
+  status: normative
+  version: 1.0.0

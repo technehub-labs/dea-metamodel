@@ -1,6 +1,6 @@
 # OpenDEA Relationship Catalogue (generated)
 
-Version 1.0.0; 122 relationship types. Canonical direction is source-to-target (CR-2 R002); inverses are query aliases.
+Version 1.0.0; 129 relationship types. Canonical direction is source-to-target (CR-2 R002); inverses are query aliases.
 
 | Relationship | Category | Inverse | Temporal | Definition |
 |---|---|---|---|---|
@@ -126,3 +126,10 @@ Version 1.0.0; 122 relationship types. Canonical direction is source-to-target (
 | `dea:interprets` | assessment | `dea:interpreted-by` | yes | The PerformanceInterpretation interprets the target Observation under defined criteria. CR-MET-006 binding: distinct from dea:assesses (assessment-side scoring); PerformanceInterpretation carries judgment of a measurement observation. Cardinality source 1..1 (an interpretation is one judgment); target 0..* (an observation MAY be interpreted multiple times). |
 | `dea:has-target` | governance | `dea:supports-objective` | yes | The StrategicObjective is supported by the PerformanceTarget. CR-MET-006 binding: a StrategicObjective MAY have multiple PerformanceTargets (one per scope/period). |
 | `dea:has-designation` | governance | `dea:designates` | yes | The PerformanceMetric has the IndicatorDesignation as a governed management designation. CR-MET-008 binding: cardinality source 0..* (a Metric may carry any number of designations), target 1 (each designation applies to exactly one Metric). The Metric identity is preserved; the designation adds management context without altering measurement identity (EGV-004). |
+| `dea:issued-by` | traceability | `dea:issued-by-inverse` | yes | The ExternalIdentifier is issued by exactly one ExternalSystem. |
+| `dea:identifies` | traceability | `dea:identifies-inverse` | yes | The ExternalIdentifier identifies one canonical Entity for its asserted valid-time interval. |
+| `dea:resolves-to` | traceability | `dea:resolves-to-inverse` | yes | An EntityResolution records the selected canonical Entity without implying consolidation. |
+| `dea:considers-candidate` | traceability | `dea:considers-candidate-inverse` | yes | An EntityResolution records a candidate canonical Entity with method, score and evidence. |
+| `dea:asserted-by-source` | traceability | `dea:asserted-by-source-inverse` | yes | A KnowledgeConflict retains assertions contributed by external systems. |
+| `dea:conflicts-with` | traceability | `dea:conflicts-with-inverse` | yes | A KnowledgeConflict identifies the canonical Entity whose property assertions conflict. |
+| `dea:resolved-under` | governance | `dea:resolved-under-inverse` | yes | A KnowledgeConflict records the AuthorityPolicy governing its resolution. |

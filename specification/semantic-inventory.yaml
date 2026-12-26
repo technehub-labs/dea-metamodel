@@ -1161,35 +1161,35 @@ entities:
   abstract: false
   status: normative
   lifecycle: proposed
-  source_cr: CR-MET-031
+  source_cr: CR-1..3
 - id: dea:ExternalIdentifier
   name: External Identifier
   semantic_category: dea:interoperability
   abstract: false
   status: normative
   lifecycle: proposed
-  source_cr: CR-MET-031
+  source_cr: CR-1..3
 - id: dea:EntityResolution
   name: Entity Resolution
   semantic_category: dea:interoperability
   abstract: false
   status: normative
   lifecycle: proposed
-  source_cr: CR-MET-031
+  source_cr: CR-1..3
 - id: dea:KnowledgeConflict
   name: Knowledge Conflict
   semantic_category: dea:interoperability
   abstract: false
   status: normative
   lifecycle: proposed
-  source_cr: CR-MET-031
+  source_cr: CR-1..3
 - id: dea:AuthorityPolicy
   name: Authority Policy
   semantic_category: dea:governance
   abstract: false
   status: normative
   lifecycle: proposed
-  source_cr: CR-MET-031
+  source_cr: CR-7
 relationships:
 - id: dea:has-provenance
   name: Has Provenance

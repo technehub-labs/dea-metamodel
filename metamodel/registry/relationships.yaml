@@ -1918,7 +1918,7 @@ relationships:
   lifecycle: proposed
 - id: dea:resolved-under
   name: Resolved Under
-  category: traceability
+  category: governance
   source:
   - dea:KnowledgeConflict
   target:

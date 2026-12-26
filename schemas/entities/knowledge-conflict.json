@@ -97,6 +97,16 @@
     "decision_at": {
       "type": "string",
       "format": "date-time"
+    },
+    "lifecycle_status": {
+      "type": "string",
+      "enum": [
+        "proposed",
+        "planned",
+        "active",
+        "deprecated",
+        "retired"
+      ]
     }
   },
   "additionalProperties": false,

@@ -7099,7 +7099,7 @@ relationships:
     types:
     - dea:ExternalSystem
   cardinality:
-    source: "2..*"
+    source: "1..*"
     target: "0..*"
   inverse: dea:asserted-by-source-inverse
   transitive: false

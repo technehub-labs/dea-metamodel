@@ -244,7 +244,8 @@ class InteropRegistry:
         return policy
 
     def resolve_conflict(self, conflict_id: str, policy_id: str,
-                         resolved_by: str) -> KnowledgeConflict:
+                         resolved_by: str,
+                         entity_scope: Optional[str] = None) -> KnowledgeConflict:
         """Resolve a conflict through a declared AuthorityPolicy.
 
         The chosen value is recorded as the resolution; every competing value
@@ -258,7 +259,7 @@ class InteropRegistry:
         policy = self.authority_policies.get(policy_id)
         if policy is None:
             raise InteropError(f"unknown authority policy {policy_id!r}")
-        chosen = policy.authoritative_value(conflict.property, conflict.values)
+        chosen = policy.authoritative_value(conflict.property, conflict.values, entity_scope=entity_scope)
         resolved_at = datetime.now(timezone.utc).isoformat()
         resolved = replace(
             conflict,

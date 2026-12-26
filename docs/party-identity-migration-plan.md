@@ -1,0 +1,144 @@
+# Party Identity Cross-Catalogue Migration Plan
+
+| Field | Value |
+|---|---|
+| Plan | Party Identity Cross-Catalogue Migration Plan |
+| Authority | CR-MET-028 (accepted architecture D1-D9); proposed CR-MET-029 |
+| Status | Draft for affected-owner review |
+| Date | 2026-12-25 |
+| Scope | Coordinated transition of Party identity, participation capacities, served-party references, DigitalIdentity subjects and dependent Information Models |
+
+## 1. Purpose and control
+
+This plan coordinates the consumer changes required by the accepted Party identity architecture. It is a planning and impact-assessment artefact, not authorization to migrate records.
+
+The current canonical state remains authoritative until the metamodel implementation contract is approved, consumer-specific plans are accepted, and the coordinated release order is agreed. Existing IDs, lifecycle states, source references and temporal histories MUST be preserved. No record is converted solely from its display name, archetype label or current reference target.
+
+## 2. Current-state baseline
+
+The current Value Streams CR-VS-09 transition populated exactly ten `customer_ref` mappings against six Actor archetype records. These references resolve technically, but that does not prove that the referenced records are valid Party identity subjects or valid served-party targets.
+
+The six Actor records are preserved as-is:
+
+| Actor archetype | Canonical ID | Initial semantic disposition for review |
+|---|---|---|
+| Customer | `actors:actor-customer-dsay5c` | Candidate served Party only when the real person/legal organization/collective is evidenced; customer status is not Actor performance. |
+| Supplier | `actors:actor-supplier-w3p9p8` | Candidate served Party only when the actual trading party is evidenced; supplier status is not performer capacity. |
+| Employee | `actors:actor-employee-mxc2nv` | Candidate Person Party where the person is actually represented; employment and performer assertions remain separate. |
+| Internal Asset Custodian | `actors:actor-internal-asset-custodian-z7xx8v` | Requires record-level determination: person/team identity, stewardship capacity, responsibility definition or a non-Party reference. No automatic Party or Role conversion. |
+| Market Segment | `actors:actor-market-segment-qzpgu2` | Market classification/segment, not Party by default. Requires a typed non-Party served-subject treatment unless evidence establishes an independently identifiable collective. |
+| Governance Stakeholder | `actors:actor-governance-stakeholder-yxf6cd` | Candidate Person, LegalOrganization or CollectiveBody only where actual subject is evidenced; governance perspective remains a separate Stakeholder capacity. |
+
+No record is renamed, deleted, re-keyed, migrated or reclassified by this plan.
+
+## 3. Ten existing served-party mappings
+
+These mappings remain frozen during design and implementation:
+
+| # | Value Stream | Current served-party archetype | Current reference |
+|---:|---|---|---|
+| 1 | Order to Cash | Customer | `actors:actor-customer-dsay5c` |
+| 2 | Issue to Resolve | Customer | `actors:actor-customer-dsay5c` |
+| 3 | Contract to Renewal | Customer | `actors:actor-customer-dsay5c` |
+| 4 | Return to Credit | Customer | `actors:actor-customer-dsay5c` |
+| 5 | Procure to Pay | Supplier | `actors:actor-supplier-w3p9p8` |
+| 6 | Hire to Retire | Employee | `actors:actor-employee-mxc2nv` |
+| 7 | Acquire to Retire | Internal Asset Custodian | `actors:actor-internal-asset-custodian-z7xx8v` |
+| 8 | Concept to Launch | Market Segment | `actors:actor-market-segment-qzpgu2` |
+| 9 | Plan to Forecast | Governance Stakeholder | `actors:actor-governance-stakeholder-yxf6cd` |
+| 10 | Record to Report | Governance Stakeholder | `actors:actor-governance-stakeholder-yxf6cd` |
+
+The final transition table must add, for every mapping: source evidence, subject identity decision, Party ID if justified, non-Party subject type if applicable, new reference field/relationship, legacy compatibility treatment, approving owner and qualification evidence. No target value is pre-populated in this draft.
+
+## 4. Catalogue impact and required owner decisions
+
+| Repository / domain | Required work | Approval evidence |
+|---|---|---|
+| `dea-metamodel` | Identity Profile, Party forms, Organization association, capacity links, DigitalIdentity subject and Party served-subject relationship; schemas, registries, projections and tests. | Accepted CR-MET-029 and implementation PRs. |
+| `dea-catalog-actors` | Record-by-record disposition of six archetypes; distinguish actual performers from Party identity and other classifications; preserve stable IDs and history. | Actor catalogue CR and owner-approved disposition table. |
+| `dea-catalog-value-streams` | Replace ambiguous served-party target with typed served-subject reference; preserve all ten mappings through transition; do not infer stage-level Actor references. | Value Streams CR, ten-row mapping approval and validator qualification. |
+| Stakeholders catalogue | Establish Party grounding where evidenced; preserve Stakeholder as participation capacity. | Catalogue CR and record-level evidence. |
+| Ecosystem Actors catalogue | Establish Party grounding where evidenced; preserve active exchange capacity. | Catalogue CR and record-level evidence. |
+| Digital Identities catalogue | Inventory all records; classify Party versus non-party Actor subjects; implement one-subject-per-valid-assertion contract. | Catalogue CR and subject inventory. |
+| Party-Relationship Information Models | Assess each of the nine models for domain-specific Party reference need; avoid generic ID field propagation. | Nine-model impact matrix and domain-owner approvals. |
+| CR-011 interoperability/runtime | Reuse ExternalIdentifier and EntityResolution contracts; preserve source authority, confidence, evidence and conflicts. | Runtime compatibility evidence and conformance tests. |
+
+## 5. Nine Information Model assessment
+
+Each of the nine Party-Relationship Information Models must be reviewed independently. The review must identify:
+- the domain fact represented by the model;
+- whether the subject is a Party, a participation capacity, an organizational structure, or a domain-specific Business Object;
+- whether a canonical Party reference is needed;
+- whether the relationship belongs in the shared metamodel or remains domain-local;
+- whether the current fields and identifiers are source-specific or canonical;
+- data minimization, privacy and access-control implications;
+- backward compatibility and consumer dependencies.
+
+No model receives a `partyId`, `personId` or `organizationId` field by default. A model with no genuine identity requirement records a no-change disposition.
+
+## 6. Compatibility and release sequence
+
+The intended order is:
+
+1. **Baseline and approval:** accept CR-MET-029 and all owner-specific transition plans. Freeze the exact current-state snapshots and hashes.
+2. **Metamodel implementation:** add the Identity Profile and approved normative contracts; generate all projections; pass conformance tests. Publish a versioned metamodel release.
+3. **Consumer dual-read preparation:** update consumer validators and schemas to understand both legacy references and the new typed subject contract. Do not switch canonical writes yet.
+4. **Identity catalogue preparation:** create or reconcile Party records only from approved evidence; link capacity records with temporal/provenance-bearing assertions. Preserve old IDs.
+5. **Value Streams transition:** add the new served-subject references and migrate each of the ten rows only after record-level approval. Keep legacy references during the compatibility window. Do not populate stage-level `actor_refs` from served-party mappings.
+6. **Other catalogue transitions:** Stakeholders, Ecosystem Actors and Digital Identities migrate in coordinated, independently reviewable PRs.
+7. **Information Model alignment:** apply only the nine approved domain-specific changes.
+8. **Qualification and cutover:** prove semantic target validity, referential integrity, temporal/provenance conformance, snapshot reproducibility and consumer behavior. Retire legacy fields only after every dependent consumer confirms cutover.
+
+No phase may leave a consumer on a schema that cannot interpret the currently published data. The final release order, compatibility-window duration and rollback trigger must be agreed by affected owners before cutover.
+
+## 7. Qualification gates
+
+The coordinated qualification must prove:
+
+- All canonical Party IDs are unique and OpenDEA-issued.
+- No source-system identifier is adopted as canonical identity.
+- Party forms conform and are disjoint under the approved rule.
+- Capacity links preserve optional Actor grounding and support composite Actors.
+- Stakeholder and EcosystemActor remain distinct.
+- DigitalIdentity has one subject per valid assertion, with Party and non-party Actor eligibility.
+- Organization structural semantics are unchanged.
+- All ten served-party rows have an explicit approved Party or non-Party disposition.
+- All six Actor records preserve IDs and lifecycle history.
+- Stage-level performer references remain independent of served-party references.
+- All nine Information Models have a documented disposition.
+- Vendored snapshots retain provenance and exact-set qualification during compatibility.
+- Rollback restores the prior consumer contract without deleting or rewriting historical assertions.
+
+## 8. Rollback and audit
+
+Rollback MUST be non-destructive. It may restore consumer read/write behavior to the legacy contract during the approved compatibility window, but it MUST NOT:
+- delete Party or capacity assertions;
+- rewrite canonical IDs;
+- overwrite temporal history;
+- erase source evidence or reconciliation conflicts;
+- convert unresolved records into inferred identities.
+
+Every migration PR must record source and target snapshots, mapping evidence, validator output, approval references and rollback instructions.
+
+## 9. Owner approval register
+
+| Owner / domain | Decision required | Status |
+|---|---|---|
+| Metamodel architecture | Approve CR-MET-029 implementation contract and semantic scope. | Pending |
+| Actors catalogue | Approve six-record disposition and capacity transition. | Pending |
+| Value Streams catalogue | Approve served-subject contract and ten-row mapping plan. | Pending |
+| Stakeholders catalogue | Approve Party grounding and capacity transition. | Pending |
+| Ecosystem Actors catalogue | Approve Party grounding and capacity transition. | Pending |
+| Digital Identities catalogue | Approve subject eligibility and record migration plan. | Pending |
+| Information Models | Approve nine-model impact dispositions. | Pending |
+| Runtime / interoperability | Verify CR-011 reuse and runtime compatibility. | Pending |
+
+## 10. Explicit hold points
+
+Until the required approvals are recorded:
+- no normative metamodel entity or relationship is added;
+- no catalogue record is migrated or re-keyed;
+- no served-party mapping is changed;
+- no stage-level Actor reference is populated from served-party data;
+- no DigitalIdentity subject is inferred;
+- no domain Information Model receives a generic identity field.

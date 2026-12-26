@@ -99,5 +99,10 @@
       "format": "date-time"
     }
   },
-  "additionalProperties": false
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "$ref": "entity.json"
+    }
+  ]
 }

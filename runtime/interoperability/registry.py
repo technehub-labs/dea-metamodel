@@ -181,11 +181,10 @@ class InteropRegistry:
 
     def approve_resolution(self, resolution_id: str, entity: str,
                            approved_by: str) -> EntityResolution:
-        """Explicitly approve a candidate/matched resolution as MERGED.
+        """Confirm a correspondence as MATCHED; this operation never merges entities.
 
-        Approval is the only path to consolidation (CR-11L). The external id
-        remains an ExternalIdentifier link; it is never adopted as canonical
-        identity (CR-11I).
+        Canonical consolidation requires a separate governed operation with
+        survivor/supersession lineage. An identifier link is not a merge.
         """
         if not approved_by:
             raise InteropError("resolution approval requires an explicit actor")
@@ -204,19 +203,19 @@ class InteropRegistry:
         if entity not in candidate_entities:
             raise InteropError(
                 f"approved entity {entity!r} was not a reconciliation candidate")
-        merged = replace(
+        matched = replace(
             resolution,
-            state=ReconciliationState.MERGED,
+            state=ReconciliationState.MATCHED,
             entity=entity,
             approved_by=approved_by,
             review_required=False,
         )
-        self.resolutions = [merged if r.id == resolution_id else r
+        self.resolutions = [matched if r.id == resolution_id else r
                             for r in self.resolutions]
         self.link_external_identifier(ExternalIdentifier(
             system=resolution.system, identifier=resolution.identifier,
             entity=entity, identifier_type="reconciled"))
-        return merged
+        return matched
 
     def record_conflict(self, entity: str, property: str,
                         values: Iterable[ConflictValue]) -> Optional[KnowledgeConflict]:

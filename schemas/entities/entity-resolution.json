@@ -108,9 +108,22 @@
         "pattern": "^dea:[a-z0-9-]+$"
       },
       "uniqueItems": true
+    },
+    "lifecycle_status": {
+      "type": "string",
+      "enum": [
+        "proposed",
+        "planned",
+        "active",
+        "deprecated",
+        "retired"
+      ]
     }
   },
   "allOf": [
+    {
+      "$ref": "entity.json"
+    },
     {
       "if": {
         "properties": {

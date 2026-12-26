@@ -53,7 +53,7 @@ The profile dependency graph must remain acyclic. Existing Evidence, EvidenceSou
 
 ### 3.2 Governance extension
 
-Add dea:AuthorityPolicy as a specialization of dea:Policy in the Governance Profile, unless implementation review demonstrates that a constrained Policy + PolicyRule representation can express the full machine-actionable contract without semantic loss. The accepted implementation must choose one representation and must not maintain two parallel policy identities.
+Add dea:AuthorityPolicy as a specialization of dea:Policy in the Governance Profile. It retains the common Policy identity and lifecycle while adding structured source/property authority assignments, effective interval and tie-breaker semantics. Do not maintain a parallel generic Policy record for the same authority policy.
 
 ## 4. Canonical entity contracts
 

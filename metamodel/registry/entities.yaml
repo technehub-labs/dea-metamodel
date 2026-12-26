@@ -1805,3 +1805,58 @@ entities:
   membership:
     kind: core
     profile: null
+- id: dea:ExternalSystem
+  name: External System
+  layer: L4
+  dimension: provenance-dimension
+  abstract: false
+  status: normative
+  lifecycle: proposed
+  catalog_repo: null
+  membership:
+    kind: profile
+    profile: dea:interoperability
+- id: dea:ExternalIdentifier
+  name: External Identifier
+  layer: L4
+  dimension: provenance-dimension
+  abstract: false
+  status: normative
+  lifecycle: proposed
+  catalog_repo: null
+  membership:
+    kind: profile
+    profile: dea:interoperability
+- id: dea:EntityResolution
+  name: Entity Resolution
+  layer: L4
+  dimension: provenance-dimension
+  abstract: false
+  status: normative
+  lifecycle: proposed
+  catalog_repo: null
+  membership:
+    kind: profile
+    profile: dea:interoperability
+- id: dea:KnowledgeConflict
+  name: Knowledge Conflict
+  layer: L4
+  dimension: provenance-dimension
+  abstract: false
+  status: normative
+  lifecycle: proposed
+  catalog_repo: null
+  membership:
+    kind: profile
+    profile: dea:interoperability
+- id: dea:AuthorityPolicy
+  name: Authority Policy
+  layer: L2
+  dimension: provenance-dimension
+  abstract: false
+  status: normative
+  lifecycle: proposed
+  catalog_repo: null
+  membership:
+    kind: profile
+    profile: dea:governance

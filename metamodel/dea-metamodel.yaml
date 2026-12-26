@@ -3608,7 +3608,7 @@ entities:
   catalog_repo: null
   artifacts:
     json_schema: schemas/entities/external-system.json
-    sqlite_table: external_systems
+    sqlite_table: null
     pydantic_model: pydantic/external_system.py
     ts_interface: typescript/src/interfaces.ts
   membership:
@@ -3627,7 +3627,7 @@ entities:
   catalog_repo: null
   artifacts:
     json_schema: schemas/entities/external-identifier.json
-    sqlite_table: external_identifiers
+    sqlite_table: null
     pydantic_model: pydantic/external_identifier.py
     ts_interface: typescript/src/interfaces.ts
   membership:
@@ -3646,7 +3646,7 @@ entities:
   catalog_repo: null
   artifacts:
     json_schema: schemas/entities/entity-resolution.json
-    sqlite_table: entity_resolutions
+    sqlite_table: null
     pydantic_model: pydantic/entity_resolution.py
     ts_interface: typescript/src/interfaces.ts
   membership:
@@ -3665,7 +3665,7 @@ entities:
   catalog_repo: null
   artifacts:
     json_schema: schemas/entities/knowledge-conflict.json
-    sqlite_table: knowledge_conflicts
+    sqlite_table: null
     pydantic_model: pydantic/knowledge_conflict.py
     ts_interface: typescript/src/interfaces.ts
   membership:
@@ -3685,7 +3685,7 @@ entities:
   specializes: dea:Policy
   artifacts:
     json_schema: schemas/entities/authority-policy.json
-    sqlite_table: authority_policies
+    sqlite_table: null
     pydantic_model: pydantic/authority_policy.py
     ts_interface: typescript/src/interfaces.ts
   membership:

@@ -95,29 +95,44 @@ class InteropRegistry:
                 if m.source_concept == source_concept]
 
     # ---- identity (CR-11I) ----
-    def link_external_identifier(self, link: ExternalIdentifier) -> ExternalIdentifier:
-        """Correlate an external record with an OpenDEA entity.
+    @staticmethod
+    def _intervals_overlap(left: ExternalIdentifier, right: ExternalIdentifier) -> bool:
+        left_start, right_start = left.valid_from or "", right.valid_from or ""
+        left_end, right_end = left.valid_to or "\\uffff", right.valid_to or "\\uffff"
+        return left_start < right_end and right_start < left_end
 
-        The external identifier is preserved as a *link*; it never becomes the
-        canonical identity. ``entity`` must be a canonical id.
-        """
+    def link_external_identifier(self, link: ExternalIdentifier) -> ExternalIdentifier:
+        """Register a source/scheme/value identity assertion with temporal integrity."""
         from ..model.identity import is_canonical_id
         if not is_canonical_id(link.entity):
             raise InteropError(
                 f"entity {link.entity!r} is not a canonical OpenDEA identity — "
-                "external identifiers are correlated, never adopted (CR-11I)")
+                "external identifiers are correlated, never adopted (CR-MET-031)")
         if link.system not in self.systems:
             raise InteropError(f"unknown external system {link.system!r}")
+        for existing in self.identifiers:
+            same_key = (existing.system, existing.identifier_type, existing.identifier) == (
+                link.system, link.identifier_type, link.identifier)
+            if same_key and self._intervals_overlap(existing, link):
+                if existing.entity != link.entity:
+                    raise InteropError("source-scoped identifier has overlapping target validity (CR-MET-031)")
+                raise InteropError("source-scoped identifier is already registered for an overlapping interval (CR-MET-031)")
         self.identifiers.append(link)
         return link
 
-    def resolve(self, system: str, identifier: str) -> Optional[str]:
-        """External record → canonical entity id (exact correlation only —
-        reconciliation/confidence lands in CR-11 Phase 2, CR-11J/K)."""
-        for link in self.identifiers:
-            if link.system == system and link.identifier == identifier:
-                return link.entity
-        return None
+    def resolve(self, system: str, identifier: str,
+                identifier_type: Optional[str] = None,
+                at: Optional[str] = None) -> Optional[str]:
+        """Resolve by source, scheme and value; optional valid-time point lookup."""
+        matches = [link for link in self.identifiers
+                   if link.system == system and link.identifier == identifier
+                   and (identifier_type is None or link.identifier_type == identifier_type)
+                   and (at is None or (not link.valid_from or link.valid_from <= at)
+                        and (not link.valid_to or at < link.valid_to))]
+        targets = {link.entity for link in matches}
+        if len(targets) > 1:
+            raise InteropError("source identifier resolves to multiple canonical entities")
+        return next(iter(targets)) if targets else None
 
     def reconcile_external(self, system: str, identifier: str,
                            candidates: Optional[Iterable[ResolutionCandidate]] = None,

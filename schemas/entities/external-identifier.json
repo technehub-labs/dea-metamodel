@@ -76,6 +76,16 @@
       },
       "minItems": 1,
       "uniqueItems": true
+    },
+    "lifecycle_status": {
+      "type": "string",
+      "enum": [
+        "proposed",
+        "planned",
+        "active",
+        "deprecated",
+        "retired"
+      ]
     }
   },
   "additionalProperties": false,

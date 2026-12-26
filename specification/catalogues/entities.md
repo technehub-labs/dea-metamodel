@@ -1,6 +1,6 @@
 # OpenDEA Concept Catalogue (generated)
 
-Version 1.0.0; 164 concepts. Source: `metamodel/dea-metamodel.yaml`.
+Version 1.0.0; 169 concepts. Source: `metamodel/dea-metamodel.yaml`.
 
 | Concept | Category | Abstract | Definition |
 |---|---|---|---|
@@ -168,3 +168,8 @@ Version 1.0.0; 164 concepts. Source: `metamodel/dea-metamodel.yaml`.
 | `dea:AnalyticalResult` | core | no | A derived analytical output produced from measurement evidence: an Estimate, Forecast, Simulation Result, or Recommendation (CR-MET-012 section 7, Q20b-prime). Deliberately EXCLUDES Observation (dea:MeasurementObservation, CR-MET-001) and Decision (dea:Decision, CR-4 section 13): both already exist as first-class entities with their own lifecycle, so absorbing them as result_type values would destroy identity and conflate an authorized management choice with a derived analytical output. The 4 result types share a common provenance, quality, and confidence model; the result_type discriminator preserves the user-supplied section 7 distinction. An AnalyticalResult NEVER publishes as an equivalent measurement fact to an Observation. |
 | `dea:Correlation` | core | no | A recorded statistical association between two measured phenomena, WITHOUT asserting causation (CR-MET-012 section 6, Q22c). Correlation and Causal Hypothesis are distinct first-class constructs: a correlation records what was observed to co-vary; a causal hypothesis records an asserted mechanism that a correlation does not establish. The Metric capability provides the semantic references and provenance needed by analytical services; it is NOT a causal inference engine. |
 | `dea:CausalHypothesis` | core | no | An asserted causal mechanism between two measured phenomena, recorded with explicit confidence and uncertainty and DISTINCT from the observed Correlation (CR-MET-012 section 6, Q22c). A hypothesis is a claim requiring validation; a correlation is an observation. The two MUST NOT be collapsed: a strong correlation is not evidence of causation, and asserting a mechanism from co-variation alone is a governance failure. |
+| `dea:ExternalSystem` | dea:interoperability | no | An independently identifiable external information system or authoritative source participating in exchange and reconciliation; distinct from EvidenceSource. |
+| `dea:ExternalIdentifier` | dea:interoperability | no | A source-scoped, temporally bounded assertion that an external identifier denotes one canonical OpenDEA Entity. |
+| `dea:EntityResolution` | dea:interoperability | no | An auditable determination relating an external source record to one or more candidate canonical entities, including method, evidence, review and decision history. |
+| `dea:KnowledgeConflict` | dea:interoperability | no | A first-class record of contradictory source assertions about a canonical Entity property, preserving every competing value and its evidence. |
+| `dea:AuthorityPolicy` | dea:governance | no | A Policy specialization that declares property-specific source authority, entity/profile scope, effective interval, tie-breaker and accountable approval. |

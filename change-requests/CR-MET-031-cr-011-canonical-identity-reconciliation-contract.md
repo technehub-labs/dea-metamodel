@@ -6,7 +6,7 @@
 | **Owner** | Emmanuel A. Otchere |
 | **Author** | OpenDEA architecture programme |
 | **Reviewer** | Emmanuel A. Otchere |
-| Status | Proposed |
+| Status | Accepted |
 | Date | 2026-12-26 |
 | Scope | Canonical identity interoperability contracts and runtime alignment required to qualify CR-MET-029 AC-07 |
 | Depends on | CR-011; CR-MET-029; CR-MET-030; CR-MET-006 temporal semantics; CR-MET-011 provenance semantics; CR-7 governance policy model |
@@ -235,15 +235,17 @@ At minimum, implementation tests must prove:
 
 ## 11. Acceptance criteria
 
-- [ ] AC-01 Interoperability Profile placement and dependencies are accepted.
-- [ ] AC-02 ExternalSystem and ExternalIdentifier canonical contracts are accepted.
-- [ ] AC-03 EntityResolution states and the MATCHED/MERGED boundary are accepted.
-- [ ] AC-04 KnowledgeConflict and evidence-preservation contract is accepted.
-- [ ] AC-05 AuthorityPolicy representation and enforcement contract are accepted.
-- [ ] AC-06 Temporal and provenance reuse is accepted.
-- [ ] AC-07 Existing external_references compatibility contract is accepted.
-- [ ] AC-08 Runtime persistence and registry integrity contract is accepted.
-- [ ] AC-09 Normative source, schemas, generated artifacts and conformance scope are accepted.
+AC-01 through AC-09 are accepted by the programme owner as part of the CR-MET-031 decision on 2026-12-26. AC-10 and AC-11 remain implementation/release gates and are not waived.
+
+- [x] AC-01 Interoperability Profile placement and dependencies are accepted.
+- [x] AC-02 ExternalSystem and ExternalIdentifier canonical contracts are accepted.
+- [x] AC-03 EntityResolution states and the MATCHED/MERGED boundary are accepted.
+- [x] AC-04 KnowledgeConflict and evidence-preservation contract is accepted.
+- [x] AC-05 AuthorityPolicy representation and enforcement contract are accepted.
+- [x] AC-06 Temporal and provenance reuse is accepted.
+- [x] AC-07 Existing external_references compatibility contract is accepted.
+- [x] AC-08 Runtime persistence and registry integrity contract is accepted.
+- [x] AC-09 Normative source, schemas, generated artifacts and conformance scope are accepted.
 - [ ] AC-10 Affected runtime/interoperability and catalogue owners approve the implementation plan.
 - [ ] AC-11 Release, compatibility window and rollback plan are approved.
 
@@ -258,6 +260,6 @@ At minimum, implementation tests must prove:
 - No credential, authentication or authorization-secret storage.
 - No implementation until this CR is accepted and required owners approve the implementation plan.
 
-## 13. Decision requested
+## 13. Acceptance record
 
-Accept or revise this proposed canonical contract before implementation. Acceptance authorizes the normative implementation tranche subject to AC-10 and AC-11. It does not authorize catalogue migration, Party conversion or changes to existing consumer records.
+Accepted by the programme owner on 2026-12-26. This authorizes normative implementation subject to AC-10 and AC-11. It does not authorize catalogue migration, Party conversion or changes to existing consumer records.

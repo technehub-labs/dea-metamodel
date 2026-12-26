@@ -2,10 +2,10 @@
 inventory_version: 1.0.0
 generated_from: metamodel/dea-metamodel.yaml
 counts:
-  entities: 164
-  relationships: 122
+  entities: 169
+  relationships: 129
   core_entities: 28
-  profiles: 10
+  profiles: 11
 entities:
 - id: dea:Entity
   name: Entity
@@ -1155,6 +1155,41 @@ entities:
   status: normative
   lifecycle: proposed
   source_cr: CR-4
+- id: dea:ExternalSystem
+  name: External System
+  semantic_category: dea:interoperability
+  abstract: false
+  status: normative
+  lifecycle: proposed
+  source_cr: CR-1..3
+- id: dea:ExternalIdentifier
+  name: External Identifier
+  semantic_category: dea:interoperability
+  abstract: false
+  status: normative
+  lifecycle: proposed
+  source_cr: CR-1..3
+- id: dea:EntityResolution
+  name: Entity Resolution
+  semantic_category: dea:interoperability
+  abstract: false
+  status: normative
+  lifecycle: proposed
+  source_cr: CR-1..3
+- id: dea:KnowledgeConflict
+  name: Knowledge Conflict
+  semantic_category: dea:interoperability
+  abstract: false
+  status: normative
+  lifecycle: proposed
+  source_cr: CR-1..3
+- id: dea:AuthorityPolicy
+  name: Authority Policy
+  semantic_category: dea:governance
+  abstract: false
+  status: normative
+  lifecycle: proposed
+  source_cr: CR-7
 relationships:
 - id: dea:has-provenance
   name: Has Provenance
@@ -1886,6 +1921,48 @@ relationships:
   name: Has Designation
   category: governance
   inverse: dea:designates
+  temporal: true
+  status: normative
+- id: dea:issued-by
+  name: Issued By
+  category: traceability
+  inverse: dea:issued-by-inverse
+  temporal: true
+  status: normative
+- id: dea:identifies
+  name: Identifies
+  category: traceability
+  inverse: dea:identifies-inverse
+  temporal: true
+  status: normative
+- id: dea:resolves-to
+  name: Resolves To
+  category: traceability
+  inverse: dea:resolves-to-inverse
+  temporal: true
+  status: normative
+- id: dea:considers-candidate
+  name: Considers Candidate
+  category: traceability
+  inverse: dea:considers-candidate-inverse
+  temporal: true
+  status: normative
+- id: dea:asserted-by-source
+  name: Asserted By Source
+  category: traceability
+  inverse: dea:asserted-by-source-inverse
+  temporal: true
+  status: normative
+- id: dea:conflicts-with
+  name: Conflicts With
+  category: traceability
+  inverse: dea:conflicts-with-inverse
+  temporal: true
+  status: normative
+- id: dea:resolved-under
+  name: Resolved Under
+  category: governance
+  inverse: dea:resolved-under-inverse
   temporal: true
   status: normative
 reconciliation:

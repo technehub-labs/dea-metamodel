@@ -124,12 +124,21 @@ class AuthorityPolicy:
         return self.weights.get((source, property), 0.0)
 
     def authoritative_value(self, property: str,
-                            values: List[ConflictValue]) -> ConflictValue:
+                            values: List[ConflictValue],
+                            entity_scope: Optional[str] = None,
+                            at: Optional[str] = None) -> ConflictValue:
         """Choose the authoritative value for one property.
 
         The losing values are not discarded here; callers preserve them in a
         KnowledgeConflict (CR-11L).
         """
+        if entity_scope is None or (self.scope != "*" and entity_scope != self.scope):
+            raise InteropError(f"authority policy scope {self.scope!r} does not cover {entity_scope!r}")
+        decision_at = at or datetime.now(timezone.utc).isoformat()
+        if self.effective_from and decision_at < self.effective_from:
+            raise InteropError("authority policy is not yet effective")
+        if self.effective_to and decision_at >= self.effective_to:
+            raise InteropError("authority policy has expired")
         ranked = [(self.weight_for(v.source, property), v) for v in values]
         if not ranked or max(weight for weight, _ in ranked) <= 0.0:
             raise InteropError(
@@ -139,13 +148,17 @@ class AuthorityPolicy:
         if len(winners) == 1:
             return winners[0]
         if self.tie_breaker == TieBreaker.NEWEST:
-            return max(winners, key=lambda v: v.observed_at)
-        if self.tie_breaker == TieBreaker.MOST_CONFIDENT:
-            return max(winners, key=lambda v: v.confidence or 0.0)
-        if self.tie_breaker in (TieBreaker.HUMAN, TieBreaker.NO_WRITE):
-            raise InteropError(
-                f"authority tie for {property!r} requires {self.tie_breaker.value}")
-        return winners[0]
+            newest = max(v.observed_at for v in winners)
+            selected = [v for v in winners if v.observed_at == newest]
+            if len(selected) == 1:
+                return selected[0]
+        elif self.tie_breaker == TieBreaker.MOST_CONFIDENT:
+            confidence = max(v.confidence or 0.0 for v in winners)
+            selected = [v for v in winners if (v.confidence or 0.0) == confidence]
+            if len(selected) == 1:
+                return selected[0]
+        raise InteropError(
+            f"authority tie for {property!r} requires explicit human/no-write disposition; list order is not a tie-breaker")
 
     def as_dict(self) -> Dict[str, Any]:
         return {k: v for k, v in {

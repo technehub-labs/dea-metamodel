@@ -1,0 +1,132 @@
+# Canonical identity and reconciliation vocabulary — CR-MET-031
+version: 1.0.0
+entity_groups:
+  external_identity:
+    entities:
+      - id: dea:ExternalSystem
+        name: External System
+        abstract: false
+        definition: An independently identifiable external information system or authoritative source participating in information exchange or identity reconciliation. It is distinct from EvidenceSource.
+        lifecycle: proposed
+        attributes:
+          - system_type
+          - provider
+          - product_or_service_version
+          - endpoint_reference
+          - authentication_reference
+          - classification
+          - accountable_owner
+          - declared_capabilities
+          - lifecycle_status
+        constraints:
+          - endpoint_reference is a locator, never a credential.
+          - authentication_reference is a secret-store reference only.
+          - credentials, tokens, passwords and private keys are prohibited.
+      - id: dea:ExternalIdentifier
+        name: External Identifier
+        abstract: false
+        definition: An independently addressable, source-scoped assertion that an external system identifier identifies one canonical OpenDEA Entity during a stated valid-time interval.
+        lifecycle: proposed
+        attributes:
+          - identifier_value
+          - identifier_type
+          - source_record_state
+          - valid_time
+          - observed_at
+          - recorded_at
+          - evidence_refs
+        relationships:
+          - issued-by: exactly one dea:ExternalSystem
+          - identifies: exactly one dea:Entity for the asserted valid-time interval
+        constraints:
+          - uniqueness key is (ExternalSystem, identifier_type, identifier_value) over valid time.
+          - active target intervals for one scoped identifier MUST NOT overlap.
+          - reuse requires a non-overlapping interval and explicit source evidence.
+          - target reassignment closes/supersedes the prior assertion; history is never overwritten.
+          - confidence belongs to EntityResolution, not intrinsically to this link.
+  reconciliation:
+    entities:
+      - id: dea:EntityResolution
+        name: Entity Resolution
+        abstract: false
+        definition: An auditable determination relating an external source record to one or more candidate canonical entities, including method, evidence, review and decision history.
+        lifecycle: proposed
+        attributes:
+          - source_system_ref
+          - source_identifier_value
+          - identifier_type
+          - resolution_state
+          - match_method
+          - match_score
+          - review_required
+          - evidence_refs
+          - decision_actor_ref
+          - decision_at
+          - recorded_at
+          - rationale
+          - resolution_history
+        states: [UNMATCHED, CANDIDATE, MATCHED, MERGED, CONFLICTING, REJECTED]
+        constraints:
+          - MATCHED does not merge canonical entities.
+          - MERGED requires a separately governed consolidation operation and survivor/supersession lineage.
+          - candidate and selected-entity links retain method, score, evidence, validity and decision provenance.
+          - Party-targeting matches require explicit authorized approval unless a separately approved deterministic auto-match policy applies.
+      - id: dea:KnowledgeConflict
+        name: Knowledge Conflict
+        abstract: false
+        definition: A first-class record of contradictory source assertions about a canonical Entity property or assertion path, preserving every competing value and its evidence.
+        lifecycle: proposed
+        attributes:
+          - subject_entity_ref
+          - property_path
+          - competing_assertions
+          - conflict_state
+          - resolution_value
+          - authority_policy_ref
+          - decision_actor_ref
+          - decision_at
+        states: [open, resolved, deferred, overridden]
+        constraints:
+          - each competing assertion retains source, value, observed time, confidence when supplied and evidence.
+          - resolution preserves losing values and evidence; it never deletes or rewrites competing claims.
+relationship_contracts:
+  - id: dea:issued-by
+    source: dea:ExternalIdentifier
+    target: dea:ExternalSystem
+    cardinality: "1..1"
+    definition: Identifies the external system that issued or maintains the identifier.
+  - id: dea:identifies
+    source: dea:ExternalIdentifier
+    target: dea:Entity
+    cardinality: "1..1"
+    temporal: valid-time
+    definition: States which canonical Entity the source identifier denotes during its validity interval.
+  - id: dea:resolves-to
+    source: dea:EntityResolution
+    target: dea:Entity
+    cardinality: "0..1"
+    definition: Records the selected canonical match without implying entity consolidation.
+  - id: dea:considers-candidate
+    source: dea:EntityResolution
+    target: dea:Entity
+    cardinality: "0..n"
+    definition: Records candidate canonical entities with match method, score and evidence.
+  - id: dea:asserted-by-source
+    source: dea:KnowledgeConflict
+    target: dea:ExternalSystem
+    cardinality: "2..n"
+    definition: Identifies the sources contributing competing assertions.
+  - id: dea:conflicts-with
+    source: dea:KnowledgeConflict
+    target: dea:Entity
+    cardinality: "1..1"
+    definition: Identifies the canonical subject whose property assertions conflict.
+  - id: dea:resolved-under
+    source: dea:KnowledgeConflict
+    target: dea:AuthorityPolicy
+    cardinality: "0..1"
+    definition: Identifies the governed authority policy used to resolve a conflict.
+temporal_and_evidence:
+  temporal_pattern: dea:TemporalInterval
+  evidence_entities: [dea:Evidence, dea:EvidenceSource, dea:EvidenceArtifact]
+  provenance_rule: Reuse relationship-instance provenance/confidence/evidence/effective-time where appropriate; do not generalize MeasurementObservation-scoped dea:Provenance.

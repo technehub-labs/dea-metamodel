@@ -267,23 +267,37 @@ class SemanticMapping:
 
 @dataclass
 class ExternalIdentifier:
-    """CR-11I — the bridge between an external record and an OpenDEA entity.
+    """CR-MET-031 — source-scoped, temporally bounded canonical identity link.
 
-    An external system's identifier is NEVER the OpenDEA canonical identity by
-    default; this object preserves the correlation across time.
+    The OpenDEA entity id remains authoritative. Source identifier scheme,
+    valid time, observation/record time and evidence are retained separately.
     """
-    system: str          # ExternalSystem id
-    identifier: str      # the external record's id
-    entity: str          # OpenDEA canonical entity id
-    identifier_type: str = "primary"  # primary | alternate | legacy
+    system: str
+    identifier: str
+    entity: str
+    identifier_type: str = "primary"
     valid_from: Optional[str] = None
     valid_to: Optional[str] = None
+    source_record_state: Optional[str] = None
+    observed_at: Optional[str] = None
+    recorded_at: Optional[str] = None
+    evidence_refs: List[str] = field(default_factory=list)
+
+    def __post_init__(self):
+        if not self.system or not self.identifier or not self.identifier_type or not self.entity:
+            raise InteropError("external identifiers require system, scheme, value and canonical entity")
+        if self.valid_from and self.valid_to and self.valid_from >= self.valid_to:
+            raise InteropError("external identifier valid_from must precede valid_to")
+        self.evidence_refs = list(self.evidence_refs)
 
     def as_dict(self) -> Dict[str, Any]:
         return {k: v for k, v in {
             "system": self.system, "identifier": self.identifier,
             "identifierType": self.identifier_type, "entity": self.entity,
+            "sourceRecordState": self.source_record_state,
             "validFrom": self.valid_from, "validTo": self.valid_to,
+            "observedAt": self.observed_at, "recordedAt": self.recorded_at,
+            "evidenceRefs": self.evidence_refs,
         }.items() if v is not None}
 
 

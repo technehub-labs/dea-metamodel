@@ -2,6 +2,33 @@
 # classification properties. Schemas must match these values exactly.
 version: 0.16.0
 classifications:
+  AuthorityPolicy.tie_breaker:
+    entity: AuthorityPolicy
+    property: tie_breaker
+    values:
+    - highest
+    - newest
+    - most-confident
+    - human
+    - no-write
+  EntityResolution.resolution_state:
+    entity: EntityResolution
+    property: resolution_state
+    values:
+    - UNMATCHED
+    - CANDIDATE
+    - MATCHED
+    - MERGED
+    - CONFLICTING
+    - REJECTED
+  KnowledgeConflict.conflict_state:
+    entity: KnowledgeConflict
+    property: conflict_state
+    values:
+    - open
+    - resolved
+    - deferred
+    - overridden
   Actor.actor_type:
     entity: Actor
     property: actor_type
@@ -998,4 +1025,15 @@ classifications:
     entity: Correlation
     property: strength
     values: [negligible, weak, moderate, strong, very_strong]
-
+  authority-policy-tie-breaker:
+    entity: AuthorityPolicy
+    property: tie_breaker
+    values: [highest, newest, most-confident, human, no-write]
+  entity-resolution-state:
+    entity: EntityResolution
+    property: resolution_state
+    values: [UNMATCHED, CANDIDATE, MATCHED, MERGED, CONFLICTING, REJECTED]
+  knowledge-conflict-state:
+    entity: KnowledgeConflict
+    property: conflict_state
+    values: [open, resolved, deferred, overridden]

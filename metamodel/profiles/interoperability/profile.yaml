@@ -1,0 +1,34 @@
+# OpenDEA Interoperability Profile — CR-MET-031
+profile:
+  id: dea:interoperability
+  name: OpenDEA Interoperability Profile
+  version: 1.0.0
+  status: normative
+  depends_on:
+    - dea:core
+    - dea:governance
+    - dea:assessment
+  scope: Governed external-system identity, source-scoped identifiers, entity reconciliation and source-conflict representation.
+  entities:
+    - dea:ExternalSystem
+    - dea:ExternalIdentifier
+    - dea:EntityResolution
+    - dea:KnowledgeConflict
+  relationships:
+    - dea:issued-by
+    - dea:identifies
+    - dea:resolves-to
+    - dea:considers-candidate
+    - dea:asserted-by-source
+    - dea:conflicts-with
+    - dea:resolved-under
+  vocabulary_files:
+    - interoperability.yaml
+  rules:
+    - External identifiers never replace OpenDEA-issued canonical entity identifiers.
+    - Source-scoped identifier uniqueness is evaluated over valid time.
+    - MATCHED is a correspondence determination; MERGED requires a separately governed consolidation and lineage.
+    - Conflicting source assertions and their evidence are retained after resolution.
+    - Undeclared source/property authority is zero.
+    - Existing external_references remain compatible during the approved transition window.
+    - Credentials and secrets MUST NOT be stored in metamodel records.

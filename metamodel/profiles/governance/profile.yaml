@@ -16,6 +16,7 @@ profile:
   - dea:Intent
   - dea:Objective
   - dea:Policy
+  - dea:AuthorityPolicy
   - dea:PolicyRule
   - dea:PolicyEvaluation
   - dea:PolicyDecision

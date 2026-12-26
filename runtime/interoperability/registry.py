@@ -107,7 +107,7 @@ class InteropRegistry:
         if not is_canonical_id(link.entity):
             raise InteropError(
                 f"entity {link.entity!r} is not a canonical OpenDEA identity — "
-                "external identifiers are correlated, never adopted (CR-MET-031)")
+                "external identifiers are correlated, never adopted (CR-11I; CR-MET-031)")
         if link.system not in self.systems:
             raise InteropError(f"unknown external system {link.system!r}")
         for existing in self.identifiers:

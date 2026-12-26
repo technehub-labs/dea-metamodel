@@ -6,12 +6,12 @@
 | Owner | Emmanuel A. Otchere |
 | Author | OpenDEA architecture programme |
 | Reviewer | Emmanuel A. Otchere |
-| Status | Proposed |
+| Status | Accepted |
 | Date | 2026-12-25 |
 | Scope | Normative implementation contract for Identity Profile, Party forms, party-capacity links, Organization association, DigitalIdentity subject semantics and served-party references |
 | Depends on | Accepted CR-MET-026; accepted CR-MET-028; implemented CR-MET-025; ADR-002; ADR-003; ADR-013; CR-011 |
 | Companion plan | [Party Identity Cross-Catalogue Migration Plan](../docs/party-identity-migration-plan.md) |
-| Change class | Normative semantic change proposal; implementation prohibited until approval |
+| Change class | Accepted normative semantic baseline; implementation gated by owner approvals and conformance qualification |
 
 ## 1. Objective and decision boundary
 
@@ -19,7 +19,7 @@ This CR translates the accepted architecture direction in CR-MET-028 into a revi
 
 CR-MET-028 D1-D9 are accepted. This CR does not reopen those decisions. It resolves or explicitly identifies the implementation-level choices that D1-D9 reserved.
 
-**This CR is proposed, not approved.** No normative source, schema, registry, generated artifact, catalogue record, identifier or consumer reference is changed by this proposal. Normative implementation may begin only after this CR is approved and the affected-catalogue transition plans and Value Streams mapping plan have their required owner approvals.
+**Acceptance record (2026-12-26):** The metamodel architecture owner approved Sections 3-13 as the implementation baseline, including the party-form disjointness rule, Organization association direction, many-to-many temporal/provenance capacity links, DigitalIdentity subject and reassignment rules, and separate Party served-subject relationship direction. This acceptance authorizes the coordinated implementation planning and owner-review tranche. It does not waive the remaining CR-011 compatibility verification, conformance qualification, affected-owner approvals, or release and rollback gates. No normative source, schema, registry, generated artifact, catalogue record, identifier or consumer reference is changed by this acceptance record.
 
 ## 2. Normative invariants
 
@@ -234,18 +234,18 @@ The companion migration plan defines the sequence, evidence requirements, compat
 
 - [x] AC-01 Accepted architecture D1-D9 from CR-MET-028 is the binding design authority.
 - [x] AC-02 Core remains frozen; Identity Profile is the implementation location.
-- [ ] AC-03 Party and the three disjoint party forms' definitions and specialization rules approved.
-- [ ] AC-04 LegalOrganization-to-Organization association semantics and context vocabulary approved.
-- [ ] AC-05 Party-to-Actor, Party-to-Stakeholder and Party-to-EcosystemActor relationship contracts approved.
-- [ ] AC-06 DigitalIdentity subject eligibility, cardinality, temporal and provenance rules approved.
+- [x] AC-03 Party and the three disjoint party forms' definitions and specialization rules approved (2026-12-26).
+- [x] AC-04 LegalOrganization-to-Organization association direction and semantic distinctions approved (2026-12-26); controlled context vocabulary remains an implementation qualification item.
+- [x] AC-05 Party-to-Actor, Party-to-Stakeholder and Party-to-EcosystemActor relationship contracts approved (2026-12-26); canonical serialization and identifiers remain subject to ontology/runtime verification.
+- [x] AC-06 DigitalIdentity subject eligibility, cardinality, temporal and provenance rules approved (2026-12-26).
 - [ ] AC-07 CR-011 identifier bridge and reconciliation compatibility verified.
-- [ ] AC-08 Separate Party served-subject relationship and non-Party served-subject treatment approved.
-- [ ] AC-09 Normative source, profile, registry, schema and generated-artifact scope baselined.
+- [x] AC-08 Separate Party served-subject relationship direction and non-Party served-subject treatment approved (2026-12-26); final relationship registration remains gated by canonical ontology review.
+- [x] AC-09 Normative source, profile, registry, schema and generated-artifact scope baselined (2026-12-26).
 - [ ] AC-10 Positive/negative conformance suite and runtime behavior baselined.
 - [ ] AC-11 Actors, Value Streams, Stakeholders, Ecosystem Actors and Digital Identities owners approve their transition plans.
 - [ ] AC-12 Nine Party-Relationship Information Model owners approve impact disposition.
 - [ ] AC-13 Compatibility window, qualification, release and rollback plan approved.
-- [ ] AC-14 Implementation CR explicitly accepted before any normative source changes.
+- [x] AC-14 Implementation CR explicitly accepted on 2026-12-26; implementation remains gated by AC-07 and AC-10 through AC-13.
 
 ## 14. Explicit non-goals
 
@@ -260,8 +260,13 @@ The companion migration plan defines the sequence, evidence requirements, compat
 - No generic identity fields added to domain Information Models.
 - No catalogue migration under this CR.
 
-## 15. Decision requested
+## 15. Acceptance and remaining gates
 
-Approve or amend the implementation contract in Sections 3-13. In particular, confirm the party-form disjointness rule, Organization association contract, capacity-link cardinalities, DigitalIdentity subject/reassignment rule, and separate served-party relationship direction.
+Sections 3-13 are accepted as the normative implementation baseline on 2026-12-26. The following remain mandatory before normative source changes or consumer migration:
 
-Until this CR is accepted and the affected-owner migration gates are satisfied, all changes remain proposals and the canonical metamodel and consumer records remain unchanged.
+- Verify CR-011 ExternalIdentifier / EntityResolution runtime and registry compatibility (AC-07).
+- Implement and pass the positive/negative conformance suite and runtime behavior tests (AC-10).
+- Obtain the affected catalogue, Information Model and runtime/interoperability owner approvals (AC-11 and AC-12).
+- Approve compatibility window, qualification, release and rollback plan (AC-13).
+
+The accepted baseline does not authorize automatic identity inference, record reclassification, catalogue migration, or changes to the existing six Actor records, ten CR-VS-09 mappings, or stage-level performer references. Normative implementation may proceed only through the gated, reviewable sequence after these dependencies are resolved.

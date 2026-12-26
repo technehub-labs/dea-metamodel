@@ -6,7 +6,7 @@
 | **Owner** | Emmanuel A. Otchere |
 | **Author** | OpenDEA architecture programme |
 | **Reviewer** | Emmanuel A. Otchere |
-| Status | Proposed |
+| Status | Accepted |
 | Date | 2026-12-26 |
 | Scope | Canonical identity interoperability contracts and runtime alignment required to qualify CR-MET-029 AC-07 |
 | Depends on | CR-011; CR-MET-029; CR-MET-030; CR-MET-006 temporal semantics; CR-MET-011 provenance semantics; CR-7 governance policy model |
@@ -258,6 +258,6 @@ At minimum, implementation tests must prove:
 - No credential, authentication or authorization-secret storage.
 - No implementation until this CR is accepted and required owners approve the implementation plan.
 
-## 13. Decision requested
+## 13. Acceptance record
 
-Accept or revise this proposed canonical contract before implementation. Acceptance authorizes the normative implementation tranche subject to AC-10 and AC-11. It does not authorize catalogue migration, Party conversion or changes to existing consumer records.
+Accepted by the programme owner on 2026-12-26. This authorizes normative implementation subject to AC-10 and AC-11. It does not authorize catalogue migration, Party conversion or changes to existing consumer records.

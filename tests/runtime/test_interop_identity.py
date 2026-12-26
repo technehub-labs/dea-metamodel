@@ -151,7 +151,8 @@ def test_authority_policy_resolves_conflict_but_preserves_losing_value(registry)
                        observed_at="2026-08-18T00:00:00Z")])
 
     resolved = registry.resolve_conflict(
-        conflict.id, policy.id, resolved_by="ea-governance",\n        entity_scope="ApplicationComponent")
+        conflict.id, policy.id, resolved_by="ea-governance",
+        entity_scope="ApplicationComponent")
 
     assert resolved.status == ConflictStatus.RESOLVED
     assert resolved.resolution["value"] == "RETIRED"

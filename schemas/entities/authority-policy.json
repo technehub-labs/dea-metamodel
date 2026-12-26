@@ -30,7 +30,7 @@
     },
     "version": {
       "type": "string",
-      "pattern": "^\\\\d+\\\\.\\\\d+\\\\.\\\\d+$"
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
     },
     "policy_ref": {
       "type": "string",

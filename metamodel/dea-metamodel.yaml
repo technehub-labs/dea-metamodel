@@ -7002,3 +7002,150 @@ relationships:
   provenance: required
   status: normative
   lifecycle: proposed
+- id: dea:issued-by
+  name: Issued By
+  definition: "The ExternalIdentifier is issued by exactly one ExternalSystem."
+  category: traceability
+  direction: source-to-target
+  source:
+    types:
+    - dea:ExternalIdentifier
+  target:
+    types:
+    - dea:ExternalSystem
+  cardinality:
+    source: "1"
+    target: "1"
+  inverse: dea:issued-by-inverse
+  transitive: false
+  symmetric: false
+  temporal: true
+  provenance: required
+  status: normative
+  lifecycle: proposed
+- id: dea:identifies
+  name: Identifies
+  definition: "The ExternalIdentifier identifies one canonical Entity for its asserted valid-time interval."
+  category: traceability
+  direction: source-to-target
+  source:
+    types:
+    - dea:ExternalIdentifier
+  target:
+    types:
+    - dea:Entity
+  cardinality:
+    source: "1"
+    target: "1"
+  inverse: dea:identifies-inverse
+  transitive: false
+  symmetric: false
+  temporal: true
+  provenance: required
+  status: normative
+  lifecycle: proposed
+- id: dea:resolves-to
+  name: Resolves To
+  definition: "An EntityResolution records the selected canonical Entity without implying consolidation."
+  category: traceability
+  direction: source-to-target
+  source:
+    types:
+    - dea:EntityResolution
+  target:
+    types:
+    - dea:Entity
+  cardinality:
+    source: "0..1"
+    target: "0..*"
+  inverse: dea:resolves-to-inverse
+  transitive: false
+  symmetric: false
+  temporal: true
+  provenance: required
+  status: normative
+  lifecycle: proposed
+- id: dea:considers-candidate
+  name: Considers Candidate
+  definition: "An EntityResolution records a candidate canonical Entity with method, score and evidence."
+  category: traceability
+  direction: source-to-target
+  source:
+    types:
+    - dea:EntityResolution
+  target:
+    types:
+    - dea:Entity
+  cardinality:
+    source: "0..*"
+    target: "0..*"
+  inverse: dea:considers-candidate-inverse
+  transitive: false
+  symmetric: false
+  temporal: true
+  provenance: required
+  status: normative
+  lifecycle: proposed
+- id: dea:asserted-by-source
+  name: Asserted By Source
+  definition: "A KnowledgeConflict retains assertions contributed by external systems."
+  category: traceability
+  direction: source-to-target
+  source:
+    types:
+    - dea:KnowledgeConflict
+  target:
+    types:
+    - dea:ExternalSystem
+  cardinality:
+    source: "2..*"
+    target: "0..*"
+  inverse: dea:asserted-by-source-inverse
+  transitive: false
+  symmetric: false
+  temporal: true
+  provenance: required
+  status: normative
+  lifecycle: proposed
+- id: dea:conflicts-with
+  name: Conflicts With
+  definition: "A KnowledgeConflict identifies the canonical Entity whose property assertions conflict."
+  category: traceability
+  direction: source-to-target
+  source:
+    types:
+    - dea:KnowledgeConflict
+  target:
+    types:
+    - dea:Entity
+  cardinality:
+    source: "1"
+    target: "0..*"
+  inverse: dea:conflicts-with-inverse
+  transitive: false
+  symmetric: false
+  temporal: true
+  provenance: required
+  status: normative
+  lifecycle: proposed
+- id: dea:resolved-under
+  name: Resolved Under
+  definition: "A KnowledgeConflict records the AuthorityPolicy governing its resolution."
+  category: governance
+  direction: source-to-target
+  source:
+    types:
+    - dea:KnowledgeConflict
+  target:
+    types:
+    - dea:AuthorityPolicy
+  cardinality:
+    source: "0..1"
+    target: "0..*"
+  inverse: dea:resolved-under-inverse
+  transitive: false
+  symmetric: false
+  temporal: true
+  provenance: required
+  status: normative
+  lifecycle: proposed

@@ -3675,13 +3675,14 @@ entities:
   name: Authority Policy
   definition: A Policy specialization that declares property-specific source authority, entity/profile scope, effective interval, tie-breaker and accountable approval.
   layer: L2
-  dimension: provenance-dimension
+  dimension: ai-automation-governance
   building_block: null
   abstract: false
   status: normative
   lifecycle: proposed
   class_alias: null
   catalog_repo: null
+  specializes: dea:Policy
   artifacts:
     json_schema: schemas/entities/authority-policy.json
     sqlite_table: authority_policies

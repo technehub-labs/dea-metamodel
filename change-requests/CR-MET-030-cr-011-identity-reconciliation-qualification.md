@@ -30,7 +30,39 @@ The dea-metamodel main branch was inspected on 2026-12-26:
 - CR-011 describes these concepts as an implementation sequence (Phase 1 and Phase 2, §64 / CR-11BJ), but their presence as canonical metamodel contracts is not evidenced by the inspected source and generated registries.
 - The existing OpenDEAM-to-metamodel identifier map is a legacy identifier cross-reference. It is not an external-identifier or entity-resolution contract.
 
-This is a bounded repository finding. It does not assert that no related implementation exists in any external runtime or integration repository. Such implementations must be located and checked against the canonical contract before AC-07 can be closed.
+The finding is therefore a canonical-contract gap, not an absence of executable Phase 1/2 runtime capability. The runtime implementation and its contract mismatches are recorded in §2.1 below. Related implementation outside this repository still requires an owner/pin audit before AC-07 can be closed.
+
+
+### 2.1 Phase 1/2 executable runtime evidence (D1 preliminary result)
+
+The following implementation is present in the dea-metamodel main branch:
+
+| Surface | Evidence | Observed implementation |
+|---|---|---|
+| Phase 1 model | runtime/interoperability/model.py | Namespace, ExternalSystem, IntegrationAdapter, SemanticMapping, ExternalIdentifier, Extension and Exchange structures |
+| Phase 1 registry | runtime/interoperability/registry.py | In-memory registration for systems, adapters, mappings, external identifier links and extensions |
+| Phase 2 model | runtime/interoperability/identity.py | EntityResolution, ResolutionCandidate, ReconciliationState, KnowledgeConflict, ConflictValue, AuthorityPolicy and TieBreaker |
+| Phase 2 registry operations | runtime/interoperability/registry.py | reconcile_external, approve_resolution, record_conflict, register_authority_policy and resolve_conflict |
+| Phase 1/2 documentation | docs/interoperability/identity.md and related interoperability notes | Describes identity bridge, reconciliation states, conflict preservation and property-specific authority |
+| Phase 1/2 tests | tests/runtime/test_interop_foundation.py and tests/runtime/test_interop_identity.py | Tests source registration, adapters, mapping constraints, external identifier linking, candidate matching, conflicts, authority and explicit approval |
+| External provenance integration | runtime/provenance/external.py and tests/runtime/test_provenance_external.py | Carries external-source identifiers through evidence, source, assertion and integration-chain projections |
+
+These are real executable runtime artefacts. They must be reused and reconciled; CR-MET-030 must not commission a duplicate identity/reconciliation runtime.
+
+### 2.2 Runtime-to-contract discrepancies requiring resolution
+
+The preliminary source review identified the following discrepancies. These are audit findings, not approved changes:
+
+1. **Canonical registration gap.** ExternalSystem, ExternalIdentifier, EntityResolution, KnowledgeConflict and AuthorityPolicy have runtime representations but no corresponding entity/relationship definitions in the normative metamodel source or generated entity/relationship registries. The appropriate canonical representation may differ by concept; not every runtime dataclass should automatically become a metamodel entity.
+2. **ExternalIdentifier shape mismatch.** docs/interoperability/identity.md describes an internal bridge id, sourceState and confidence. The runtime ExternalIdentifier dataclass currently exposes system, identifier, entity, identifier_type, valid_from and valid_to; it has no bridge id, sourceState, confidence, record-time field or attached provenance contract.
+3. **Temporal and provenance incompleteness.** ExternalIdentifier carries optional valid_from/valid_to only. EntityResolution carries created_at and evidence references but no explicit valid-time interval or approved_at/decision-time field. The evidence references are not validated by EntityResolution itself. These structures do not yet demonstrate the full valid-time, record-time, evidence-time and decision-time distinctions required by this CR.
+4. **Resolution state semantics.** The registry's approve_resolution method changes a resolution to MERGED and adds an ExternalIdentifier link. The inspected method does not perform or persist a canonical graph-entity merge. The meaning of MERGED must therefore be reconciled with CR-011's stated consolidation semantics; linking an external identifier to a canonical entity must not be misrepresented as merging two canonical entities.
+5. **Identifier uniqueness and lifecycle.** InteropRegistry.link_external_identifier appends a link after checking canonical entity-id shape and source-system registration, but the inspected method does not itself enforce source-scoped identifier uniqueness, temporal non-overlap, identifier reuse rules or withdrawal/supersession lifecycle. The separate ExternalProvenanceService duplicate check is not a substitute for a single authoritative registry invariant.
+6. **Authority scope.** AuthorityPolicy contains a scope field, but the inspected conflict-resolution path selects weights by source and property and does not enforce the policy scope against the conflict subject/type. Policy applicability and effective-period enforcement require qualification.
+7. **Conflict and evidence model.** KnowledgeConflict preserves competing values and records detection/resolution times, which is a useful runtime foundation. Its source/value evidence and resolution payload still need to be aligned with canonical Evidence, Source, Assertion and provenance semantics rather than duplicated as an isolated structure.
+8. **Persistence and consumer boundary.** The inspected InteropRegistry stores its registries in process-local dictionaries/lists. The audit must establish the intended persistence owner and runtime integration boundary, including how registry state is retained and queried across process restarts and how existing catalogue consumers use external_references.
+
+The runtime test files demonstrate useful behavioural coverage, but their existence alone does not prove that all required cases pass in the current main revision or that the runtime structures are conformant with a normative canonical contract. D5 must record actual run evidence and close the uncovered cases.
 
 ## 3. Binding design constraints
 

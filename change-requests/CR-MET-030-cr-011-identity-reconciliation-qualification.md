@@ -66,6 +66,39 @@ The preliminary source review identified the following discrepancies. These are 
 
 The runtime test files demonstrate useful behavioural coverage, but their existence alone does not prove that all required cases pass in the current main revision or that the runtime structures are conformant with a normative canonical contract. D5 must record actual run evidence and close the uncovered cases.
 
+
+### 2.3 Existing canonical structures and reuse boundaries (D2 preliminary result)
+
+The current canonical model already provides reusable structures, but none is a complete substitute for the CR-011 identity/reconciliation contracts:
+
+| Existing canonical concept | Reuse potential | Boundary |
+|---|---|---|
+| dea:Entity | Common identity root for any canonical target, including Party and non-Party entities | Does not represent an external identifier or its source-scoped lifecycle |
+| dea:TemporalInterval | Existing valid, recorded, observed and effective time vocabulary | Must be bound to the specific identity/reconciliation assertion; do not reduce the clocks to one timestamp |
+| dea:Evidence, dea:EvidenceSource, dea:EvidenceArtifact | Reusable evidence, source and artifact references | EvidenceSource is assessment-profile scoped and does not provide the full ExternalSystem/Adapter integration contract |
+| dea:Provenance | Existing measurement-result provenance structure | Its current definition is explicitly 1:1 with MeasurementObservation; it cannot be reused unchanged as generic identity-link provenance |
+| dea:Policy, dea:PolicyRule, dea:Authority | Existing governance policy, rule and decision-authority concepts | A source-authority policy requires typed source/property applicability and structured weights/tie-break semantics not currently expressed by the existing Policy schema |
+| RelationshipInstance | Existing typed directed relationships with confidence, evidence, asserted_by, provenance and effective time | Does not carry an external identifier value/scheme as a durable independently managed record |
+
+The canonical source contains no generic Assertion or Conflict entity. KnowledgeAsset is not an assertion and MUST NOT be repurposed as one. The current EvidenceSource system_ref is a source reference, not a complete ExternalSystem record with adapter, endpoint, capability, classification and owner semantics.
+
+### 2.4 Proposed contract reconciliation direction (D2/D3 recommendation)
+
+The following is the recommended direction for the follow-on implementation CR. It remains a proposal until the contract decision record is reviewed and accepted.
+
+1. **Dedicated Interoperability Profile.** Introduce a profile depending on Core and the existing Governance and Assessment profiles where their concepts are consumed. Keep interoperability assets out of Core. Resolve profile dependency direction and ownership before registration.
+2. **ExternalSystem.** Add as a first-class Interoperability Profile entity because it has independent identity, ownership, classification, lifecycle and integration configuration. Keep EvidenceSource as the evidence-origin concept; link the two where the same source is both an integration system and evidence origin.
+3. **ExternalIdentifier.** Add as a first-class, independently addressable identity-link record. It must identify exactly one source system, one source identifier scheme/value and one canonical dea:Entity target for a given valid-time assertion. Enforce source-scoped uniqueness and temporal non-overlap; allow multiple external identifiers for one canonical entity. Do not use the external value as canonical id.
+4. **EntityResolution.** Add as a first-class resolution case/decision record with source record identity, candidate canonical entities, method, score/confidence, evidence, state, accountable approver and decision/record times. Party and non-Party entities remain equally eligible targets.
+5. **KnowledgeConflict.** Preserve as a first-class conflict record referencing the subject, property and competing source assertions/evidence. A resolution selects or defers a value but never deletes losing assertions/evidence.
+6. **AuthorityPolicy.** Prefer a typed specialization/extension of existing Governance Policy and PolicyRule semantics over a disconnected second policy system. The contract must make source/property weights, scope, effective period, tie-breaker and approval machine-actionable. The implementation CR must decide whether a distinct AuthorityPolicy specialization is required or whether a constrained Policy + PolicyRule profile is sufficient.
+7. **Evidence and provenance.** Reuse Evidence, EvidenceSource and EvidenceArtifact references. Do not reuse the current MeasurementObservation-specific Provenance entity unchanged. Identity-link and resolution records must bind evidence and preserve valid time, observed/evidence time, recorded time and decision time distinctly using the existing temporal/provenance patterns wherever they fit.
+8. **Merge semantics.** Distinguish a confirmed external-identifier match from an actual canonical entity merge. Merely linking an external identifier to an existing entity is MATCHED, not MERGED. MERGED may be emitted only by a separately governed operation that truly consolidates canonical entities and preserves survivor/supersession lineage. The existing runtime approve_resolution method must be reconciled accordingly.
+9. **Legacy compatibility.** Keep Actor, Stakeholder and EcosystemActor external_references readable and writable during a defined transition. Provide deterministic projection/dual-read evidence before any schema or catalogue migration; no silent field removal.
+10. **Runtime integrity.** Fix the ExternalProvenanceService source-registration ordering defect; centralize duplicate identifier, valid-time overlap, source existence and canonical-target checks in the authoritative registry; enforce AuthorityPolicy scope and effective period.
+
+This direction deliberately avoids making every Phase 1 runtime dataclass a canonical entity. Exchange envelopes and namespace tokens remain serialization/vocabulary constructs unless the detailed contract proves a separate durable identity and lifecycle requirement.
+
 ## 3. Binding design constraints
 
 The qualification and any follow-on implementation MUST preserve:

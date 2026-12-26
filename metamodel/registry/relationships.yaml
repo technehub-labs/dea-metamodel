@@ -1856,3 +1856,73 @@ relationships:
   inverse: dea:designates
   status: normative
   lifecycle: proposed
+- id: dea:issued-by
+  name: Issued By
+  category: traceability
+  source:
+  - dea:ExternalIdentifier
+  target:
+  - dea:ExternalSystem
+  inverse: dea:issued-by-inverse
+  status: normative
+  lifecycle: proposed
+- id: dea:identifies
+  name: Identifies
+  category: traceability
+  source:
+  - dea:ExternalIdentifier
+  target:
+  - dea:Entity
+  inverse: dea:identifies-inverse
+  status: normative
+  lifecycle: proposed
+- id: dea:resolves-to
+  name: Resolves To
+  category: traceability
+  source:
+  - dea:EntityResolution
+  target:
+  - dea:Entity
+  inverse: dea:resolves-to-inverse
+  status: normative
+  lifecycle: proposed
+- id: dea:considers-candidate
+  name: Considers Candidate
+  category: traceability
+  source:
+  - dea:EntityResolution
+  target:
+  - dea:Entity
+  inverse: dea:considers-candidate-inverse
+  status: normative
+  lifecycle: proposed
+- id: dea:asserted-by-source
+  name: Asserted By Source
+  category: traceability
+  source:
+  - dea:KnowledgeConflict
+  target:
+  - dea:ExternalSystem
+  inverse: dea:asserted-by-source-inverse
+  status: normative
+  lifecycle: proposed
+- id: dea:conflicts-with
+  name: Conflicts With
+  category: traceability
+  source:
+  - dea:KnowledgeConflict
+  target:
+  - dea:Entity
+  inverse: dea:conflicts-with-inverse
+  status: normative
+  lifecycle: proposed
+- id: dea:resolved-under
+  name: Resolved Under
+  category: traceability
+  source:
+  - dea:KnowledgeConflict
+  target:
+  - dea:AuthorityPolicy
+  inverse: dea:resolved-under-inverse
+  status: normative
+  lifecycle: proposed

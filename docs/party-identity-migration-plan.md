@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Plan | Party Identity Cross-Catalogue Migration Plan |
-| Authority | CR-MET-028 (accepted architecture D1-D9); proposed CR-MET-029 |
+| Authority | Accepted CR-MET-028 D1-D9 and accepted CR-MET-029 baseline; CR-MET-030 qualification and proposed CR-MET-031 remain prerequisites for normative implementation |
 | Status | Draft for affected-owner review |
 | Date | 2026-12-25 |
 | Scope | Coordinated transition of Party identity, participation capacities, served-party references, DigitalIdentity subjects and dependent Information Models |
@@ -62,6 +62,101 @@ The final transition table must add, for every mapping: source evidence, subject
 | Digital Identities catalogue | Inventory all records; classify Party versus non-party Actor subjects; implement one-subject-per-valid-assertion contract. | Catalogue CR and subject inventory. |
 | Party-Relationship Information Models | Assess each of the nine models for domain-specific Party reference need; avoid generic ID field propagation. | Nine-model impact matrix and domain-owner approvals. |
 | CR-011 interoperability/runtime | Reuse ExternalIdentifier and EntityResolution contracts; preserve source authority, confidence, evidence and conflicts. | Runtime compatibility evidence and conformance tests. |
+
+
+## 4.1 Owner-review package inventory (2026-12-26)
+
+The affected-owner package inventory has been checked against the live organization repositories and catalogue registers. The review packages below are prepared for owner disposition; they do not request or imply data migration approval.
+
+| Review domain | Repository / allocation | Current verified population | Package required |
+|---|---|---|---|
+| Metamodel architecture | technehub-labs/dea-metamodel | CR-MET-029 Accepted; CR-MET-030 qualification merged; CR-MET-031 proposed | Accept/revise canonical interoperability contract and confirm AC-07/AC-10 qualification gates. |
+| Actors | dea-catalog-actors | 9 canonical Actor records; 6 are in this migration's review set; 1 open CR | Approve the six record-level identity/capacity dispositions and preserve all nine IDs and lifecycle histories. |
+| Value Streams | dea-catalog-value-streams | 111 canonical ValueStreams; 14 open CRs; CR-VS-09 has ten approved customer_ref mappings | Approve the typed served-subject contract and the exact ten-row transition table; preserve stage-level actor_refs as a separate concern. |
+| Stakeholders | dea-catalog-stakeholders | 12 canonical records; 11 retired records; 23 entities total; 1 open CR | Review the complete canonical and retired population for Party grounding, preserving retired identity/history and Stakeholder capacity semantics. |
+| Ecosystem Actors | No dedicated catalogue repository is allocated or present in the current technehub-labs repository inventory. The metamodel registry has catalog_repo: null for dea:EcosystemActor. dea-catalog-ecosystem-platforms is an EcosystemPlatform catalogue, not an EcosystemActor catalogue. | No canonical EcosystemActor catalogue population is registered in a dedicated repository. | Resolve catalogue allocation and accountable owner before a record-level owner review can be issued. Do not substitute Actors, Stakeholders or EcosystemPlatforms. |
+| Digital Identities | dea-catalog-digital-identities | 0 canonical records; 0 entities; 1 open CR | Approve the subject contract and empty-catalogue readiness; no record migration is required in the current population. |
+| Information Models | dea-catalog-information-models | 74 canonical InformationModel records; 0 open CRs | Review the nine Party-Relationship Information Models listed in §5.1; do not generalize changes to the other 65 models. |
+
+The catalogue registers declare TechNeHub Labs as repository owner for the existing catalogue repositories. This is the recorded repository-level ownership basis; it does not by itself establish an individual delegated record-approval authority. Each review package must name its authorized reviewer/approver or record the missing delegation before approval is treated as complete.
+
+### Package A — Actors catalogue
+
+Review exactly these six existing Actor records:
+
+| Actor | Canonical ID | Required owner disposition |
+|---|---|---|
+| Customer | actors:actor-customer-dsay5c | Identify whether the record is only a served-party archetype, an actual performer, or both in distinct assertions; Party grounding only where a real identity subject is evidenced. |
+| Supplier | actors:actor-supplier-w3p9p8 | Distinguish trading-party identity from any performer capacity; require source evidence for Party grounding. |
+| Employee | actors:actor-employee-mxc2nv | Distinguish the person identity from employment and performer capacity; Party Person grounding only where the record represents an actual person. |
+| Internal Asset Custodian | actors:actor-internal-asset-custodian-z7xx8v | Decide whether it denotes a person/team, stewardship capacity, responsibility definition or non-Party subject; no automatic Actor/Role/Party conversion. |
+| Market Segment | actors:actor-market-segment-qzpgu2 | Confirm classification/segment semantics and define a typed non-Party served-subject disposition unless independent collective identity is evidenced. |
+| Governance Stakeholder | actors:actor-governance-stakeholder-yxf6cd | Separate actual identity subject from Stakeholder governance capacity; Party form only where the real subject is evidenced. |
+
+The owner response must provide a disposition and evidence reference for each row. It must not rename, re-key, retire or rewrite the six Actor records as part of the review response.
+
+### Package B — Value Streams catalogue
+
+The owner must review exactly the ten mappings recorded in §3 and the merged CR-VS-09 implementation. Required decisions:
+- confirm that each current Actor reference is only the legacy served-subject pointer, not proof of Party identity;
+- approve the typed Party/non-Party served-subject field or relationship once CR-MET-031/CR-MET-029 implementation is accepted;
+- approve a row-by-row target and evidence disposition before any write;
+- retain the ten current mappings during the compatibility window;
+- do not populate stage-level actor_refs from customer_ref or its successor.
+
+The ten rows are not expanded to the other 101 ValueStreams without separate evidence and approval.
+
+### Package C — Stakeholders catalogue
+
+The owner must inventory all 12 canonical and 11 retired Stakeholder records. For each record, identify:
+- whether it denotes an independently identifiable Party and, if so, which Party form is evidenced;
+- the separate Stakeholder participation-capacity assertion and its context;
+- any external identifiers and evidence source;
+- whether the record remains canonical, retired or otherwise unchanged;
+- any domain-specific or privacy/access restrictions.
+
+Retired records remain in the review population for identity continuity and history; they are not silently reactivated or migrated.
+
+### Package D — Ecosystem Actors catalogue allocation
+
+This package is blocked by the absence of a dedicated catalogue allocation. The owner decision must first establish:
+- whether EcosystemActor records are to be governed in a dedicated catalogue or an explicitly designated existing repository;
+- the accountable catalogue owner and record-approval authority;
+- the canonical ID namespace, schema, validation and release receiver;
+- the relationship with the distinct Stakeholder and Actor catalogues.
+
+No new repository, record population, or reallocation is created by this migration plan. The absence of a dedicated catalogue is a governance/allocation issue, not evidence that EcosystemActor is interchangeable with another entity.
+
+### Package E — Digital Identities catalogue
+
+The current catalogue has zero canonical records and zero entities. Its review is therefore a contract/readiness review, not a record-by-record migration. The owner must approve:
+- one subject per valid DigitalIdentity subject assertion;
+- eligible subject types Party or non-Party Actor;
+- no direct Stakeholder or EcosystemActor subject;
+- multiple DigitalIdentity records may represent one Party or Actor;
+- reassignment to a different subject requires a new DigitalIdentity record and retained history;
+- schema, validator and bootstrap readiness once the normative metamodel contract is accepted.
+
+### Package F — Information Models
+
+The nine models explicitly in the Party & Relationship domain review set are:
+
+| Information Model | Canonical ID |
+|---|---|
+| Candidate Party | dea:information-model-candidate-party-s8q2mk |
+| Citizen | dea:information-model-citizen-2xqsse |
+| Employee | dea:information-model-employee-phbzym |
+| Member | dea:information-model-member-vbxqke |
+| Partner | dea:information-model-partner-cfhqx9 |
+| Patient | dea:information-model-patient-w8ry62 |
+| Party Credential | dea:information-model-party-credential-kaqfq8 |
+| Subscriber | dea:information-model-subscriber-muj94k |
+| Supplier | dea:information-model-supplier-g7m7fu |
+
+For each model, the owner must classify the modeled subject and decide whether a Party reference is genuinely required, whether the model remains a domain-specific Business Object information contract, and how evidence, temporal context, privacy and backward compatibility are handled. No universal partyId/personId/organizationId field is added by default.
+
+The broader Information Models catalogue also contains other models tagged to Party & Relationship or chain-party-lifecycle, including Consent Record, Offboarding Plan, Onboarding Program and SIM Profile. These are not silently added to the nine-model approval set; if the model-content audit finds a direct dependency on Party identity, record it as an additional impact and obtain a separate owner disposition. Customer Information Model is tagged to the Customer domain and is likewise not silently substituted into the nine-model set.
+
 
 ## 5. Nine Information Model assessment
 

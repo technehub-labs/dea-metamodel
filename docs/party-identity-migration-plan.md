@@ -171,6 +171,29 @@ Each of the nine Party-Relationship Information Models must be reviewed independ
 
 No model receives a `partyId`, `personId` or `organizationId` field by default. A model with no genuine identity requirement records a no-change disposition.
 
+
+### 5.1 Initial nine-model content audit
+
+The nine model artifacts were inspected directly in dea-catalog-information-models on 2026-12-26. Each is a conceptual InformationModel for a distinct canonical Business Object. The current model artifacts expose only their own model-specific identifier, display name, lifecycle state and ECF classification. They do not define a generic party_ref, person_ref, organization_ref, actor_ref or stakeholder_ref attribute. Their InformationModel-to-BusinessObject represents relationship is model metadata, not a Party identity assertion.
+
+| Information Model | Canonical ID | Domain role / chain stage | Initial impact disposition |
+|---|---|---|---|
+| Candidate Party | dea:information-model-candidate-party-s8q2mk | Party object; party-lifecycle / conceive | Retain as a candidate/staging Business Object. It is not the universal Party identity root. No generic Party reference is currently present. |
+| Citizen | dea:information-model-citizen-2xqsse | Party object; party-lifecycle / operate | Retain citizen-domain attributes and identity context. A Citizen may be grounded in a Party only through a separately approved relationship; its model ID is not a Party ID. |
+| Employee | dea:information-model-employee-phbzym | Party object; party-lifecycle / operate | Retain employment-domain subject semantics. Person identity, employment relationship and Actor performer capacity remain separate; no generic Person/Party field is currently present. |
+| Member | dea:information-model-member-vbxqke | Party object; party-lifecycle / operate | Retain membership-domain subject semantics. Membership is a relationship/context, not a universal identity. No generic Party reference is currently present. |
+| Partner | dea:information-model-partner-cfhqx9 | Party object; party-lifecycle / operate | Retain partner-domain subject semantics. Partner status/relationship must not be collapsed into Party identity or Actor capacity. No generic Party reference is currently present. |
+| Patient | dea:information-model-patient-w8ry62 | Party object; party-lifecycle / operate | Retain patient-domain subject semantics. Patient is a domain role/context; any Party grounding must be separately justified and governed. No generic Party reference is currently present. |
+| Party Credential | dea:information-model-party-credential-kaqfq8 | Technology-control object; entity-support / activate | Treat as a supporting credential object, not as a Party identity. If association to a Party is required, model the issuance/possession relationship with explicit domain semantics; do not make the credential itself the Party. |
+| Subscriber | dea:information-model-subscriber-muj94k | Party object; party-lifecycle / operate | Retain subscriber-domain subject semantics. Subscription/service relationships remain distinct from Party identity. No generic Party reference is currently present. |
+| Supplier | dea:information-model-supplier-g7m7fu | Party object; party-lifecycle / operate | Retain supplier-domain subject semantics. Supplier trading-party identity may be grounded in a Party, but supplier role/classification and Actor performer capacity remain distinct. No generic Party reference is currently present. |
+
+**Initial recommendation:** no changes to the nine conceptual Information Model attribute sets are justified by the current artifacts alone. Preserve their domain-specific identifiers and semantics. Where an actual Party identity association is needed, prefer a typed relationship or explicit domain reference with temporal/provenance semantics, approved by the Information Model owner. Do not add generic identity fields as a blanket enrichment.
+
+This is an architecture-level initial disposition, not final owner approval. Each model owner must confirm the subject semantics, any runtime/API dependencies and whether the relationship belongs in the shared metamodel or the domain model.
+
+The following models are tagged to the broader Party & Relationship domain but are outside the nine-model CR-MET-026/028 approval set: Consent Record, Offboarding Plan, Onboarding Program and SIM Profile. They remain adjacent-impact candidates, not silently added to the nine. The Customer Information Model is scoped to the separate Customer domain. Any direct Party dependency discovered in those models requires a separately recorded impact and owner disposition.
+
 ## 6. Compatibility and release sequence
 
 The intended order is:

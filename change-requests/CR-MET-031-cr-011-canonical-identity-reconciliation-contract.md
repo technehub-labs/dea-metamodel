@@ -235,15 +235,17 @@ At minimum, implementation tests must prove:
 
 ## 11. Acceptance criteria
 
-- [ ] AC-01 Interoperability Profile placement and dependencies are accepted.
-- [ ] AC-02 ExternalSystem and ExternalIdentifier canonical contracts are accepted.
-- [ ] AC-03 EntityResolution states and the MATCHED/MERGED boundary are accepted.
-- [ ] AC-04 KnowledgeConflict and evidence-preservation contract is accepted.
-- [ ] AC-05 AuthorityPolicy representation and enforcement contract are accepted.
-- [ ] AC-06 Temporal and provenance reuse is accepted.
-- [ ] AC-07 Existing external_references compatibility contract is accepted.
-- [ ] AC-08 Runtime persistence and registry integrity contract is accepted.
-- [ ] AC-09 Normative source, schemas, generated artifacts and conformance scope are accepted.
+AC-01 through AC-09 are accepted by the programme owner as part of the CR-MET-031 decision on 2026-12-26. AC-10 and AC-11 remain implementation/release gates and are not waived.
+
+- [x] AC-01 Interoperability Profile placement and dependencies are accepted.
+- [x] AC-02 ExternalSystem and ExternalIdentifier canonical contracts are accepted.
+- [x] AC-03 EntityResolution states and the MATCHED/MERGED boundary are accepted.
+- [x] AC-04 KnowledgeConflict and evidence-preservation contract is accepted.
+- [x] AC-05 AuthorityPolicy representation and enforcement contract are accepted.
+- [x] AC-06 Temporal and provenance reuse is accepted.
+- [x] AC-07 Existing external_references compatibility contract is accepted.
+- [x] AC-08 Runtime persistence and registry integrity contract is accepted.
+- [x] AC-09 Normative source, schemas, generated artifacts and conformance scope are accepted.
 - [ ] AC-10 Affected runtime/interoperability and catalogue owners approve the implementation plan.
 - [ ] AC-11 Release, compatibility window and rollback plan are approved.
 

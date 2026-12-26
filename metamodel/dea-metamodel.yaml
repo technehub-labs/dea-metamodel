@@ -3594,6 +3594,103 @@ entities:
     kind: core
     profile: null
 
+
+- id: dea:ExternalSystem
+  name: External System
+  definition: An independently identifiable external information system or authoritative source participating in exchange and reconciliation; distinct from EvidenceSource.
+  layer: L4
+  dimension: provenance-dimension
+  building_block: null
+  abstract: false
+  status: normative
+  lifecycle: proposed
+  class_alias: null
+  catalog_repo: null
+  artifacts:
+    json_schema: schemas/entities/external-system.json
+    sqlite_table: external_systems
+    pydantic_model: pydantic/external_system.py
+    ts_interface: typescript/src/interfaces.ts
+  membership:
+    kind: profile
+    profile: dea:interoperability
+- id: dea:ExternalIdentifier
+  name: External Identifier
+  definition: A source-scoped, temporally bounded assertion that an external identifier denotes one canonical OpenDEA Entity.
+  layer: L4
+  dimension: temporal-dimension
+  building_block: null
+  abstract: false
+  status: normative
+  lifecycle: proposed
+  class_alias: null
+  catalog_repo: null
+  artifacts:
+    json_schema: schemas/entities/external-identifier.json
+    sqlite_table: external_identifiers
+    pydantic_model: pydantic/external_identifier.py
+    ts_interface: typescript/src/interfaces.ts
+  membership:
+    kind: profile
+    profile: dea:interoperability
+- id: dea:EntityResolution
+  name: Entity Resolution
+  definition: An auditable determination relating an external source record to one or more candidate canonical entities, including method, evidence, review and decision history.
+  layer: L4
+  dimension: provenance-dimension
+  building_block: null
+  abstract: false
+  status: normative
+  lifecycle: proposed
+  class_alias: null
+  catalog_repo: null
+  artifacts:
+    json_schema: schemas/entities/entity-resolution.json
+    sqlite_table: entity_resolutions
+    pydantic_model: pydantic/entity_resolution.py
+    ts_interface: typescript/src/interfaces.ts
+  membership:
+    kind: profile
+    profile: dea:interoperability
+- id: dea:KnowledgeConflict
+  name: Knowledge Conflict
+  definition: A first-class record of contradictory source assertions about a canonical Entity property, preserving every competing value and its evidence.
+  layer: L4
+  dimension: provenance-dimension
+  building_block: null
+  abstract: false
+  status: normative
+  lifecycle: proposed
+  class_alias: null
+  catalog_repo: null
+  artifacts:
+    json_schema: schemas/entities/knowledge-conflict.json
+    sqlite_table: knowledge_conflicts
+    pydantic_model: pydantic/knowledge_conflict.py
+    ts_interface: typescript/src/interfaces.ts
+  membership:
+    kind: profile
+    profile: dea:interoperability
+- id: dea:AuthorityPolicy
+  name: Authority Policy
+  definition: A Policy specialization that declares property-specific source authority, entity/profile scope, effective interval, tie-breaker and accountable approval.
+  layer: L2
+  dimension: provenance-dimension
+  building_block: null
+  abstract: false
+  status: normative
+  lifecycle: proposed
+  class_alias: null
+  catalog_repo: null
+  artifacts:
+    json_schema: schemas/entities/authority-policy.json
+    sqlite_table: authority_policies
+    pydantic_model: pydantic/authority_policy.py
+    ts_interface: typescript/src/interfaces.ts
+  membership:
+    kind: profile
+    profile: dea:governance
+
 relationships:
 - id: dea:has-provenance
   name: Has Provenance

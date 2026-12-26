@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | CR id | CR-MET-030 |
-| Owner | Emmanuel A. Otchere |
+| **Owner** | Emmanuel A. Otchere |
 | Author | OpenDEA architecture programme |
-| Reviewer | Metamodel architecture owner |
+| **Reviewer** | Emmanuel A. Otchere |
 | Status | Proposed |
 | Date | 2026-12-26 |
 | Scope | Qualify the canonical identity and reconciliation contracts required by CR-MET-029, using CR-011 as the interoperability authority |

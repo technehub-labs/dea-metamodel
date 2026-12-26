@@ -58,7 +58,8 @@
       ]
     },
     "valid_time": {
-      "$ref": "temporal-interval.json"
+      "$ref": "entity.json#/properties/temporal",
+      "description": "Valid-time interval using the canonical dea:TemporalInterval clock semantics."
     },
     "observed_at": {
       "type": "string",

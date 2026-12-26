@@ -259,3 +259,17 @@ Full policy: [`docs/versioning.md`](./docs/versioning.md). Summary:
 ## License
 
 Apache 2.0 — see [LICENSE](./LICENSE).
+
+## Interoperability and canonical identity (CR-MET-031)
+
+The interoperability profile distinguishes an external system's identity and source-scoped identifiers from the identity of a canonical OpenDEA `Entity`. Its core records are:
+
+- **ExternalSystem** — an independently identifiable external information system or authoritative source.
+- **ExternalIdentifier** — a source-scoped, temporally bounded identifier assertion about one canonical entity.
+- **EntityResolution** — an auditable matching determination; `MATCHED` does not imply `MERGED`.
+- **KnowledgeConflict** — preserves competing source assertions and their evidence for governed resolution.
+- **AuthorityPolicy** — specializes the canonical `Policy` concept to express source authority within a defined scope and effective interval.
+
+These concepts are represented in the normative metamodel, per-entity JSON Schemas, the TypeScript interface surface, generated semantic registries and specification catalogues, and the interoperability runtime.
+
+The runtime registry remains process-local. No SQLite persistence contract is established by CR-MET-031; the five entities therefore do not declare SQLite tables. A persistent projection must be introduced through a separately governed change that defines storage, lifecycle, transactionality, and migration semantics rather than implying persistence from the existence of runtime classes.

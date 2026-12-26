@@ -23,3 +23,17 @@ accountability:
   # RACI is implementable as a profile (accountable-for, responsible-for, consults, informs) —
   # never reduced to a single 'owner'.
   rule: "Every material automated decision must have an accountable party (G016)."
+
+# CR-MET-031 — property-specific source authority
+authority_policy:
+  entity: dea:AuthorityPolicy
+  specializes: dea:Policy
+  assignments:
+    required: [external_system_ref, property_path, weight, entity_or_profile_scope, effective_from]
+    weight_range: [0.0, 1.0]
+  tie_breakers: [highest, newest, most-confident, human, no-write]
+  enforcement:
+    - Unlisted sources have zero authority for the property.
+    - Scope and effective interval are enforced at decision time.
+    - Human and no-write ties never fall back to input ordering.
+    - Every selected value retains policy, approver, decision time and losing assertions.

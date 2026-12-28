@@ -250,6 +250,7 @@ Every migration PR must record source and target snapshots, mapping evidence, va
 | Digital Identities catalogue | Approve subject eligibility and record migration plan. | Requested — [issue #4](https://github.com/technehub-labs/dea-catalog-digital-identities/issues/4); owner response pending. |
 | Information Models | Approve nine-model impact dispositions. | Requested — [issue #15](https://github.com/technehub-labs/dea-catalog-information-models/issues/15); model-level dispositions pending. |
 | Runtime / interoperability | Verify CR-011 reuse and runtime compatibility. | Open — [CR-MET-031 completion qualification issue #247](https://github.com/technehub-labs/dea-metamodel/issues/247); durability and legacy adapter qualification remain outstanding. |
+| Release / rollback authority | Approve compatibility window, coordinated version sequence, qualification evidence and non-destructive rollback. | Pending — [dea-release-package issue #2](https://github.com/technehub-labs/dea-release-package/issues/2); approval follows affected-owner decisions and CR-MET-031 compatibility qualification. |
 
 ## 10. Explicit hold points
 

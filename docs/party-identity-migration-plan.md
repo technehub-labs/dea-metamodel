@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Plan | Party Identity Cross-Catalogue Migration Plan |
-| Authority | Accepted CR-MET-028 D1-D9 and accepted CR-MET-029 baseline; CR-MET-030 qualification and proposed CR-MET-031 remain prerequisites for normative implementation |
+| Authority | Accepted CR-MET-028 D1-D9, CR-MET-029 baseline and CR-MET-031 interoperability contract; CR-MET-031 persistence and legacy-compatibility qualification remains open |
 | Status | Draft for affected-owner review |
 | Date | 2026-12-25 |
 | Scope | Coordinated transition of Party identity, participation capacities, served-party references, DigitalIdentity subjects and dependent Information Models |
@@ -12,7 +12,7 @@
 
 This plan coordinates the consumer changes required by the accepted Party identity architecture. It is a planning and impact-assessment artefact, not authorization to migrate records.
 
-The current canonical state remains authoritative until the metamodel implementation contract is approved, consumer-specific plans are accepted, and the coordinated release order is agreed. Existing IDs, lifecycle states, source references and temporal histories MUST be preserved. No record is converted solely from its display name, archetype label or current reference target.
+The current canonical state remains authoritative until consumer-specific plans are accepted, outstanding interoperability qualification is complete, and the coordinated release order is agreed. Existing IDs, lifecycle states, source references and temporal histories MUST be preserved. No record is converted solely from its display name, archetype label or current reference target.
 
 ## 2. Current-state baseline
 
@@ -70,13 +70,13 @@ The affected-owner package inventory has been checked against the live organizat
 
 | Review domain | Repository / allocation | Current verified population | Package required |
 |---|---|---|---|
-| Metamodel architecture | technehub-labs/dea-metamodel | CR-MET-029 Accepted; CR-MET-030 qualification merged; CR-MET-031 proposed | Accept/revise canonical interoperability contract and confirm AC-07/AC-10 qualification gates. |
-| Actors | dea-catalog-actors | 9 canonical Actor records; 6 are in this migration's review set; 1 open CR | Approve the six record-level identity/capacity dispositions and preserve all nine IDs and lifecycle histories. |
-| Value Streams | dea-catalog-value-streams | 111 canonical ValueStreams; 14 open CRs; CR-VS-09 has ten approved customer_ref mappings | Approve the typed served-subject contract and the exact ten-row transition table; preserve stage-level actor_refs as a separate concern. |
-| Stakeholders | dea-catalog-stakeholders | 12 canonical records; 11 retired records; 23 entities total; 1 open CR | Review the complete canonical and retired population for Party grounding, preserving retired identity/history and Stakeholder capacity semantics. |
-| Ecosystem Actors | No dedicated catalogue repository is allocated or present in the current technehub-labs repository inventory. The metamodel registry has catalog_repo: null for dea:EcosystemActor. dea-catalog-ecosystem-platforms is an EcosystemPlatform catalogue, not an EcosystemActor catalogue. | No canonical EcosystemActor catalogue population is registered in a dedicated repository. | Resolve catalogue allocation and accountable owner before a record-level owner review can be issued. Do not substitute Actors, Stakeholders or EcosystemPlatforms. |
-| Digital Identities | dea-catalog-digital-identities | 0 canonical records; 0 entities; 1 open CR | Approve the subject contract and empty-catalogue readiness; no record migration is required in the current population. |
-| Information Models | dea-catalog-information-models | 74 canonical InformationModel records; 0 open CRs | Review the nine Party-Relationship Information Models listed in §5.1; do not generalize changes to the other 65 models. |
+| Metamodel architecture | technehub-labs/dea-metamodel | CR-MET-029 and CR-MET-031 accepted; CR-MET-031 initial implementation merged as PR #246; post-merge CI green | Architecture baseline accepted. Remaining CR-MET-031 persistence/legacy-compatibility qualification is tracked in [issue #247](https://github.com/technehub-labs/dea-metamodel/issues/247). |
+| Actors | dea-catalog-actors | 9 canonical Actor records; 6 are in this migration's review set; 1 open CR | [Owner review issue #30](https://github.com/technehub-labs/dea-catalog-actors/issues/30): approve the six record-level identity/capacity dispositions and preserve all nine IDs and lifecycle histories. |
+| Value Streams | dea-catalog-value-streams | 111 canonical ValueStreams; 14 open CRs; CR-VS-09 has ten approved customer_ref mappings | [Owner review issue #28](https://github.com/technehub-labs/dea-catalog-value-streams/issues/28): approve the typed served-subject contract and exact ten-row transition table; preserve stage-level actor_refs as a separate concern. |
+| Stakeholders | dea-catalog-stakeholders | 12 canonical records; 11 retired records; 23 entities total; 1 open CR | [Owner review issue #29](https://github.com/technehub-labs/dea-catalog-stakeholders/issues/29): review the complete canonical and retired population for Party grounding, preserving retired identity/history and Stakeholder capacity semantics. |
+| Ecosystem Actors | No dedicated catalogue repository is allocated or present in the current technehub-labs repository inventory. The metamodel registry has catalog_repo: null for dea:EcosystemActor. dea-catalog-ecosystem-platforms is an EcosystemPlatform catalogue, not an EcosystemActor catalogue. | No canonical EcosystemActor catalogue population is registered in a dedicated repository. | [Governance issue #76](https://github.com/technehub-labs/dea-governance/issues/76): resolve catalogue allocation and delegated approval authority before a record-level review can be issued. Do not substitute Actors, Stakeholders or EcosystemPlatforms. |
+| Digital Identities | dea-catalog-digital-identities | 0 canonical records; 0 entities; 1 open CR | [Owner review issue #4](https://github.com/technehub-labs/dea-catalog-digital-identities/issues/4): approve the subject contract and empty-catalogue readiness; no record migration is required in the current population. |
+| Information Models | dea-catalog-information-models | 74 canonical InformationModel records; 0 open CRs | [Owner review issue #15](https://github.com/technehub-labs/dea-catalog-information-models/issues/15): review the nine Party-Relationship Information Models listed in §5.1; do not generalize changes to the other 65 models. |
 
 The catalogue registers declare TechNeHub Labs as repository owner for the existing catalogue repositories. This is the recorded repository-level ownership basis; it does not by itself establish an individual delegated record-approval authority. Each review package must name its authorized reviewer/approver or record the missing delegation before approval is treated as complete.
 
@@ -242,14 +242,14 @@ Every migration PR must record source and target snapshots, mapping evidence, va
 
 | Owner / domain | Decision required | Status |
 |---|---|---|
-| Metamodel architecture | Approve CR-MET-029 implementation contract and semantic scope. | Pending |
-| Actors catalogue | Approve six-record disposition and capacity transition. | Pending |
-| Value Streams catalogue | Approve served-subject contract and ten-row mapping plan. | Pending |
-| Stakeholders catalogue | Approve Party grounding and capacity transition. | Pending |
-| Ecosystem Actors catalogue | Approve Party grounding and capacity transition. | Pending |
-| Digital Identities catalogue | Approve subject eligibility and record migration plan. | Pending |
-| Information Models | Approve nine-model impact dispositions. | Pending |
-| Runtime / interoperability | Verify CR-011 reuse and runtime compatibility. | Pending |
+| Metamodel architecture | Approve CR-MET-029 implementation contract and semantic scope. | Accepted (CR-MET-029 and CR-MET-031); no catalogue migration authorization. |
+| Actors catalogue | Approve six-record disposition and capacity transition. | Requested — [issue #30](https://github.com/technehub-labs/dea-catalog-actors/issues/30); owner response pending. |
+| Value Streams catalogue | Approve served-subject contract and ten-row mapping plan. | Requested — [issue #28](https://github.com/technehub-labs/dea-catalog-value-streams/issues/28); owner response pending. |
+| Stakeholders catalogue | Approve Party grounding and capacity transition. | Requested — [issue #29](https://github.com/technehub-labs/dea-catalog-stakeholders/issues/29); owner response pending. |
+| Ecosystem Actors catalogue | Approve Party grounding and capacity transition. | Blocked — allocation and delegated authority decision required in [issue #76](https://github.com/technehub-labs/dea-governance/issues/76). |
+| Digital Identities catalogue | Approve subject eligibility and record migration plan. | Requested — [issue #4](https://github.com/technehub-labs/dea-catalog-digital-identities/issues/4); owner response pending. |
+| Information Models | Approve nine-model impact dispositions. | Requested — [issue #15](https://github.com/technehub-labs/dea-catalog-information-models/issues/15); model-level dispositions pending. |
+| Runtime / interoperability | Verify CR-011 reuse and runtime compatibility. | Open — [CR-MET-031 completion qualification issue #247](https://github.com/technehub-labs/dea-metamodel/issues/247); durability and legacy adapter qualification remain outstanding. |
 
 ## 10. Explicit hold points
 

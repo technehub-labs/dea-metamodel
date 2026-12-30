@@ -17,7 +17,7 @@ from entity import Entity, EntityMetadata, RelationshipInstance
 class ExternalIdentifier(Entity):
     """Source-scoped, temporally bounded assertion linking an external identifier to one canonical OpenDEA Entity."""
 
-    type: Literal["ExternalIdentifier"]
+    type: Literal['ExternalIdentifier']
     system_ref: str
     entity_ref: str
     identifier_value: str
@@ -28,4 +28,4 @@ class ExternalIdentifier(Entity):
     observed_at: str
     recorded_at: str
     evidence_refs: list[str]
-    lifecycle_status: Optional[Literal["proposed", "planned", "active", "deprecated", "retired"]] = None
+    lifecycle_status: Optional[Literal['proposed', 'planned', 'active', 'deprecated', 'retired']] = None

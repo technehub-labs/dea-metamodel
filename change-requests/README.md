@@ -6,7 +6,7 @@ current one ships.
 
 ## Active programme :  DEA Metamodel Remediation
 
-| [CR-MET-026](CR-MET-026.md) | Task as a Canonical Performance Target | Extend `dea:performs` to target `dea:Task` while preserving existing relationship semantics and Actor/Role distinction | Implemented in PR (pending review and merge) |
+| [CR-MET-026](CR-MET-026.md) | Task as a Canonical Performance Target | Extend `dea:performs` to target `dea:Task` while preserving existing relationship semantics and Actor/Role distinction | Implemented (PR #238 merged; downstream PR #270 merged and qualified) |
 
 | CR | Focus | Primary outcome | Status |
 |---|---|---|---|

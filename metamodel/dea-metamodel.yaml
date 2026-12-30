@@ -6657,6 +6657,27 @@ relationships:
   provenance: optional
   status: normative
   lifecycle: active
+- id: dea:possesses-skill
+  name: Possesses Skill
+  definition: "An Actor possesses a business-profile Skill. This assertion records possession, not proficiency, qualification, certification, development intent, or performance. It is independent of Actor→Role fulfills and Role→Skill requires; no possession is inferred from those relationships (CR-MET-033)."
+  category: realization
+  direction: source-to-target
+  source:
+    types:
+    - dea:Actor
+  target:
+    types:
+    - dea:Skill
+  cardinality:
+    source: 0..*
+    target: 0..*
+  inverse: dea:skill-possessed-by
+  transitive: false
+  symmetric: false
+  temporal: true
+  provenance: required
+  status: normative
+  lifecycle: active
 - id: dea:has-skill
   name: Has Skill
   definition: "An Agent possesses an AgentSkill (CR-7 §48/§50). AgentSkill ≠ BusinessCapability; a skill may implement or contribute to one (G014)."

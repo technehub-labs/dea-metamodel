@@ -17,7 +17,7 @@ from entity import Entity, EntityMetadata, RelationshipInstance
 class ExternalSystem(Entity):
     """An independently identifiable external information system or authoritative source; distinct from EvidenceSource."""
 
-    type: Literal["ExternalSystem"]
+    type: Literal['ExternalSystem']
     system_type: str
     provider: str
     product_or_service_version: Optional[str] = None
@@ -28,4 +28,4 @@ class ExternalSystem(Entity):
     classification: str
     accountable_owner: str
     declared_capabilities: Optional[list[str]] = None
-    lifecycle_status: Literal["proposed", "planned", "active", "deprecated", "retired"]
+    lifecycle_status: Literal['proposed', 'planned', 'active', 'deprecated', 'retired']

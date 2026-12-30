@@ -19,12 +19,14 @@ def test_actor_skill_possession_contract_is_consistent():
     assert possession["source"]["types"] == ["dea:Actor"]
     assert possession["target"]["types"] == ["dea:Skill"]
     assert possession["inverse"] == "dea:skill-possessed-by"
+    assert possession["category"] == "structural"
     assert possession["temporal"] is True
     assert possession["provenance"] == "required"
     assert possession["lifecycle"] == "active"
     assert projected["dea:possesses-skill"]["source"] == ["dea:Actor"]
     assert projected["dea:possesses-skill"]["target"] == ["dea:Skill"]
     assert projected["dea:possesses-skill"]["inverse"] == "dea:skill-possessed-by"
+    assert projected["dea:possesses-skill"]["category"] == "structural"
 
     agent_skill = relationships["dea:has-skill"]
     assert agent_skill["source"]["types"] == ["dea:Agent"]

@@ -6,7 +6,7 @@
 | Owner | Emmanuel A. Otchere |
 | Author | OpenDEA architecture programme |
 | Reviewer | Emmanuel A. Otchere |
-| Status | Proposed (implementation in PR) |
+| Status | Implemented (PR #255 merged at `f712b0dfe5a94a73a5881cc25c12f3c4d0bfb6f1`) |
 | Date | 2026-12-30 |
 | Scope | Correct the Blueprint Draft-07 JSON Schema version pattern and add regression conformance coverage |
 | Related | dea-metamodel issue #221; Blueprint catalogue schema-consumer qualification |

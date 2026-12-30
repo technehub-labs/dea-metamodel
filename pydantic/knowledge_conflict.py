@@ -17,7 +17,7 @@ from entity import Entity, EntityMetadata, RelationshipInstance
 class KnowledgeConflict(Entity):
     """Preserves contradictory source assertions and their evidence through conflict resolution."""
 
-    type: Literal["KnowledgeConflict"]
+    type: Literal['KnowledgeConflict']
     subject_entity_ref: str
     property_path: str
     competing_assertions: list[str]
@@ -26,4 +26,4 @@ class KnowledgeConflict(Entity):
     authority_policy_ref: Optional[str] = None
     decision_actor_ref: Optional[str] = None
     decision_at: Optional[str] = None
-    lifecycle_status: Optional[Literal["proposed", "planned", "active", "deprecated", "retired"]] = None
+    lifecycle_status: Optional[Literal['proposed', 'planned', 'active', 'deprecated', 'retired']] = None

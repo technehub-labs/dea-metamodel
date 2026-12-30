@@ -39,6 +39,8 @@ def test_actor_skill_possession_contract_is_consistent():
     assert relationships["dea:fulfills"]["source"]["types"] == ["dea:Actor"]
     assert relationships["dea:fulfills"]["target"]["types"] == ["dea:Role"]
     assert "dea:Skill" in relationships["dea:requires"]["target"]["types"]
+    assert "dea:AssessmentCriterion" in relationships["dea:assesses"]["source"]["types"]
+    assert "dea:Entity" in relationships["dea:assesses"]["target"]["types"]
 
 
 def test_possession_is_typed_and_provenance_is_required():

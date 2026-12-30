@@ -6,6 +6,11 @@ All notable changes to the OpenDEA Metamodel are documented here. Format follows
 
 ## [Unreleased]
 
+### CR-MET-033: Actor–Skill Possession and Assessment Separation
+
+Adds the business-profile `dea:possesses-skill` relationship (Actor → Skill) with temporal validity and required provenance, while preserving `dea:has-skill` as Agent → AgentSkill. Reuses CR-5 AssessmentSubject/AssessmentResult for proficiency evaluation. No possession is inferred from Role fulfilment or Role requirements.
+
+
 ### CR-MET-034: Blueprint Semantic-Version Schema Correction
 
 Corrects the Blueprint JSON Schema version pattern to the established three-component numeric contract and adds Draft-07 positive/negative regression coverage. No metamodel version or entity semantics change.

@@ -15,6 +15,7 @@ def test_actor_skill_and_agent_agent_skill_relationships_are_separate():
         ("agent.test", "Agent"),
         ("agent-skill.test", "AgentSkill"),
         ("role.test", "Role"),
+        ("criterion.test", "AssessmentCriterion"),
     ]
     for entity_id, entity_type in entities:
         service.create_entity(entity_id, entity_type, entity_type)
@@ -53,6 +54,7 @@ def test_actor_skill_and_agent_agent_skill_relationships_are_separate():
     # Role fulfilment plus a Role requirement does not infer possession.
     service.create_relationship("actor.test", "fulfills", "role.test")
     service.create_relationship("role.test", "requires", "skill.test")
+    service.create_relationship("criterion.test", "assesses", "skill.test")
     possessions = store.edges_of("actor.test", direction="out",
                                   rel_type="possesses-skill")
     assert len(possessions) == 1  # Role fulfilment + requirement created no second edge.

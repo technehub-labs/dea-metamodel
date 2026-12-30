@@ -40,6 +40,7 @@ Introduce the canonical relationship:
 |---|---|
 | Canonical ID | `dea:possesses-skill` |
 | Label | Possesses Skill |
+| Category | structural |
 | Category | realization |
 | Direction | Actor → Skill |
 | Generated inverse view | `dea:skill-possessed-by` (Skill → Actor) |

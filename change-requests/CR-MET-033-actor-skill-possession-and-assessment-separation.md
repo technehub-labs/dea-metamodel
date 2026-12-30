@@ -6,7 +6,7 @@
 | Owner | Emmanuel A. Otchere |
 | Author | OpenDEA architecture programme |
 | Reviewer | Emmanuel A. Otchere |
-| Status | Proposed |
+| Status | Accepted; normative implementation in PR #257 |
 | Date | 2026-12-30 |
 | Scope | Canonical business-profile Actor → Skill possession; preserve the Agent → AgentSkill contract; bind proficiency evaluation to the existing Assessment profile without introducing a parallel assessment model |
 | Related | dea-metamodel issue #251; CR-5; CR-MET-025; dea-catalog-actors; dea-catalog-skills; dea-catalog-roles |
@@ -48,7 +48,7 @@ Introduce the canonical relationship:
 | Cardinality | source `0..*`; target `0..*` |
 | Temporal | true |
 | Provenance | required |
-| Lifecycle | proposed until implementation is accepted and released |
+| Lifecycle | active |
 
 The relationship asserts an Actor's possession of a Skill. It is not an assertion of a particular proficiency level, qualification, certification, or successful performance of a Task.
 
@@ -94,6 +94,8 @@ If a later use case requires credential issuance, issuer authority, award criter
 - Skill development plans or intentions MUST NOT be represented as current possession. A development need or target is not proof of present competence.
 
 ## 8. Implementation and generated-artifact scope
+
+Implementation is being delivered in PR #257. The normative source, relationship registry, relationship-instance schema, ontology, SQLite relationship constraint, TypeScript vocabulary, relationship catalogue specification and conformance tests are aligned in this tranche.
 
 Following CR acceptance, implementation must update the normative source first and regenerate all derived representations from it, including as applicable:
 

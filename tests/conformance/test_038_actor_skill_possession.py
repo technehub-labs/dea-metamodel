@@ -13,6 +13,9 @@ def test_actor_skill_possession_contract_is_consistent():
     model = yaml.safe_load((BASE / "metamodel" / "dea-metamodel.yaml").read_text())
     registry = yaml.safe_load((BASE / "metamodel" / "registry" / "relationships.yaml").read_text())
     relationships = {r["id"]: r for r in model["relationships"]}
+    entities = {e["id"]: e for e in model["entities"]}
+    assert entities["dea:Skill"]["membership"]["profile"] == "dea:business"
+    assert entities["dea:AgentSkill"]["membership"]["profile"] == "dea:agentic"
     projected = {r["id"]: r for r in registry["relationships"]}
 
     possession = relationships["dea:possesses-skill"]

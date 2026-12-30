@@ -1600,6 +1600,12 @@ dea:hasSkill a owl:ObjectProperty ;
     dea:category "structural" ;
     dea:inverseOf "dea:skill-of" .
 
+dea:possessesSkill a owl:ObjectProperty ;
+    rdfs:label "Possesses Skill" ;
+    skos:definition "An Actor possesses a business-profile Skill. Possession is distinct from proficiency, qualification, certification and performance; no possession is inferred from Role fulfilment or Role requirements (CR-MET-033)." ;
+    dea:category "realization" ;
+    dea:inverseOf "dea:skill-possessed-by" .
+
 dea:invokes a owl:ObjectProperty ;
     rdfs:label "Invokes" ;
     skos:definition "A Tool, Orchestrator or AgentSkill invokes a Service, API, Task or Agent (CR-7 §30/§46)." ;

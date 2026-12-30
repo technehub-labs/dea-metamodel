@@ -17,7 +17,7 @@ from entity import Entity, EntityMetadata, RelationshipInstance
 class AuthorityPolicy(Entity):
     """Governance Policy specialization assigning source authority by property and scope over an effective interval."""
 
-    type: Literal["AuthorityPolicy"]
+    type: Literal['AuthorityPolicy']
     policy_ref: Optional[str] = None
     """The specialized canonical dea:Policy identity."""
     scope: dict[str, Any]

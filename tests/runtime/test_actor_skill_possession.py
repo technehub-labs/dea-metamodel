@@ -10,17 +10,17 @@ def test_actor_skill_and_agent_agent_skill_relationships_are_separate():
     store = InMemoryGraphStore()
     service = RuntimeService(store)
     entities = [
-        ("dea:actor-test", "Actor"),
-        ("dea:skill-test", "Skill"),
-        ("dea:agent-test", "Agent"),
-        ("dea:agent-skill-test", "AgentSkill"),
-        ("dea:role-test", "Role"),
+        ("actor.test", "Actor"),
+        ("skill.test", "Skill"),
+        ("agent.test", "Agent"),
+        ("agent-skill.test", "AgentSkill"),
+        ("role.test", "Role"),
     ]
     for entity_id, entity_type in entities:
         service.create_entity(entity_id, entity_type, entity_type)
 
     service.create_relationship(
-        "dea:actor-test", "possesses-skill", "dea:skill-test",
+        "actor.test", "possesses-skill", "skill.test",
         provenance={
             "type": "manual",
             "reference": "evidence:actor-skill-review",
@@ -29,30 +29,30 @@ def test_actor_skill_and_agent_agent_skill_relationships_are_separate():
         },
     )
     service.create_relationship(
-        "dea:agent-test", "has-skill", "dea:agent-skill-test"
+        "agent.test", "has-skill", "agent-skill.test"
     )
 
     with pytest.raises(SemanticValidationError, match="structured provenance"):
         service.create_relationship(
-            "dea:actor-test", "possesses-skill", "dea:skill-test"
+            "actor.test", "possesses-skill", "skill.test"
         )
 
     with pytest.raises(SemanticValidationError):
         service.create_relationship(
-            "dea:actor-test", "possesses-skill", "dea:agent-skill-test"
+            "actor.test", "possesses-skill", "agent-skill.test"
         )
     with pytest.raises(SemanticValidationError):
         service.create_relationship(
-            "dea:agent-test", "possesses-skill", "dea:skill-test"
+            "agent.test", "possesses-skill", "skill.test"
         )
     with pytest.raises(SemanticValidationError):
         service.create_relationship(
-            "dea:actor-test", "has-skill", "dea:skill-test"
+            "actor.test", "has-skill", "skill.test"
         )
 
     # Role fulfilment plus a Role requirement does not infer possession.
-    service.create_relationship("dea:actor-test", "fulfills", "dea:role-test")
-    service.create_relationship("dea:role-test", "requires", "dea:skill-test")
-    possessions = store.edges_of("dea:actor-test", direction="out",
+    service.create_relationship("actor.test", "fulfills", "role.test")
+    service.create_relationship("role.test", "requires", "skill.test")
+    possessions = store.edges_of("actor.test", direction="out",
                                   rel_type="possesses-skill")
     assert len(possessions) == 1  # Role fulfilment + requirement created no second edge.

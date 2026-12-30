@@ -24,7 +24,9 @@ export type RelationshipType =
   | 'provides'
   | 'governs'
   | 'measuredBy'
-  | 'fulfills';
+  | 'fulfills'
+  | 'has-skill'
+  | 'possesses-skill';
 
 export interface EntityMetadata {
   created_at?: string;
@@ -996,6 +998,9 @@ export const RELATIONSHIP_TYPES: RelationshipType[] = [
   'provides',
   'governs',
   'measuredBy',
+  'fulfills',
+  'has-skill',
+  'possesses-skill',
 ];
 
 // ═══════════════════════════════════════════════════════════

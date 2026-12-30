@@ -6,6 +6,11 @@ All notable changes to the OpenDEA Metamodel are documented here. Format follows
 
 ## [Unreleased]
 
+### CR-MET-036: Fail-Closed OpenDEAM Sync Reference Selection
+
+Removes the stale implicit OpenDEAM v0.2.0 fallback from the metamodel sync receiver. Manual dispatch now requires an explicit model ref and missing refs fail before checkout/generation.
+
+
 ### CR-MET-034: Blueprint Semantic-Version Schema Correction
 
 Corrects the Blueprint JSON Schema version pattern to the established three-component numeric contract and adds Draft-07 positive/negative regression coverage. No metamodel version or entity semantics change.

@@ -6,7 +6,7 @@
 | Owner | Emmanuel A. Otchere |
 | Author | OpenDEA architecture programme |
 | Reviewer | Emmanuel A. Otchere |
-| Status | Accepted; normative implementation in PR #257 |
+| Status | Implemented (PR #257 merged at `027f7e16b58fbeb8b2614b06ba2e0d6c1f8a9514`) |
 | Date | 2026-12-30 |
 | Scope | Canonical business-profile Actor → Skill possession; preserve the Agent → AgentSkill contract; bind proficiency evaluation to the existing Assessment profile without introducing a parallel assessment model |
 | Related | dea-metamodel issue #251; CR-5; CR-MET-025; dea-catalog-actors; dea-catalog-skills; dea-catalog-roles |
@@ -97,7 +97,7 @@ If a later use case requires credential issuance, issuer authority, award criter
 
 ## 8. Implementation and generated-artifact scope
 
-Implementation is being delivered in PR #257. The normative source, relationship registry, relationship-instance schema, ontology, SQLite relationship constraint, TypeScript vocabulary, relationship catalogue specification and conformance tests are aligned in this tranche. The runtime service also rejects cross-profile endpoint substitutions and enforces the required structured provenance for this relationship.
+Implemented by [PR #257](https://github.com/technehub-labs/dea-metamodel/pull/257), merged at `027f7e16b58fbeb8b2614b06ba2e0d6c1f8a9514`. The normative source, relationship registry, relationship-instance schema, ontology, SQLite relationship constraint, TypeScript vocabulary, relationship catalogue specification and conformance tests are aligned in this tranche. The runtime service also rejects cross-profile endpoint substitutions and enforces the required structured provenance for this relationship.
 
 Following CR acceptance, implementation must update the normative source first and regenerate all derived representations from it, including as applicable:
 

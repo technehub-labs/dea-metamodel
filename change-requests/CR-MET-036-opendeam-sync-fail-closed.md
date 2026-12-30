@@ -6,7 +6,7 @@
 | Owner | Emmanuel A. Otchere |
 | Author | OpenDEA architecture programme |
 | Reviewer | Emmanuel A. Otchere |
-| Status | Proposed (implementation in PR) |
+| Status | Implemented (PR #258 merged at `37aded0452ae1bbf0052ca888d439c7b4735f549`) |
 | Date | 2026-12-30 |
 | Scope | Prevent manual OpenDEAM sync from silently falling back to a stale root-model tag |
 | Related | dea-metamodel issue #223; dea-architecture-framework issue #38 |

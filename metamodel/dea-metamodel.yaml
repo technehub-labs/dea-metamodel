@@ -6660,7 +6660,7 @@ relationships:
 - id: dea:possesses-skill
   name: Possesses Skill
   definition: "An Actor possesses a business-profile Skill. This assertion records possession, not proficiency, qualification, certification, development intent, or performance. It is independent of Actor→Role fulfills and Role→Skill requires; no possession is inferred from those relationships (CR-MET-033)."
-  category: realization
+  category: structural
   direction: source-to-target
   source:
     types:

@@ -95,7 +95,7 @@ If a later use case requires credential issuance, issuer authority, award criter
 
 ## 8. Implementation and generated-artifact scope
 
-Implementation is being delivered in PR #257. The normative source, relationship registry, relationship-instance schema, ontology, SQLite relationship constraint, TypeScript vocabulary, relationship catalogue specification and conformance tests are aligned in this tranche.
+Implementation is being delivered in PR #257. The normative source, relationship registry, relationship-instance schema, ontology, SQLite relationship constraint, TypeScript vocabulary, relationship catalogue specification and conformance tests are aligned in this tranche. The runtime service also rejects cross-profile endpoint substitutions and enforces the required structured provenance for this relationship.
 
 Following CR acceptance, implementation must update the normative source first and regenerate all derived representations from it, including as applicable:
 
@@ -107,7 +107,7 @@ Following CR acceptance, implementation must update the normative source first a
 - relationship crosswalk and migration guidance;
 - conformance fixtures and validators.
 
-Positive fixtures must establish Actor → Skill via `possesses-skill` and Agent → AgentSkill via `has-skill`. Negative fixtures must reject Actor → AgentSkill, Agent → Skill, Skill → Actor in the canonical direction, and any attempt to use `has-skill` for business-profile Actor possession. Tests must also preserve Actor → Role `fulfills` and Role → Skill `requires` unchanged and prove that their composition does not infer possession.
+Positive fixtures must establish Actor → Skill via `possesses-skill` with complete provenance and Agent → AgentSkill via `has-skill`. Negative fixtures must reject missing possession provenance, Actor → AgentSkill, Agent → Skill, Skill → Actor in the canonical direction, and any attempt to use `has-skill` for business-profile Actor possession. Tests must also preserve Actor → Role `fulfills` and Role → Skill `requires` unchanged and prove that their composition does not infer possession.
 
 The implementation must inspect all generated outputs and repository generators before editing derived files. Generated files must not be hand-maintained where a deterministic generator exists.
 

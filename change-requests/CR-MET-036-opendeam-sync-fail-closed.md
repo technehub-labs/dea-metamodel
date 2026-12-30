@@ -43,6 +43,7 @@ The root model remains the source of its own version. The metamodel manifest rem
 - Require `model_ref` for manual dispatch.
 - Retain the repository-dispatch `model_version` path.
 - Add a conformance regression test that prevents reintroduction of an implicit stale fallback.
+- Reconcile the informative README OpenDEAM pin with the current viewer graph source pin and enforce that parity in conformance.
 - Do not change `metamodel/manifest.yaml`, `VERSION`, the viewer graph, or catalogue pointers in this tranche.
 
 ## 5. Dependency boundary
@@ -57,6 +58,7 @@ Root issue [dea-architecture-framework#38](https://github.com/technehub-labs/dea
 4. No hard-coded historical fallback remains.
 5. Conformance regression test and repository CI pass.
 6. The metamodel and OpenDEAM version fields remain separate and sourced independently.
+7. The README's human-readable OpenDEAM badge/link match `viewer/entity-graph.json.opendeam_model_pin`.
 
 ## 7. Non-goals
 

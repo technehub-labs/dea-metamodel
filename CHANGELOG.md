@@ -6,6 +6,11 @@ All notable changes to the OpenDEA Metamodel are documented here. Format follows
 
 ## [Unreleased]
 
+### CR-MET-034: Blueprint Semantic-Version Schema Correction
+
+Corrects the Blueprint JSON Schema version pattern to the established three-component numeric contract and adds Draft-07 positive/negative regression coverage. No metamodel version or entity semantics change.
+
+
 ### CR-MET-026: Task as a Canonical Performance Target
 
 Extends the existing normative `dea:performs` target set with `dea:Task`.

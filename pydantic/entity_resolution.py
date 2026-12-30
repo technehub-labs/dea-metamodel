@@ -17,7 +17,7 @@ from entity import Entity, EntityMetadata, RelationshipInstance
 class EntityResolution(Entity):
     """Auditable determination matching an external record to canonical entities; matching and merging are distinct."""
 
-    type: Literal["EntityResolution"]
+    type: Literal['EntityResolution']
     source_system_ref: str
     source_identifier_value: str
     identifier_type: str
@@ -33,4 +33,4 @@ class EntityResolution(Entity):
     resolution_history: Optional[list[str]] = None
     selected_entity_ref: Optional[str] = None
     candidate_entity_refs: Optional[list[str]] = None
-    lifecycle_status: Optional[Literal["proposed", "planned", "active", "deprecated", "retired"]] = None
+    lifecycle_status: Optional[Literal['proposed', 'planned', 'active', 'deprecated', 'retired']] = None

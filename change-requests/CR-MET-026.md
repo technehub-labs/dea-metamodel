@@ -6,7 +6,7 @@
 | Owner | Emmanuel A. Otchere |
 | Author | Emmanuel A. Otchere |
 | **Reviewer** | Emmanuel A. Otchere |
-| Status | Implemented in PR (pending review and merge) |
+| Status | Implemented (PR #238; merge commit `184912d2a083cadc4f0e6acd18b10097cf5435f5`) |
 | Date | 2026-12-25 |
 | Scope | Normative `dea:performs` endpoint semantics, relationship registry, conformance and documentation |
 | Related | dea-metamodel issue #237; dea-catalog-business-processes issue #268; dea-catalog-value-streams issue #27; CR-MET-025 / PR #227 |

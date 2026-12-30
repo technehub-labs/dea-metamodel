@@ -6,6 +6,11 @@ All notable changes to the OpenDEA Metamodel are documented here. Format follows
 
 ## [Unreleased]
 
+### CR-MET-036: Fail-Closed OpenDEAM Sync Reference Selection
+
+Removes the stale implicit OpenDEAM v0.2.0 fallback from the metamodel sync receiver. Manual dispatch now requires an explicit model ref and missing refs fail before checkout/generation. Reconciles the README OpenDEAM pin with the current viewer graph pin and adds parity coverage.
+
+
 ### CR-MET-033: Actor–Skill Possession and Assessment Separation
 
 Adds the business-profile `dea:possesses-skill` relationship (Actor → Skill) with temporal validity and required provenance, while preserving `dea:has-skill` as Agent → AgentSkill. Reuses CR-5 AssessmentSubject/AssessmentResult for proficiency evaluation. No possession is inferred from Role fulfilment or Role requirements.

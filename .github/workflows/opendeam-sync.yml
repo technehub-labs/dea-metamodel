@@ -21,8 +21,7 @@ on:
     inputs:
       model_ref:
         description: "Tag/SHA of dea-architecture-framework to sync from"
-        required: false
-        default: "v0.2.0"
+        required: true
 
 permissions:
   contents: write
@@ -38,7 +37,10 @@ jobs:
         id: ref
         run: |
           REF="${{ github.event.client_payload.model_version || inputs.model_ref }}"
-          REF="${REF:-v0.2.0}"
+          if [ -z "$REF" ]; then
+            echo "::error::No OpenDEAM model ref supplied. Provide repository_dispatch.model_version or workflow_dispatch.model_ref."
+            exit 1
+          fi
           echo "model_ref=$REF" >> "$GITHUB_OUTPUT"
 
       - name: Check out OpenDEAM model @ ${{ steps.ref.outputs.model_ref }}

@@ -128,6 +128,14 @@ class RuntimeService:
             raise SemanticValidationError(
                 f"{tgt.type} is not a valid target for {rel_type} "
                 f"(expected one of {sorted(tgt_types)}) (DEA-E005)")
+        if rel_type == "possesses-skill":
+            required_provenance = ("type", "reference", "asserted_by", "asserted_at")
+            missing = [key for key in required_provenance
+                       if not provenance or not provenance.get(key)]
+            if missing:
+                raise SemanticValidationError(
+                    "possesses-skill requires structured provenance fields: "
+                    + ", ".join(missing) + " (CR-MET-033)")
         return self.store.create_relationship(Edge(
             type=rel_type, source=source, target=target,
             valid_from=valid_from, valid_to=valid_to, status=status,

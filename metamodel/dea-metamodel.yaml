@@ -5678,7 +5678,7 @@ relationships:
   lifecycle: active
 - id: dea:assesses
   name: Assesses
-  definition: "The source assessment construct evaluates the target subject against a framework (CR-5 §4/§10/§23). DMM dimensions assess DEA concepts rather than replacing them."
+  definition: "The source assessment construct evaluates the target subject against a framework (CR-5 §4/§10/§23). An AssessmentCriterion may assess a Skill as the specific competency under evaluation; an AssessmentResult references both the AssessmentSubject and AssessmentCriterion. DMM dimensions assess DEA concepts rather than replacing them."
   category: assessment
   direction: source-to-target
   source:
@@ -5686,6 +5686,7 @@ relationships:
     - dea:Assessment
     - dea:AssessmentFramework
     - dea:AssessmentDimension
+    - dea:AssessmentCriterion
     - dea:AssessmentResult
   target:
     types:
@@ -6655,6 +6656,27 @@ relationships:
   symmetric: false
   temporal: false
   provenance: optional
+  status: normative
+  lifecycle: active
+- id: dea:possesses-skill
+  name: Possesses Skill
+  definition: "An Actor possesses a business-profile Skill. This assertion records possession, not proficiency, qualification, certification, development intent, or performance. It is independent of Actor→Role fulfills and Role→Skill requires; no possession is inferred from those relationships (CR-MET-033)."
+  category: structural
+  direction: source-to-target
+  source:
+    types:
+    - dea:Actor
+  target:
+    types:
+    - dea:Skill
+  cardinality:
+    source: 0..*
+    target: 0..*
+  inverse: dea:skill-possessed-by
+  transitive: false
+  symmetric: false
+  temporal: true
+  provenance: required
   status: normative
   lifecycle: active
 - id: dea:has-skill

@@ -249,6 +249,8 @@ CREATE TABLE relationships (
         'exposes',
         'performs',
         'fulfills',
+        'has-skill',
+        'possesses-skill',
         'executes',
         'orchestrates',
         'triggers',
@@ -299,6 +301,13 @@ CREATE TABLE relationships (
     provenance      TEXT,
     created_at      TEXT NOT NULL DEFAULT (datetime('now')),
     deleted         INTEGER NOT NULL DEFAULT 0,
+    CHECK(relationship_type != 'possesses-skill' OR (
+        provenance_json IS NOT NULL AND
+        json_extract(provenance_json, '$.type') IS NOT NULL AND
+        json_extract(provenance_json, '$.reference') IS NOT NULL AND
+        json_extract(provenance_json, '$.asserted_by') IS NOT NULL AND
+        json_extract(provenance_json, '$.asserted_at') IS NOT NULL
+    )),
     UNIQUE(source_id, target_id, relationship_type)
 );
 

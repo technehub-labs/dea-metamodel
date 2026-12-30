@@ -1,6 +1,6 @@
 # OpenDEA Relationship Catalogue (generated)
 
-Version 1.0.0; 129 relationship types. Canonical direction is source-to-target (CR-2 R002); inverses are query aliases.
+Version 1.0.0; 130 relationship types. Canonical direction is source-to-target (CR-2 R002); inverses are query aliases.
 
 | Relationship | Category | Inverse | Temporal | Definition |
 |---|---|---|---|---|
@@ -70,7 +70,7 @@ Version 1.0.0; 129 relationship types. Canonical direction is source-to-target (
 | `dea:targets` | governance | `dea:targeted-by` | yes | A Decision or Change intends an Outcome (CR-4 §14). Resolves the parked CR-2 targets label: ChangeInitiative change-scope uses dea:affects. |
 | `dea:affects` | transformation | `dea:affected-by` | yes | A Change modifies the state of an architectural element (CR-4 §17). Broad endpoint by design; profiles constrain further. |
 | `dea:contributes-to` | realization | `dea:contributed-to-by` | yes | Partial causal contribution: a BusinessFunction contributes to a Capability; a Capability contributes to an Outcome (CR-4 §8/§14). |
-| `dea:assesses` | assessment | `dea:assessed-by` | yes | The source assessment construct evaluates the target subject against a framework (CR-5 §4/§10/§23). DMM dimensions assess DEA concepts rather than replacing them. |
+| `dea:assesses` | assessment | `dea:assessed-by` | yes | The source assessment construct evaluates the target subject against a framework (CR-5 §4/§10/§23). An AssessmentCriterion may assess a Skill as the specific competency under evaluation; an AssessmentResult references both the AssessmentSubject and AssessmentCriterion. DMM dimensions assess DEA concepts rather than replacing them. |
 | `dea:conducted-under` | assessment | `dea:governs-assessment` | yes | An Assessment is conducted under exactly one AssessmentFramework (CR-5 §5; A001). |
 | `dea:defines` | assessment | `dea:defined-by` | no | An AssessmentFramework or MaturityModel declares the target element as part of its methodology (CR-5 §5/§12); dimensions, criteria, indicators, levels, scales and rules. |
 | `dea:quantifies` | assessment | `dea:quantified-by` | yes | A Measure quantifies an Indicator or Observation (CR-5 §9/§27): Observation → Measure in the result chain. |
@@ -111,6 +111,7 @@ Version 1.0.0; 129 relationship types. Canonical direction is source-to-target (
 | `dea:mitigates` | governance | `dea:mitigated-by` | yes | A Decision, Control or Change mitigates a Risk (CR-7 §42; G012). Decisions may also create, accept or transfer risk; mitigation is the control-bearing disposition. |
 | `dea:escalates-to` | governance | `dea:escalated-from` | yes | An Action, Agent or Escalation escalates to an Actor or GovernanceBody when authority, confidence or policy boundaries are exceeded (CR-7 §25/§43; G011); escalate or fail safely. |
 | `dea:evaluates` | governance | `dea:evaluated-by-policy` | no | A PolicyEvaluation evaluates a Policy/PolicyRule against an Action or Agent (CR-7 §38), producing a PolicyDecision (permit/deny/escalate). |
+| `dea:possesses-skill` | structural | `dea:skill-possessed-by` | yes | An Actor possesses a business-profile Skill. This assertion records possession, not proficiency, qualification, certification, development intent, or performance. It is independent of Actor→Role fulfills and Role→Skill requires; no possession is inferred from those relationships (CR-MET-033). |
 | `dea:has-skill` | structural | `dea:skill-of` | no | An Agent possesses an AgentSkill (CR-7 §48/§50). AgentSkill ≠ BusinessCapability; a skill may implement or contribute to one (G014). |
 | `dea:invokes` | execution | `dea:invoked-by` | yes | A Tool, Orchestrator or AgentSkill invokes a Service, API, Task or Agent (CR-7 §30/§46). |
 | `dea:coordinates` | execution | `dea:coordinated-by` | yes | An Orchestrator coordinates Agents, Workflows, Tasks and Services toward a goal (CR-7 §46/§50). |

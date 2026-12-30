@@ -6,7 +6,7 @@
 | Owner | Emmanuel A. Otchere |
 | Author | OpenDEA architecture programme |
 | Reviewer | Emmanuel A. Otchere |
-| Status | Proposed |
+| Status | Accepted; normative implementation in PR #257 |
 | Date | 2026-12-30 |
 | Scope | Canonical business-profile Actor → Skill possession; preserve the Agent → AgentSkill contract; bind proficiency evaluation to the existing Assessment profile without introducing a parallel assessment model |
 | Related | dea-metamodel issue #251; CR-5; CR-MET-025; dea-catalog-actors; dea-catalog-skills; dea-catalog-roles |
@@ -40,6 +40,7 @@ Introduce the canonical relationship:
 |---|---|
 | Canonical ID | `dea:possesses-skill` |
 | Label | Possesses Skill |
+| Category | structural |
 | Category | realization |
 | Direction | Actor → Skill |
 | Generated inverse view | `dea:skill-possessed-by` (Skill → Actor) |
@@ -48,7 +49,7 @@ Introduce the canonical relationship:
 | Cardinality | source `0..*`; target `0..*` |
 | Temporal | true |
 | Provenance | required |
-| Lifecycle | proposed until implementation is accepted and released |
+| Lifecycle | active |
 
 The relationship asserts an Actor's possession of a Skill. It is not an assertion of a particular proficiency level, qualification, certification, or successful performance of a Task.
 
@@ -72,12 +73,13 @@ Use the existing Assessment profile:
 
 1. An `AssessmentSubject` references the Actor through `entity_ref`.
 2. An `Assessment` identifies the applicable `AssessmentFramework`, scope and assessment event.
-3. An `AssessmentResult` references that subject through `subject_ref`, the applicable `AssessmentCriterion` through `criterion_ref`, and records the score or other framework-defined result, confidence, assessor, evidence references, provenance and temporal anchors.
-4. The canonical `dea:assesses` relationship links the `AssessmentResult` to the `AssessmentSubject` (or directly to the Actor only where the CR-5 scope and identity rules permit that representation).
+3. An `AssessmentCriterion` identifies the specific competency being evaluated through the existing `dea:assesses` relationship to the canonical `dea:Skill`.
+4. An `AssessmentResult` references the subject through `subject_ref` and the criterion through `criterion_ref`, and records the score or other framework-defined result, confidence, assessor, evidence references, provenance and temporal anchors.
+5. The canonical `dea:assesses` relationship links the `AssessmentResult` to the `AssessmentSubject` (or directly to the Actor only where the CR-5 scope and identity rules permit that representation).
 
 The assessment criterion and framework define what proficiency means, how it is evaluated, and how scores or ordinal levels are interpreted. Results from different frameworks or criteria MUST NOT be treated as directly comparable without an explicit mapping.
 
-The AssessmentSubject wrapper is retained where explicit assessment scope is material. It is not a new Actor identity and does not replace the Actor entity.
+The AssessmentSubject wrapper is retained where explicit assessment scope is material. It is not a new Actor identity and does not replace the Actor entity. The typed AssessmentCriterion → Skill `assesses` edge makes the skill-specific competency explicit without introducing free-text-only targeting or a duplicate SkillAssessment entity.
 
 ## 6. Decision D4 — qualification and certification are not implied
 
@@ -95,6 +97,8 @@ If a later use case requires credential issuance, issuer authority, award criter
 
 ## 8. Implementation and generated-artifact scope
 
+Implementation is being delivered in PR #257. The normative source, relationship registry, relationship-instance schema, ontology, SQLite relationship constraint, TypeScript vocabulary, relationship catalogue specification and conformance tests are aligned in this tranche. The runtime service also rejects cross-profile endpoint substitutions and enforces the required structured provenance for this relationship.
+
 Following CR acceptance, implementation must update the normative source first and regenerate all derived representations from it, including as applicable:
 
 - relationship registry and relationship-instance schema enum;
@@ -105,7 +109,7 @@ Following CR acceptance, implementation must update the normative source first a
 - relationship crosswalk and migration guidance;
 - conformance fixtures and validators.
 
-Positive fixtures must establish Actor → Skill via `possesses-skill` and Agent → AgentSkill via `has-skill`. Negative fixtures must reject Actor → AgentSkill, Agent → Skill, Skill → Actor in the canonical direction, and any attempt to use `has-skill` for business-profile Actor possession. Tests must also preserve Actor → Role `fulfills` and Role → Skill `requires` unchanged and prove that their composition does not infer possession.
+Positive fixtures must establish Actor → Skill via `possesses-skill` with complete provenance and Agent → AgentSkill via `has-skill`. Negative fixtures must reject missing possession provenance, Actor → AgentSkill, Agent → Skill, Skill → Actor in the canonical direction, and any attempt to use `has-skill` for business-profile Actor possession. Tests must also preserve Actor → Role `fulfills` and Role → Skill `requires` unchanged and prove that their composition does not infer possession.
 
 The implementation must inspect all generated outputs and repository generators before editing derived files. Generated files must not be hand-maintained where a deterministic generator exists.
 

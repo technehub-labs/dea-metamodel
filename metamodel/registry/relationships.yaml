@@ -1155,6 +1155,7 @@ relationships:
   - dea:Assessment
   - dea:AssessmentFramework
   - dea:AssessmentDimension
+  - dea:AssessmentCriterion
   - dea:AssessmentResult
   target:
   - dea:Entity
@@ -1675,6 +1676,16 @@ relationships:
   - dea:Action
   - dea:Agent
   inverse: dea:evaluated-by-policy
+  status: normative
+  lifecycle: active
+- id: dea:possesses-skill
+  name: Possesses Skill
+  category: structural
+  source:
+  - dea:Actor
+  target:
+  - dea:Skill
+  inverse: dea:skill-possessed-by
   status: normative
   lifecycle: active
 - id: dea:has-skill

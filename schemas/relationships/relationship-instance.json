@@ -116,6 +116,7 @@
         "performed-by",
         "performs",
         "permits",
+        "possesses-skill",
         "precedes",
         "produces",
         "prohibits",
@@ -300,5 +301,34 @@
       "format": "date-time",
       "description": "CR-6 §5: transaction time; when the model learned of this relationship."
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "relationship_type"
+        ],
+        "properties": {
+          "relationship_type": {
+            "const": "possesses-skill"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "provenance"
+        ],
+        "properties": {
+          "provenance": {
+            "required": [
+              "type",
+              "reference",
+              "asserted_by",
+              "asserted_at"
+            ]
+          }
+        }
+      }
+    }
+  ]
 }

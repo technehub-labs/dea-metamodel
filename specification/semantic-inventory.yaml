@@ -3,7 +3,7 @@ inventory_version: 1.0.0
 generated_from: metamodel/dea-metamodel.yaml
 counts:
   entities: 169
-  relationships: 129
+  relationships: 130
   core_entities: 28
   profiles: 11
 entities:
@@ -1832,6 +1832,12 @@ relationships:
   category: governance
   inverse: dea:evaluated-by-policy
   temporal: false
+  status: normative
+- id: dea:possesses-skill
+  name: Possesses Skill
+  category: structural
+  inverse: dea:skill-possessed-by
+  temporal: true
   status: normative
 - id: dea:has-skill
   name: Has Skill

@@ -1603,7 +1603,7 @@ dea:hasSkill a owl:ObjectProperty ;
 dea:possessesSkill a owl:ObjectProperty ;
     rdfs:label "Possesses Skill" ;
     skos:definition "An Actor possesses a business-profile Skill. Possession is distinct from proficiency, qualification, certification and performance; no possession is inferred from Role fulfilment or Role requirements (CR-MET-033)." ;
-    dea:category "realization" ;
+    dea:category "structural" ;
     dea:inverseOf "dea:skill-possessed-by" .
 
 dea:invokes a owl:ObjectProperty ;

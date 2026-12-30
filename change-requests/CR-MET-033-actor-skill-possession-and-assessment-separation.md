@@ -73,12 +73,13 @@ Use the existing Assessment profile:
 
 1. An `AssessmentSubject` references the Actor through `entity_ref`.
 2. An `Assessment` identifies the applicable `AssessmentFramework`, scope and assessment event.
-3. An `AssessmentResult` references that subject through `subject_ref`, the applicable `AssessmentCriterion` through `criterion_ref`, and records the score or other framework-defined result, confidence, assessor, evidence references, provenance and temporal anchors.
-4. The canonical `dea:assesses` relationship links the `AssessmentResult` to the `AssessmentSubject` (or directly to the Actor only where the CR-5 scope and identity rules permit that representation).
+3. An `AssessmentCriterion` identifies the specific competency being evaluated through the existing `dea:assesses` relationship to the canonical `dea:Skill`.
+4. An `AssessmentResult` references the subject through `subject_ref` and the criterion through `criterion_ref`, and records the score or other framework-defined result, confidence, assessor, evidence references, provenance and temporal anchors.
+5. The canonical `dea:assesses` relationship links the `AssessmentResult` to the `AssessmentSubject` (or directly to the Actor only where the CR-5 scope and identity rules permit that representation).
 
 The assessment criterion and framework define what proficiency means, how it is evaluated, and how scores or ordinal levels are interpreted. Results from different frameworks or criteria MUST NOT be treated as directly comparable without an explicit mapping.
 
-The AssessmentSubject wrapper is retained where explicit assessment scope is material. It is not a new Actor identity and does not replace the Actor entity.
+The AssessmentSubject wrapper is retained where explicit assessment scope is material. It is not a new Actor identity and does not replace the Actor entity. The typed AssessmentCriterion → Skill `assesses` edge makes the skill-specific competency explicit without introducing free-text-only targeting or a duplicate SkillAssessment entity.
 
 ## 6. Decision D4 — qualification and certification are not implied
 

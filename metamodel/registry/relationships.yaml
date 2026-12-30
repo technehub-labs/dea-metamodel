@@ -1155,6 +1155,7 @@ relationships:
   - dea:Assessment
   - dea:AssessmentFramework
   - dea:AssessmentDimension
+  - dea:AssessmentCriterion
   - dea:AssessmentResult
   target:
   - dea:Entity

@@ -5678,7 +5678,7 @@ relationships:
   lifecycle: active
 - id: dea:assesses
   name: Assesses
-  definition: "The source assessment construct evaluates the target subject against a framework (CR-5 §4/§10/§23). DMM dimensions assess DEA concepts rather than replacing them."
+  definition: "The source assessment construct evaluates the target subject against a framework (CR-5 §4/§10/§23). An AssessmentCriterion may assess a Skill as the specific competency under evaluation; an AssessmentResult references both the AssessmentSubject and AssessmentCriterion. DMM dimensions assess DEA concepts rather than replacing them."
   category: assessment
   direction: source-to-target
   source:
@@ -5686,6 +5686,7 @@ relationships:
     - dea:Assessment
     - dea:AssessmentFramework
     - dea:AssessmentDimension
+    - dea:AssessmentCriterion
     - dea:AssessmentResult
   target:
     types:

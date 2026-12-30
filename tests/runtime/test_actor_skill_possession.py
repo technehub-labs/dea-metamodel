@@ -32,6 +32,11 @@ def test_actor_skill_and_agent_agent_skill_relationships_are_separate():
         "dea:agent-test", "has-skill", "dea:agent-skill-test"
     )
 
+    with pytest.raises(SemanticValidationError, match="structured provenance"):
+        service.create_relationship(
+            "dea:actor-test", "possesses-skill", "dea:skill-test"
+        )
+
     with pytest.raises(SemanticValidationError):
         service.create_relationship(
             "dea:actor-test", "possesses-skill", "dea:agent-skill-test"

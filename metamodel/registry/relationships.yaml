@@ -1679,7 +1679,7 @@ relationships:
   lifecycle: active
 - id: dea:possesses-skill
   name: Possesses Skill
-  category: realization
+  category: structural
   source:
   - dea:Actor
   target:

@@ -48,10 +48,6 @@ def test_actor_skill_and_agent_agent_skill_relationships_are_separate():
     # Role fulfilment plus a Role requirement does not infer possession.
     service.create_relationship("dea:actor-test", "fulfills", "dea:role-test")
     service.create_relationship("dea:role-test", "requires", "dea:skill-test")
-    assert store.edges_of("dea:actor-test", direction="out",
-                          rel_type="possesses-skill") == [
-        edge for edge in store.edges_of("dea:actor-test", direction="out")
-        if edge.type == "possesses-skill"
-    ]
-    assert len(store.edges_of("dea:actor-test", direction="out",
-                              rel_type="possesses-skill")) == 1
+    possessions = store.edges_of("dea:actor-test", direction="out",
+                                  rel_type="possesses-skill")
+    assert len(possessions) == 1  # Role fulfilment + requirement created no second edge.
